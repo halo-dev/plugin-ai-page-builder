@@ -10,7 +10,7 @@ spec:
     "ai-foundation?": ">=1.1.1 & <2.0.0"
   author:
     name: Halo
-    website: https://www.halo.run
+    website: https://github.com/halo-dev
   logo: logo.png
   homepage: https://www.halo.run/store/apps/app-gscuxwkq
   repo: https://github.com/halo-dev/plugin-ai-page-builder
