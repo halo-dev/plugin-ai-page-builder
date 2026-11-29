@@ -1,7 +1,7 @@
 import { computed, onScopeDispose, shallowRef, watch } from 'vue'
 import { useMutation } from '@tanstack/vue-query'
 import { Toast } from '@halo-dev/components'
-import { aiPageBuilderApi } from '../api/clients'
+import { aiPageBuilderApi, type SilentRequestConfig } from '../api/clients'
 import type { ImportReview, PageDetail } from '../api/generated'
 import {
   canImportReview,
@@ -48,10 +48,11 @@ export function usePageArchiveImport(options: {
       signal: AbortSignal
     }) =>
       (
-        await aiPageBuilderApi.reviewPageImport(
-          { body: input.file, model: input.model },
-          { signal: input.signal, timeout: REVIEW_CLIENT_TIMEOUT },
-        )
+        await aiPageBuilderApi.reviewPageImport({ body: input.file, model: input.model }, {
+          signal: input.signal,
+          timeout: REVIEW_CLIENT_TIMEOUT,
+          mute: true,
+        } as SilentRequestConfig)
       ).data,
     onSuccess: (data, input) => {
       if (input.attempt !== reviewAttempt) return
@@ -74,11 +75,14 @@ export function usePageArchiveImport(options: {
   const importMutation = useMutation({
     mutationFn: async (input: { file: File; reviewId: string; confirmed: boolean }) =>
       (
-        await aiPageBuilderApi.importPage({
-          body: input.file,
-          reviewId: input.reviewId,
-          ...(input.confirmed ? { confirmed: true } : {}),
-        })
+        await aiPageBuilderApi.importPage(
+          {
+            body: input.file,
+            reviewId: input.reviewId,
+            ...(input.confirmed ? { confirmed: true } : {}),
+          },
+          { mute: true } as SilentRequestConfig,
+        )
       ).data,
     onSuccess: (detail) => {
       void queryClient.invalidateQueries({ queryKey: pageKeys.all })

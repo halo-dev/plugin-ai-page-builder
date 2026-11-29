@@ -2,7 +2,7 @@
 import { ref, shallowRef, useTemplateRef } from 'vue'
 import { Toast, VButton, VModal, VSpace } from '@halo-dev/components'
 import { useMutation } from '@tanstack/vue-query'
-import { aiPageBuilderApi } from '../api/clients'
+import { aiPageBuilderApi, type SilentRequestConfig } from '../api/clients'
 import { errorMessage } from '../utils/error'
 import { slugOptionalValidation } from '../utils/slug'
 import { pageKeys, queryClient } from '../lib/query-client'
@@ -15,10 +15,13 @@ const modal = useTemplateRef<InstanceType<typeof VModal>>('modal')
 const mutation = useMutation({
   mutationFn: async (value: { title: string; slug: string }) =>
     (
-      await aiPageBuilderApi.clonePage({
-        name: props.page.name,
-        clonePageRequest: { version: props.page.version, ...value },
-      })
+      await aiPageBuilderApi.clonePage(
+        {
+          name: props.page.name,
+          clonePageRequest: { version: props.page.version, ...value },
+        },
+        { mute: true } as SilentRequestConfig,
+      )
     ).data,
   onSuccess: (result) => {
     void queryClient.invalidateQueries({ queryKey: pageKeys.all })

@@ -152,7 +152,9 @@ async function publish(value: { title: string; slug: string }) {
     shown.value = false
     emit('published', published)
   } catch (e) {
-    Toast.error(errorMessage(e))
+    // API failures are already reported by the global interceptor; only locally
+    // detected problems (for example a stale version) need this toast.
+    if (!(e as { response?: unknown })?.response) Toast.error(errorMessage(e))
   }
 }
 

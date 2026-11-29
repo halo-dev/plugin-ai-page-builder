@@ -15,7 +15,12 @@ import {
 import { utils } from '@halo-dev/ui-shared'
 import IconAddCircle from '~icons/mingcute/add-circle-line'
 import IconFileAi from '~icons/tabler/file-ai'
-import { aiPageBuilderApi, aiPageBuilderChatApi, pagePreviewUrl } from '../api/clients'
+import {
+  aiPageBuilderApi,
+  aiPageBuilderChatApi,
+  pagePreviewUrl,
+  type SilentRequestConfig,
+} from '../api/clients'
 import type { PageSummary } from '../api/generated'
 import { errorMessage } from '../utils/error'
 import { confirmDialog } from '../utils/confirm'
@@ -70,8 +75,12 @@ function open(item: PageSummary) {
 }
 const exportMutation = useMutation({
   mutationFn: async (item: PageSummary) => {
-    const data = (await aiPageBuilderApi.exportPage({ name: item.name }, { responseType: 'blob' }))
-      .data
+    const data = (
+      await aiPageBuilderApi.exportPage({ name: item.name }, {
+        responseType: 'blob',
+        mute: true,
+      } as SilentRequestConfig)
+    ).data
     return { data, slug: item.slug || item.name }
   },
   onSuccess: ({ data, slug }) => {
@@ -104,7 +113,6 @@ const stopRunMutation = useMutation({
     void queryClient.invalidateQueries({ queryKey: activeRunsKey })
     void queryClient.invalidateQueries({ queryKey: pageKeys.all })
   },
-  onError: (e) => Toast.error(errorMessage(e)),
   queryClient,
 })
 const removeMutation = useMutation({
@@ -115,7 +123,6 @@ const removeMutation = useMutation({
     void queryClient.invalidateQueries({ queryKey: pageKeys.all })
     Toast.success('页面已删除')
   },
-  onError: (e) => Toast.error(errorMessage(e)),
   queryClient,
 })
 const pageWrites = usePageWrites()
@@ -134,7 +141,9 @@ async function publishUpdate(item: PageSummary) {
     )
     if (result) Toast.success('页面已发布')
   } catch (e) {
-    Toast.error(errorMessage(e))
+    // HTTP failures are already reported by the global interceptor; local errors
+    // (for example a version mismatch detected before the request) still need a toast.
+    if (!(e as { response?: unknown })?.response) Toast.error(errorMessage(e))
   }
 }
 const mutating = computed(
@@ -160,7 +169,7 @@ async function confirmUnpublish(item: PageSummary) {
       Toast.success('已取消发布')
     }
   } catch (e) {
-    Toast.error(errorMessage(e))
+    if (!(e as { response?: unknown })?.response) Toast.error(errorMessage(e))
   }
 }
 const {
@@ -196,6 +205,15 @@ const {
     <VAlert v-else-if="listQuery.isError.value" type="error" title="页面列表加载失败">
       <template #actions><VButton @click="listQuery.refetch()">重试</VButton> </template>
     </VAlert>
+    <VEmpty
+      v-else-if="!items.length && total > 0"
+      title="当前页没有内容"
+      message="返回第一页看看。"
+    >
+      <template #actions>
+        <VButton @click="page = 1">回到第一页</VButton>
+      </template>
+    </VEmpty>
     <VEmpty
       v-else-if="!items.length && (keyword || status)"
       title="没有找到匹配的页面"

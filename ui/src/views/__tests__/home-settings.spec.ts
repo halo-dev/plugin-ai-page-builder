@@ -70,7 +70,6 @@ vi.mock('@halo-dev/components', async () => {
         'VDropdown',
         'VDropdownDivider',
         'VDropdownItem',
-        'VEmpty',
         'VLoading',
         'VModal',
         'VPageHeader',
@@ -88,6 +87,17 @@ vi.mock('@halo-dev/components', async () => {
         (props, { slots, attrs }) =>
         () =>
           h('button', { ...attrs, disabled: props.disabled }, slots.default?.()),
+    }),
+    VEmpty: defineComponent({
+      props: ['title', 'message'],
+      setup:
+        (props, { slots }) =>
+        () =>
+          h('div', [
+            props.title,
+            props.message,
+            ...Object.values(slots).flatMap((slot) => slot?.()),
+          ]),
     }),
     Dialog: { warning: mocks.warning },
     Toast: {
@@ -230,6 +240,32 @@ describe('first publication from a filtered list', () => {
       }
     },
   )
+})
+describe('empty search and paging states', () => {
+  it('offers a first-page action when the current page is empty but results exist', async () => {
+    mocks.routeQuery = { keyword: '关于', page: 3 }
+    mocks.list.mockResolvedValue({ data: { items: [], total: 7 } })
+    const wrapper = mountHome()
+    await flushPromises()
+    expect(wrapper.text()).toContain('当前页没有内容')
+    const back = wrapper.findAll('button').find((button) => button.text() === '回到第一页')!
+    await back.trigger('click')
+    await flushPromises()
+    expect(mocks.list).toHaveBeenLastCalledWith(
+      expect.objectContaining({ page: 1, keyword: '关于' }),
+    )
+    wrapper.unmount()
+  })
+
+  it('reports no matching pages only when the filtered result is empty', async () => {
+    mocks.routeQuery = { keyword: '不存在' }
+    mocks.list.mockResolvedValue({ data: { items: [], total: 0 } })
+    const wrapper = mountHome()
+    await flushPromises()
+    expect(wrapper.text()).toContain('没有找到匹配的页面')
+    expect(wrapper.text()).not.toContain('回到第一页')
+    wrapper.unmount()
+  })
 })
 describe('page settings from the list', () => {
   it('passes status and sort filters from the route to the list request', async () => {

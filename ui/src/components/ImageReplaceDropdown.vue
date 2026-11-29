@@ -4,6 +4,7 @@ import { Toast, VDropdown, VDropdownItem } from '@halo-dev/components'
 import { utils, type AttachmentLike } from '@halo-dev/ui-shared'
 import { useFileDialog } from '@vueuse/core'
 import { computed, shallowRef } from 'vue'
+import type { SilentRequestConfig } from '../api/clients'
 
 // Two root nodes here: forward attrs (class) onto the dropdown explicitly.
 defineOptions({ inheritAttrs: false })
@@ -26,7 +27,10 @@ onChange(async (files) => {
   const file = files?.[0]
   if (!file) return
   try {
-    const { data } = await consoleApiClient.storage.attachment.uploadAttachmentForConsole({ file })
+    const { data } = await consoleApiClient.storage.attachment.uploadAttachmentForConsole(
+      { file },
+      { mute: true } as SilentRequestConfig,
+    )
     emitUrl(data)
   } catch (e) {
     console.error('Failed to upload image', e)

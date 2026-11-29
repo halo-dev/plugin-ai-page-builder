@@ -53,15 +53,19 @@ const createMutation = useMutation({
     if (!text || !model.value.trim() || !available.value) return { detail, started: false }
     const runId = crypto.randomUUID()
     try {
-      await aiPageBuilderChatApi.startPageChatRun({
-        name: detail.page.name,
-        pageChatRequest: {
-          runId,
-          version: detail.page.version,
-          modelName: model.value,
-          prompt: text,
+      await aiPageBuilderChatApi.startPageChatRun(
+        {
+          name: detail.page.name,
+          pageChatRequest: {
+            runId,
+            version: detail.page.version,
+            modelName: model.value,
+            prompt: text,
+          },
         },
-      })
+        // The failure is surfaced once below; the editor must not start a second run.
+        { mute: true } as SilentRequestConfig,
+      )
       markRunStarted(detail.page.name)
       return { detail, started: true }
     } catch (e) {
@@ -110,7 +114,6 @@ const createMutation = useMutation({
       state: { aiPrompt: prompt.value.trim(), aiModel: model.value },
     })
   },
-  onError: (e) => Toast.error(errorMessage(e)),
   queryClient,
 })
 function submit() {

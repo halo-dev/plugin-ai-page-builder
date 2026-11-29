@@ -30,16 +30,21 @@ const FormKitStub = defineComponent({
 
 const mocks = vi.hoisted(() => ({
   importPage:
-    vi.fn<(request: { body: File; reviewId: string; confirmed?: boolean }) => Promise<unknown>>(),
+    vi.fn<
+      (
+        request: { body: File; reviewId: string; confirmed?: boolean },
+        options?: { mute?: boolean },
+      ) => Promise<unknown>
+    >(),
   reviewPageImport:
     vi.fn<
       (
         request: { body: File; model?: string },
-        options?: { signal?: AbortSignal; timeout?: number },
+        options?: { signal?: AbortSignal; timeout?: number; mute?: boolean },
       ) => Promise<unknown>
     >(),
   push: vi.fn<(location: unknown) => unknown>(),
-  startRun: vi.fn<(request: unknown) => Promise<unknown>>(),
+  startRun: vi.fn<(request: unknown, options?: { mute?: boolean }) => Promise<unknown>>(),
   getRun: vi.fn<(request: unknown, options?: unknown) => Promise<unknown>>(),
   createPage: vi.fn<() => Promise<unknown>>(),
   status: vi.fn<() => Promise<unknown>>(),
@@ -167,6 +172,7 @@ describe('page archive import', () => {
     expect(mocks.reviewPageImport).toHaveBeenCalledTimes(1)
     expect(mocks.reviewPageImport.mock.calls[0]![0].body).toBe(file)
     expect(mocks.reviewPageImport.mock.calls[0]![0].model).toBeUndefined()
+    expect(mocks.reviewPageImport.mock.calls[0]![1]).toMatchObject({ mute: true })
     expect(mocks.importPage).not.toHaveBeenCalled()
     expect(wrapper.text()).toContain('AI 审查通过')
     expect(wrapper.text()).toContain('AI 未发现明显风险。')
@@ -180,6 +186,7 @@ describe('page archive import', () => {
       reviewId: 'review-1',
     })
     expect(mocks.importPage.mock.calls[0]![0].confirmed).toBeUndefined()
+    expect(mocks.importPage.mock.calls[0]![1]).toMatchObject({ mute: true })
     expect(invalidate).toHaveBeenCalledWith({ queryKey: pageKeys.all })
     expect(mocks.push).toHaveBeenCalledWith({
       name: 'AiPageBuilderEditor',
@@ -504,6 +511,7 @@ describe('background page creation', () => {
     await flushPromises()
 
     expect(mocks.getRun).toHaveBeenCalledTimes(1)
+    expect(mocks.startRun.mock.calls[0]![1]).toMatchObject({ mute: true })
     expect(mocks.getRun.mock.calls[0]![1]).toMatchObject({ mute: true })
     expect(mocks.push).toHaveBeenCalledWith({
       name: 'AiPageBuilderEditor',
