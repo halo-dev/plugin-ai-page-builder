@@ -95,7 +95,7 @@ const themeWarning = computed(() => {
         class="block truncate text-sm font-semibold text-gray-800 hover:underline"
         >{{ item.title }}</RouterLink
       >
-      <p class="mt-1 break-all text-xs text-gray-400">
+      <p class="mt-1 break-all text-xs text-gray-500">
         {{ item.slug ? '/' + item.slug : '未设置访问路径' }}
       </p>
       <div class="mt-3.5 flex items-center justify-between gap-2">
@@ -104,7 +104,7 @@ const themeWarning = computed(() => {
           <span
             v-if="run"
             v-tooltip="runDetail"
-            class="shrink-0 whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] leading-4"
+            class="shrink-0 whitespace-nowrap rounded px-1.5 py-0.5 text-xs leading-4"
             :class="runStatus.class"
           >
             <span
@@ -115,12 +115,12 @@ const themeWarning = computed(() => {
           <span
             v-if="themeWarning"
             v-tooltip="themeWarning.detail"
-            class="shrink-0 whitespace-nowrap rounded bg-amber-50 px-1.5 py-0.5 text-[11px] leading-4 text-amber-700"
+            class="shrink-0 whitespace-nowrap rounded bg-amber-50 px-1.5 py-0.5 text-xs leading-4 text-amber-700"
           >
             {{ themeWarning.text }}
           </span>
         </div>
-        <span v-tooltip="updatedAtFull" class="text-[11px] text-gray-400">{{ updatedAt }}</span>
+        <span v-tooltip="updatedAtFull" class="text-xs text-gray-500">{{ updatedAt }}</span>
       </div>
       <div class="mt-4 flex items-center gap-2 border-t border-gray-100 pt-3.5">
         <VButton

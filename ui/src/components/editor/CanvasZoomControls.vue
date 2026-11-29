@@ -17,7 +17,7 @@ const scalePercent = computed(() => Math.round(props.scale * 100))
   >
     <button
       type="button"
-      class="apb-icon-btn h-7 w-7"
+      class="apb-icon-btn h-11 w-11 md:h-7 md:w-7"
       aria-label="缩小"
       :disabled="scale <= MIN_PREVIEW_SCALE"
       @click="emit('zoom', -1)"
@@ -26,16 +26,16 @@ const scalePercent = computed(() => Math.round(props.scale * 100))
     </button>
     <button
       type="button"
-      class="h-7 min-w-12 px-1 text-center text-gray-600 hover:bg-gray-50"
+      class="h-11 min-w-12 px-1 text-center text-gray-600 hover:bg-gray-50 md:h-7"
       title="适应画布"
-      aria-label="适应画布"
+      :aria-label="`适应画布，当前 ${scalePercent}%`"
       @click="emit('fit')"
     >
       {{ scalePercent }}%
     </button>
     <button
       type="button"
-      class="apb-icon-btn h-7 w-7"
+      class="apb-icon-btn h-11 w-11 md:h-7 md:w-7"
       aria-label="放大"
       :disabled="scale >= MAX_PREVIEW_SCALE"
       @click="emit('zoom', 1)"

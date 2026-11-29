@@ -83,7 +83,7 @@ onBeforeUnmount(() => {
     />
     <div
       v-else
-      class="flex h-full flex-col items-center justify-center gap-3 text-xs text-gray-400"
+      class="flex h-full flex-col items-center justify-center gap-3 text-xs text-gray-500"
     >
       <template v-if="loading"><span class="h-2 w-20 rounded bg-gray-200" />正在加载预览</template>
       <template v-else-if="failed"
