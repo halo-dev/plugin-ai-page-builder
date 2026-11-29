@@ -17,7 +17,8 @@ export function useWorkingDocument() {
   const preparing = shallowRef(false)
   const error = shallowRef('')
   const validationError = shallowRef('')
-  const validationState = shallowRef<'valid' | 'pending' | 'invalid'>('valid')
+  const validationState = shallowRef<'valid' | 'invalid'>('valid')
+  const validating = shallowRef(false)
   const savedFingerprint = shallowRef('')
   const historyVersion = shallowRef(0)
   let history: ReturnType<typeof createDocumentHistory> | undefined
@@ -33,7 +34,13 @@ export function useWorkingDocument() {
       !!detail.value && !!document.value && fingerprint(document.value) !== savedFingerprint.value,
   )
   const locked = computed(() => busy.value || agentRunning.value || preparing.value)
-  const valid = computed(() => validationState.value === 'valid')
+  // The canvas keeps the last server verdict: a new request must not turn it
+  // read-only while the user is still typing.
+  const invalid = computed(() => validationState.value === 'invalid')
+  const valid = computed(() => !invalid.value)
+  const editable = computed(() => !invalid.value)
+  // Writes wait for the in-flight verdict, even when the last one was valid.
+  const saveable = computed(() => !validating.value && validationState.value === 'valid')
   const canUndo = computed(() => {
     void historyVersion.value
     return !!history?.canUndo
@@ -47,14 +54,14 @@ export function useWorkingDocument() {
     sequence++
     clearTimeout(timer)
     controller?.abort()
+    validating.value = false
   }
   function validate() {
     cancelValidation()
     const snapshot = document.value
     if (!snapshot) return
     const request = sequence
-    validationState.value = 'pending'
-    validationError.value = ''
+    validating.value = true
     timer = setTimeout(async () => {
       controller = new AbortController()
       try {
@@ -71,10 +78,15 @@ export function useWorkingDocument() {
           // re-trigger authentication.
           { signal: controller.signal },
         )
-        if (request === sequence) validationState.value = 'valid'
+        if (request === sequence) {
+          validationState.value = 'valid'
+          validating.value = false
+          validationError.value = ''
+        }
       } catch (e) {
         if (request !== sequence) return
         validationState.value = 'invalid'
+        validating.value = false
         validationError.value = errorMessage(e)
       }
     }, 400)
@@ -86,6 +98,7 @@ export function useWorkingDocument() {
     document.value = cloneDocument(result.document)
     savedFingerprint.value = fingerprint(result.document)
     validationState.value = 'valid'
+    validating.value = false
     validationError.value = ''
     historyVersion.value++
   }
@@ -133,7 +146,8 @@ export function useWorkingDocument() {
       !document.value
     )
       return undefined
-    if (!valid.value) throw new Error('请先修正源码并等待校验通过。')
+    if (!saveable.value)
+      throw new Error(validating.value ? '正在校验源码，请稍候。' : '请先修正源码并等待校验通过。')
     if (!dirty.value) return detail.value
     saving.value = true
     error.value = ''
@@ -144,12 +158,12 @@ export function useWorkingDocument() {
     }
   }
   async function restore(revision: string, confirm: () => Promise<boolean>) {
-    if (locked.value || !detail.value || !valid.value) return undefined
+    if (locked.value || !detail.value || !saveable.value) return undefined
     return writes.restore(
       revision,
       () => {
         if (agentRunning.value || preparing.value) throw new Error('页面尚未就绪。')
-        if (!valid.value) throw new Error('请先修正源码并等待校验通过。')
+        if (!saveable.value) throw new Error('请先修正源码并等待校验通过。')
         return dirty.value && document.value ? { document: document.value } : undefined
       },
       confirm,
@@ -181,7 +195,11 @@ export function useWorkingDocument() {
     error,
     validationError,
     validationState,
+    validating,
+    invalid,
     valid,
+    editable,
+    saveable,
     canUndo,
     canRedo,
     adopt,

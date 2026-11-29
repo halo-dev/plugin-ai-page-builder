@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, reactive } from 'vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import EditorView from '../../views/EditorView.vue'
+import EditorHeader from '../../components/editor/EditorHeader.vue'
 import PageSettings from '../../components/PageSettings.vue'
 import PublishPagePopper from '../../components/PublishPagePopper.vue'
 import RuntimePreview from '../../components/RuntimePreview.vue'
@@ -149,9 +150,7 @@ beforeEach(() => {
   })
 })
 async function validated(wrapper: ReturnType<typeof mount>) {
-  await vi.waitFor(() =>
-    expect(wrapper.findComponent({ name: 'VisualEditor' }).props('validated')).toBe(true),
-  )
+  await vi.waitFor(() => expect(wrapper.findComponent(EditorHeader).props('saveable')).toBe(true))
 }
 async function editor() {
   const wrapper = mount(EditorView, { global: globals })

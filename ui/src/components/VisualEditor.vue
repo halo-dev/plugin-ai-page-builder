@@ -12,6 +12,7 @@ import {
   editCanvasDocument,
   elementAtPath,
   elementPath,
+  fingerprint,
   sameElementStructure,
   type CanvasEdit,
   type ElementPath,
@@ -27,13 +28,15 @@ const props = withDefaults(
     document: PageDocument
     pageVersion: number
     validated: boolean
+    validating?: boolean
+    active?: boolean
     disabled?: boolean
     device?: PreviewDevice
     rootState?: PreviewRootState
     rootStates?: PreviewRootState[]
     annotationCount?: number
   }>(),
-  { disabled: false, device: 'desktop' },
+  { disabled: false, device: 'desktop', validating: false, active: true },
 )
 const emit = defineEmits<{
   'update:document': [document: PageDocument]
@@ -55,8 +58,20 @@ const preview = shallowRef<{
 }>()
 const previewError = shallowRef('')
 const refresh = shallowRef(0)
+// Documents are immutable snapshots, so memoize their serialized form: the
+// watcher, `editable` and the load handler compare the same objects repeatedly.
+const digests = new WeakMap<PageDocument, string>()
+function digest(document: PageDocument | undefined) {
+  if (!document) return ''
+  let value = digests.get(document)
+  if (value === undefined) {
+    value = fingerprint(document)
+    digests.set(document, value)
+  }
+  return value
+}
 const sameDocument = (a: PageDocument | undefined, b: PageDocument) =>
-  !!a && JSON.stringify(a) === JSON.stringify(b)
+  !!a && digest(a) === digest(b)
 let requestId = 0
 const ready = shallowRef(false)
 const pending = shallowRef(false)
@@ -103,7 +118,6 @@ const selectedIsRootChild = computed(() => selected.value?.parentElement === con
 
 const editable = computed(
   () =>
-    props.validated &&
     !props.disabled &&
     ready.value &&
     !pending.value &&
@@ -118,10 +132,13 @@ watch(
   () =>
     [
       props.name,
-      JSON.stringify(props.document),
+      // Working documents are replaced, never mutated, so identity is the cheapest change key.
+      props.document,
       props.validated,
       refresh.value,
       props.pageVersion,
+      props.active,
+      props.validating,
     ] as const,
   async (_, previous, onCleanup) => {
     const id = ++requestId
@@ -131,9 +148,13 @@ watch(
       preview.value = undefined
       rendered.value = undefined
       ready.value = false
+      pending.value = false
       select()
     }
-    if (!props.validated) return
+    if (sameDocument(rendered.value, props.document)) pending.value = false
+    // Validation and the theme render are separate round trips: wait for the
+    // verdict before re-rendering, and never render while the canvas is hidden.
+    if (!props.validated || props.validating || !props.active) return
     if (
       ready.value &&
       !unsupported.value &&
@@ -500,9 +521,48 @@ function apply(edit: CanvasEdit, path = selectedPath.value) {
   if (!editable.value) return
   const next = editCanvasDocument(props.document, path, edit)
   if (next === props.document) return
+  // Mirror the edit into the live DOM before the server render returns. Editing
+  // then only pauses until the parent adopts this snapshot, not for a round trip.
+  const root = containerEl()
+  const element = root && path ? elementAtPath(root, path) : undefined
+  if (element) {
+    mirrorEdit(element, edit)
+    rendered.value = next
+    if (edit.type !== 'text' && edit.type !== 'attribute') select()
+    else updateOverlays()
+  }
   // Freeze synchronously: another event cannot edit the old DOM before props update.
   pending.value = true
   emit('update:document', next)
+}
+function mirrorEdit(element: HTMLElement, edit: CanvasEdit) {
+  switch (edit.type) {
+    case 'text':
+      element.textContent = edit.value
+      break
+    case 'attribute':
+      if (edit.value) element.setAttribute(edit.name, edit.value)
+      else element.removeAttribute(edit.name)
+      if (edit.name === 'target' && edit.value === '_blank') {
+        const rel = new Set((element.getAttribute('rel') || '').split(/\s+/).filter(Boolean))
+        rel.add('noopener')
+        rel.add('noreferrer')
+        element.setAttribute('rel', [...rel].join(' '))
+      }
+      break
+    case 'duplicate':
+      element.after(element.cloneNode(true))
+      break
+    case 'delete':
+      element.remove()
+      break
+    case 'up':
+      element.previousElementSibling?.before(element)
+      break
+    case 'down':
+      element.nextElementSibling?.after(element)
+      break
+  }
 }
 onBeforeUnmount(() => {
   requestId++
