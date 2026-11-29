@@ -34,6 +34,8 @@ describe('live questions with the real chat SDK', () => {
   it('renders first-run streamed questions and retains them through waiting polls', async () => {
     vi.useFakeTimers()
     localStorage.setItem('ai-page-builder:model-name', 'model')
+    // Other specs share this storage file in parallel; pin the page-specific key too.
+    localStorage.setItem('ai-page-builder:model-name:one', 'model')
     api.getPageChat.mockResolvedValue({ data: { sessionId: 'one', turns: [] } })
     let runId = ''
     api.prepare.mockImplementation((_name, request) => {

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { defineComponent, h, ref } from 'vue'
+import { defineComponent, h, nextTick } from 'vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import { activeRunsKey, pageKeys, queryClient } from '../../lib/query-client'
 import { markRunStarted } from '../../lib/pending-runs'
@@ -13,9 +13,32 @@ vi.mock('../../api/clients', () => ({
   aiPageBuilderApi: { listPages: api.listPages },
   aiPageBuilderChatApi: { listActivePageChatRuns: api.activeRuns },
 }))
-vi.mock('@vueuse/router', () => ({
-  useRouteQuery: (_key: string, defaultValue: unknown) => ref(defaultValue),
+const route = vi.hoisted(() => ({
+  queries: {} as Record<string, unknown>,
+  raw: {} as Record<string, unknown>,
 }))
+vi.mock('@vueuse/router', async () => {
+  const { computed, ref } = await import('vue')
+  return {
+    useRouteQuery: (
+      key: string,
+      defaultValue: unknown,
+      options?: { transform?: (value: unknown) => unknown },
+    ) => {
+      if (route.queries[key]) return route.queries[key]
+      const raw = ref(defaultValue)
+      const query = computed({
+        get: () => (options?.transform ? options.transform(raw.value) : raw.value),
+        set: (next: unknown) => {
+          raw.value = options?.transform ? options.transform(next) : next
+        },
+      })
+      route.raw[key] = raw
+      route.queries[key] = query
+      return query
+    },
+  }
+})
 
 const Harness = defineComponent({
   setup() {
@@ -34,6 +57,8 @@ const run = {
 
 beforeEach(() => {
   vi.resetAllMocks()
+  route.queries = {}
+  route.raw = {}
   queryClient.clear()
   api.listPages.mockResolvedValue({
     data: { items: [{ name: 'page', title: 'Page', version: 1 }], total: 1 },
@@ -90,5 +115,35 @@ describe('page list runs', () => {
     expect(invalidate).toHaveBeenCalledWith({ queryKey: pageKeys.all })
     second.unmount()
     invalidate.mockRestore()
+  })
+})
+
+describe('page list paging', () => {
+  it('resets to the first page after the keyword debounce', async () => {
+    const wrapper = mount(Harness)
+    await flushPromises()
+    vi.useFakeTimers()
+    const page = route.raw.page as { value: number }
+    const keyword = route.raw.keyword as { value: string }
+    page.value = 3
+    keyword.value = '关于'
+    await nextTick()
+    expect(page.value).toBe(3)
+    await vi.advanceTimersByTimeAsync(299)
+    expect(page.value).toBe(3)
+    await vi.advanceTimersByTimeAsync(1)
+    expect(page.value).toBe(1)
+    wrapper.unmount()
+    vi.useRealTimers()
+  })
+
+  it('caps the page size at the backend limit', async () => {
+    const wrapper = mount(Harness)
+    await flushPromises()
+    const size = route.queries.size as { value: number }
+    size.value = 500
+    expect((route.raw.size as { value: number }).value).toBe(100)
+    expect(size.value).toBe(100)
+    wrapper.unmount()
   })
 })

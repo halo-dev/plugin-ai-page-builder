@@ -2,9 +2,8 @@
 import { ref, useTemplateRef } from 'vue'
 import { useRouter } from 'vue-router'
 import { useMutation } from '@tanstack/vue-query'
-import { Toast, VButton, VModal, VSpace } from '@halo-dev/components'
+import { VButton, VModal, VSpace } from '@halo-dev/components'
 import { aiPageBuilderApi } from '../../api/clients'
-import { errorMessage } from '../../utils/error'
 import { pageKeys, queryClient } from '../../lib/query-client'
 
 const emit = defineEmits<{ close: [] }>()
@@ -19,7 +18,6 @@ const createMutation = useMutation({
     void queryClient.invalidateQueries({ queryKey: pageKeys.all })
     void router.push({ name: 'AiPageBuilderEditor', params: { name: detail.page.name } })
   },
-  onError: (e) => Toast.error(errorMessage(e)),
   queryClient,
 })
 function create() {

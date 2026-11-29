@@ -28,7 +28,8 @@ export function usePageSettingsEditor(options: {
       })
       if (current === generation) writes.reset(detail)
     } catch (e) {
-      if (current === generation) Toast.error(errorMessage(e))
+      if (current === generation && !(e as { response?: unknown })?.response)
+        Toast.error(errorMessage(e))
     }
   }
 
@@ -53,7 +54,7 @@ export function usePageSettingsEditor(options: {
         Toast.success('设置已保存')
       }
     } catch (e) {
-      Toast.error(errorMessage(e))
+      if (!(e as { response?: unknown })?.response) Toast.error(errorMessage(e))
       refreshAfterConflict(e)
     }
   }
@@ -66,7 +67,7 @@ export function usePageSettingsEditor(options: {
       )
       if (result) Toast.success('已取消发布')
     } catch (e) {
-      Toast.error(errorMessage(e))
+      if (!(e as { response?: unknown })?.response) Toast.error(errorMessage(e))
       refreshAfterConflict(e)
     }
   }

@@ -119,6 +119,7 @@ const SearchInput = defineComponent({
 beforeEach(() => {
   vi.resetAllMocks()
   queryClient.clear()
+  localStorage.removeItem('ai-page-builder:model-name')
   mocks.list.mockResolvedValue({ data: { items: [], total: 0 } })
   mocks.create.mockResolvedValue({ data: { page: { name: 'created' } } })
   mocks.status.mockResolvedValue({ data: { available: true, message: '' } })
@@ -201,9 +202,7 @@ describe('page creation', () => {
       '_blank',
       'noopener',
     )
-    const previewButtons = wrapper
-      .findAll('button')
-      .filter((button) => button.text() === '预览 ↗')
+    const previewButtons = wrapper.findAll('button').filter((button) => button.text() === '预览 ↗')
     await previewButtons[previewButtons.length - 1]!.trigger('click')
     expect(open).toHaveBeenLastCalledWith('/preview/draft-id', '_blank', 'noopener')
     open.mockRestore()
@@ -263,10 +262,13 @@ describe('page creation', () => {
     await flushPromises()
     form.vm.$emit('submit')
     await flushPromises()
-    expect(mocks.clone).toHaveBeenCalledWith({
-      name: 'original',
-      clonePageRequest: { version: 7, title: 'Copy', slug: 'company/about-copy' },
-    })
+    expect(mocks.clone).toHaveBeenCalledWith(
+      {
+        name: 'original',
+        clonePageRequest: { version: 7, title: 'Copy', slug: 'company/about-copy' },
+      },
+      { mute: true },
+    )
     expect(mocks.push).toHaveBeenCalledWith({
       name: 'AiPageBuilderEditor',
       params: { name: 'copy' },
@@ -307,7 +309,10 @@ describe('page creation', () => {
       .find((item) => item.text() === '导出')!
       .trigger('click')
     await flushPromises()
-    expect(mocks.export).toHaveBeenCalledWith({ name: 'original' }, { responseType: 'blob' })
+    expect(mocks.export).toHaveBeenCalledWith(
+      { name: 'original' },
+      { responseType: 'blob', mute: true },
+    )
     expect(objectUrl).toHaveBeenCalledWith(expect.any(Blob))
     expect(click).toHaveBeenCalledOnce()
     expect(downloads).toEqual(['original-20261021-153045.zip'])
@@ -378,14 +383,17 @@ describe('page creation', () => {
       const prompt = wrapper.get('textarea').element.value
       await wrapper.get('button[aria-label="发送"]').trigger('click')
       await flushPromises()
-      expect(mocks.startRun).toHaveBeenCalledWith({
-        name: 'created',
-        pageChatRequest: expect.objectContaining({
-          version: 3,
-          modelName: 'tool-model',
-          prompt,
-        }),
-      })
+      expect(mocks.startRun).toHaveBeenCalledWith(
+        {
+          name: 'created',
+          pageChatRequest: expect.objectContaining({
+            version: 3,
+            modelName: 'tool-model',
+            prompt,
+          }),
+        },
+        { mute: true },
+      )
       expect(mocks.push).toHaveBeenCalledWith({
         name: 'AiPageBuilderEditor',
         params: { name: 'created' },

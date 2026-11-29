@@ -1,4 +1,4 @@
-import { computed, watch } from 'vue'
+import { computed, onScopeDispose, watch } from 'vue'
 import { useRouteQuery } from '@vueuse/router'
 import { useQuery } from '@tanstack/vue-query'
 import { aiPageBuilderApi, aiPageBuilderChatApi, type SilentRequestConfig } from '../api/clients'
@@ -10,7 +10,7 @@ export function usePageListQuery() {
     transform: (value) => Math.max(1, Number(value) || 1),
   })
   const size = useRouteQuery<number>('size', 20, {
-    transform: (value) => Math.max(1, Number(value) || 1),
+    transform: (value) => Math.min(100, Math.max(1, Number(value) || 1)),
   })
   const keyword = useRouteQuery<string>('keyword', '')
   const status = useRouteQuery<'published' | 'unpublished' | undefined>('status')
@@ -18,6 +18,16 @@ export function usePageListQuery() {
   watch([status, sort], () => {
     page.value = 1
   })
+  // SearchInput may write every keystroke to the URL; debounce the reset so typing does
+  // not refetch the previous page once per character.
+  let keywordTimer: ReturnType<typeof setTimeout> | undefined
+  watch(keyword, () => {
+    clearTimeout(keywordTimer)
+    keywordTimer = setTimeout(() => {
+      page.value = 1
+    }, 300)
+  })
+  onScopeDispose(() => clearTimeout(keywordTimer))
   const listParams = computed(() => ({
     page: page.value,
     size: size.value,

@@ -36,6 +36,8 @@ const emit = defineEmits<{
   removeAnnotation: [id: string]
 }>()
 const prompt = shallowRef('')
+// Keep unfinished prompts per conversation so switching sessions does not discard them.
+const promptDrafts = new Map<string, string>()
 const annotationsOpen = shallowRef(false)
 watch(
   () => props.annotations.length,
@@ -153,8 +155,9 @@ watch(
   },
   { deep: true },
 )
-watch(sessionId, () => {
-  prompt.value = ''
+watch(sessionId, (next, previous) => {
+  if (previous) promptDrafts.set(previous, prompt.value)
+  prompt.value = (next && promptDrafts.get(next)) || ''
 })
 const currentSession = computed(() =>
   sessions.value.find((item) => item.sessionId === sessionId.value),
@@ -190,16 +193,26 @@ async function submit() {
   const text = prompt.value
   const requestPrompt = text.trim() || (props.annotations.length ? '按照批注修改页面' : '')
   if (!requestPrompt) return
+  const session = sessionId.value
   // Clear right away: send() only resolves after the whole run finishes.
   prompt.value = ''
+  if (session) promptDrafts.delete(session)
   annotationsOpen.value = false
-  if (!(await send(requestPrompt))) prompt.value = text
+  if (!(await send(requestPrompt))) restorePrompt(session, text)
 }
 async function submitSteer() {
   const text = prompt.value.trim()
   if (props.disabled || !canSteer.value || !text) return
+  const session = sessionId.value
   prompt.value = ''
-  if (!(await steer(text))) prompt.value = text
+  if (session) promptDrafts.delete(session)
+  if (!(await steer(text))) restorePrompt(session, text)
+}
+function restorePrompt(session: string | undefined, text: string) {
+  if (!text) return
+  // A slow failure must not leak the old prompt into a session the user switched to.
+  if (session && session !== sessionId.value) promptDrafts.set(session, text)
+  else prompt.value = text
 }
 async function retry() {
   if (!props.disabled && canSend.value && lastPrompt.value) {
