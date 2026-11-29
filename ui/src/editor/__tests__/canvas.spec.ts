@@ -156,7 +156,7 @@ describe('theme preview canvas', () => {
     expect(wrapper.emitted('update:document')).toBeUndefined()
   })
 
-  it('intercepts navigation and emits an immutable source edit, freezing repeated edits until the new preview loads', async () => {
+  it('intercepts navigation and mirrors a source edit into the canvas before the next render', async () => {
     const wrapper = render()
     const canvas = await load(wrapper)
     expect((await click(canvas, 'a')).defaultPrevented).toBe(true)
@@ -171,7 +171,7 @@ describe('theme preview canvas', () => {
       html: '<section><h2>Hello</h2><a href="/destination">New link text</a></section>',
     })
     expect(document.html).toContain('>Link<')
-    expect(canvas.querySelector('a')!.textContent).toBe('Link')
+    expect(canvas.querySelector('a')!.textContent).toBe('New link text')
     expect(wrapper.get('fieldset').attributes('disabled')).toBeDefined()
     await wrapper.get('textarea').setValue('Stale overwrite')
     await button(wrapper, '删除').trigger('click')
@@ -186,6 +186,39 @@ describe('theme preview canvas', () => {
     expect(wrapper.get('fieldset').attributes('disabled')).toBeUndefined()
     await wrapper.get('textarea').setValue('Next edit')
     expect(wrapper.emitted('update:document')).toHaveLength(2)
+  })
+
+  it('keeps accepting edits while server validation is still in flight', async () => {
+    const wrapper = render()
+    const canvas = await load(wrapper)
+    await click(canvas, 'h2')
+    await wrapper.get('textarea').setValue('First')
+    const changed = emittedDocument(wrapper)
+    expect(wrapper.get('fieldset').attributes('disabled')).toBeDefined()
+    // A transient "not validated yet" must not close the canvas: only `disabled`
+    // (locked or invalid) and a stale DOM snapshot may stop edits.
+    await wrapper.setProps({ document: changed, validated: false, validating: true })
+    expect(wrapper.get('fieldset').attributes('disabled')).toBeUndefined()
+    expect(mocks.renderPagePreview).toHaveBeenCalledTimes(1)
+    expect(canvas.querySelector('h2')?.textContent).toBe('First')
+    await wrapper.get('textarea').setValue('Second')
+    expect(wrapper.emitted('update:document')).toHaveLength(2)
+    expect(changed.html).toContain('First')
+  })
+
+  it('defers theme renders while inactive and catches up when reactivated', async () => {
+    const wrapper = render()
+    await load(wrapper)
+    expect(mocks.renderPagePreview).toHaveBeenCalledTimes(1)
+    await wrapper.setProps({ active: false })
+    const newer = { ...document, html: '<p>Inactive edit</p>' }
+    await wrapper.setProps({ document: newer })
+    await flushPromises()
+    expect(mocks.renderPagePreview).toHaveBeenCalledTimes(1)
+    await wrapper.setProps({ active: true })
+    await flushPromises()
+    expect(mocks.renderPagePreview).toHaveBeenCalledTimes(2)
+    expect(mocks.renderPagePreview).toHaveBeenLastCalledWith('demo', newer, expect.any(AbortSignal))
   })
 
   it('edits link attributes and applies block operations using source-relative paths', async () => {

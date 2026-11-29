@@ -61,8 +61,11 @@ const {
   dirty,
   error,
   validationError,
-  validationState,
+  validating,
+  invalid,
   valid,
+  editable,
+  saveable,
   canUndo,
   canRedo,
   adopt,
@@ -211,15 +214,23 @@ async function reload() {
   await load()
 }
 async function saveDraft() {
+  await persistDraft('草稿已保存')
+}
+async function saveAndRerun() {
+  return persistDraft('草稿已保存，运行视图正在刷新')
+}
+async function persistDraft(message: string) {
   try {
     if (await save()) {
       // The saved revision snapshots the current theme, so drop any stale identity.
       refreshThemeContext()
-      Toast.success('草稿已保存')
+      Toast.success(message)
+      return true
     }
   } catch (e) {
     Toast.error(errorMessage(e))
   }
+  return false
 }
 function back() {
   if (agentActive.value)
@@ -236,7 +247,7 @@ function preview() {
   window.open(pagePreviewUrl(detail.value.page.name), '_blank', 'noopener')
 }
 async function publish(unpublish = false) {
-  if (!detail.value || locked.value || (!unpublish && (dirty.value || !valid.value))) return
+  if (!detail.value || locked.value || (!unpublish && (dirty.value || !saveable.value))) return
   if (!unpublish && !detail.value.page.publishedRevision) return
   const scripted = !!detail.value.document.js
   try {
@@ -301,7 +312,7 @@ async function applySettingsAndClose(value: Parameters<typeof applySettings>[0])
         :busy="busy"
         :locked="locked"
         :dirty="dirty"
-        :valid="valid"
+        :saveable="saveable"
         :can-undo="canUndo"
         :can-redo="canRedo"
         :ready="!!detail && !loading"
@@ -385,7 +396,7 @@ async function applySettingsAndClose(value: Parameters<typeof applySettings>[0])
             class="apb-workspace-pane border-r border-border"
             :class="{ 'apb-workspace-pane--mobile-active': mobilePanel === 'chat' }"
             :page-name="detail.page.name"
-            :disabled="busy || preparing || !valid || settingsOpen || historyOpen"
+            :disabled="busy || preparing || !saveable || settingsOpen || historyOpen"
             :dirty="dirty"
             :page-version="detail.page.version"
             :prepare="prepareChat"
@@ -426,22 +437,18 @@ async function applySettingsAndClose(value: Parameters<typeof applySettings>[0])
             <div class="relative min-h-0 flex-1">
               <!-- overlay: the validation notice must never push the canvas up and down -->
               <div
-                v-if="!valid"
+                v-if="validating || invalid"
                 class="absolute inset-x-0 z-10 border-b px-4 py-2 text-xs leading-5"
                 :class="[
                   view === 'source' && !streamPreview ? 'top-11' : 'top-0',
-                  validationState === 'invalid'
+                  invalid
                     ? 'border-danger/20 bg-danger-soft text-danger-strong'
                     : 'border-warning/20 bg-warning-soft text-warning-strong',
                 ]"
                 role="status"
               >
-                {{
-                  validationState === 'pending' ? '正在校验源码，画布暂未同步…' : validationError
-                }}
-                <span v-if="validationState === 'invalid'">
-                  画布保留上次有效内容，请修正源码。
-                </span>
+                {{ invalid ? validationError : '正在校验源码…' }}
+                <span v-if="invalid"> 画布保留上次有效内容，请修正源码。 </span>
               </div>
               <div class="h-full overflow-auto [&>*]:min-h-full">
                 <StreamingCanvas
@@ -459,6 +466,9 @@ async function applySettingsAndClose(value: Parameters<typeof applySettings>[0])
                   :document="detail.document"
                   :device="device"
                   :page-version="detail.page.version"
+                  :dirty="dirty"
+                  :saving="saving"
+                  :save="saveAndRerun"
                 />
                 <VisualEditor
                   v-show="view === 'visual' && !streamPreview"
@@ -466,7 +476,9 @@ async function applySettingsAndClose(value: Parameters<typeof applySettings>[0])
                   :document="working"
                   :page-version="detail.page.version"
                   :validated="valid"
-                  :disabled="locked || !valid"
+                  :validating="validating"
+                  :active="view === 'visual' && !streamPreview"
+                  :disabled="locked || !editable"
                   :device="device"
                   :root-state="rootState"
                   :root-states="rootStates"
@@ -474,7 +486,7 @@ async function applySettingsAndClose(value: Parameters<typeof applySettings>[0])
                   @annotate="annotate"
                   @update:document="change"
                 /><SourceEditor
-                  v-if="view === 'source' && !streamPreview"
+                  v-show="view === 'source' && !streamPreview"
                   :document="working"
                   :disabled="locked"
                   @change="patch"
@@ -499,7 +511,7 @@ async function applySettingsAndClose(value: Parameters<typeof applySettings>[0])
     v-if="historyOpen && working && detail"
     :name="detail.page.name"
     :current="working"
-    :busy="locked || !valid"
+    :busy="locked || !saveable"
     :draft-revision="detail.page.draftRevision"
     :published-revision="detail.page.publishedRevision"
     @close="historyOpen = false"
