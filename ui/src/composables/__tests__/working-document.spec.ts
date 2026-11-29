@@ -42,6 +42,19 @@ function setup() {
   return state
 }
 describe('working document', () => {
+  it('mutes repeat validation failures once the document is already invalid', async () => {
+    const state = setup()
+    api.validate.mockRejectedValueOnce(new Error('HTML 无效'))
+    state.patch({ html: '<p>broken' })
+    await vi.advanceTimersByTimeAsync(400)
+    expect(state.invalid.value).toBe(true)
+    expect(api.validate.mock.calls[0]?.[1]).toMatchObject({ mute: false })
+
+    state.patch({ html: '<p>still broken' })
+    await vi.advanceTimersByTimeAsync(400)
+    expect(api.validate.mock.calls[1]?.[1]).toMatchObject({ mute: true })
+  })
+
   it('does not dirty, convert or save an untouched legacy document before agent start', async () => {
     const state = setup()
     expect(state.dirty.value).toBe(false)
@@ -141,7 +154,7 @@ describe('working document', () => {
           js: 'document.body.dataset.ready = "yes"',
         },
       },
-      { signal: expect.any(AbortSignal) },
+      { signal: expect.any(AbortSignal), mute: false },
     )
     api.save.mockImplementation(async (args) => ({
       data: page(
