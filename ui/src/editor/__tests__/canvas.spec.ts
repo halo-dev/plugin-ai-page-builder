@@ -792,7 +792,7 @@ describe('theme preview canvas', () => {
     resize.notify()
     await nextTick()
     expect(frame.style.transform).toBe('scale(1.1)')
-    await wrapper.get('button[aria-label="适应画布"]').trigger('click')
+    await wrapper.get('button[aria-label^="适应画布"]').trigger('click')
     expect(frame.style.transform).toBe('scale(0.5)')
     expect(frame.style.width).toBe('390px')
     expect(wrap.style.width).toBe('195px')

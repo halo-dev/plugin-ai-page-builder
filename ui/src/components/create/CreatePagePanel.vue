@@ -156,7 +156,7 @@ function submit() {
     </div>
     <div class="mt-6 max-h-52 space-y-3 overflow-y-auto pr-1">
       <div v-for="group in promptPresetGroups" :key="group.label">
-        <p class="mb-1.5 text-xs text-gray-400">{{ group.label }}</p>
+        <p class="mb-1.5 text-xs text-gray-500">{{ group.label }}</p>
         <div class="flex flex-wrap gap-1.5">
           <button
             v-for="preset in group.presets"
@@ -173,14 +173,14 @@ function submit() {
     <div class="mt-6 flex justify-center gap-4">
       <button
         type="button"
-        class="text-xs text-gray-400 underline hover:text-gray-600"
+        class="text-xs text-gray-500 underline hover:text-gray-700"
         @click="manualOpen = true"
       >
         手动创建页面
       </button>
       <button
         type="button"
-        class="text-xs text-gray-400 underline hover:text-gray-600"
+        class="text-xs text-gray-500 underline hover:text-gray-700"
         @click="importOpen = true"
       >
         导入页面

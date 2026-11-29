@@ -70,7 +70,7 @@ function guardClose(event: MouseEvent) {
       <div v-if="aiAvailable" class="mt-4">
         <div class="mb-2 flex items-baseline justify-between gap-2">
           <label class="text-sm font-medium text-gray-700">审查模型</label>
-          <span class="text-xs text-gray-400">可选</span>
+          <span class="text-xs text-gray-500">可选</span>
         </div>
         <div class="apb-model">
           <FormKit

@@ -23,6 +23,12 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
+    environmentOptions: {
+      jsdom: {
+        url: 'http://localhost:3000',
+      },
+    },
+    setupFiles: ['./vitest.setup.ts'],
     server: { deps: { inline: ['@halo-dev/ai-foundation-sdk'] } },
     exclude: [...configDefaults.exclude, 'e2e/**'],
     root: fileURLToPath(new URL('./', import.meta.url)),

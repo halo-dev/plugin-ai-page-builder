@@ -103,7 +103,7 @@ watch(prompt, async () => {
       <button
         v-if="running"
         type="button"
-        class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-gray-200 text-gray-600 transition-colors hover:bg-gray-100 disabled:opacity-40"
+        class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-gray-200 text-gray-600 transition-colors hover:bg-gray-100 disabled:opacity-40 md:h-8 md:w-8"
         v-tooltip="'停止'"
         aria-label="停止"
         :disabled="!canStop"
@@ -114,7 +114,7 @@ watch(prompt, async () => {
       <button
         v-if="steering"
         type="button"
-        class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gray-900 text-white transition hover:bg-gray-700 disabled:pointer-events-none disabled:opacity-40"
+        class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gray-900 text-white transition hover:bg-gray-700 disabled:pointer-events-none disabled:opacity-40 md:h-8 md:w-8"
         v-tooltip="'发送补充要求'"
         aria-label="发送补充要求"
         :disabled="steerDisabled"
@@ -125,7 +125,7 @@ watch(prompt, async () => {
       <button
         v-else-if="!running"
         type="button"
-        class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gray-900 text-white transition hover:bg-gray-700 disabled:pointer-events-none disabled:opacity-40"
+        class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gray-900 text-white transition hover:bg-gray-700 disabled:pointer-events-none disabled:opacity-40 md:h-8 md:w-8"
         v-tooltip="'发送'"
         aria-label="发送"
         :disabled="sendDisabled"

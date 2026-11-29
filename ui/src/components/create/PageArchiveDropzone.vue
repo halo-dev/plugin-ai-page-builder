@@ -36,7 +36,7 @@ function dropFile(event: DragEvent) {
   <div>
     <div class="mb-2 flex items-baseline justify-between gap-2">
       <label for="page-archive" class="text-sm font-medium text-gray-700">页面包 ZIP</label>
-      <span class="text-xs text-gray-400">最大 4 MiB</span>
+      <span class="text-xs text-gray-500">最大 4 MiB</span>
     </div>
     <input
       id="page-archive"
