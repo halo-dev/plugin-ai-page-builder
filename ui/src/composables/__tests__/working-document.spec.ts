@@ -42,6 +42,19 @@ function setup() {
   return state
 }
 describe('working document', () => {
+  it('mutes repeat validation failures once the document is already invalid', async () => {
+    const state = setup()
+    api.validate.mockRejectedValueOnce(new Error('HTML 无效'))
+    state.patch({ html: '<p>broken' })
+    await vi.advanceTimersByTimeAsync(400)
+    expect(state.invalid.value).toBe(true)
+    expect(api.validate.mock.calls[0]?.[1]).toMatchObject({ mute: false })
+
+    state.patch({ html: '<p>still broken' })
+    await vi.advanceTimersByTimeAsync(400)
+    expect(api.validate.mock.calls[1]?.[1]).toMatchObject({ mute: true })
+  })
+
   it('does not dirty, convert or save an untouched legacy document before agent start', async () => {
     const state = setup()
     expect(state.dirty.value).toBe(false)
@@ -91,6 +104,7 @@ describe('working document', () => {
     finish()
     await Promise.resolve()
     expect(state.valid.value).toBe(false)
+    expect(state.editable.value).toBe(false)
     expect(state.validationError.value).toBe('CSS 无效')
     expect(state.document.value?.css).toBe('invalid')
     await expect(state.prepareAgent()).rejects.toThrow('校验')
@@ -127,8 +141,11 @@ describe('working document', () => {
     state.patch({ js: 'document.body.dataset.ready = "yes"' })
     expect(state.document.value?.schemaVersion).toBe(2)
     expect(state.dirty.value).toBe(true)
-    expect(state.valid.value).toBe(false)
+    expect(state.validating.value).toBe(true)
+    expect(state.valid.value).toBe(true)
+    expect(state.saveable.value).toBe(false)
     await vi.advanceTimersByTimeAsync(400)
+    expect(state.saveable.value).toBe(true)
     expect(api.validate).toHaveBeenCalledWith(
       {
         validatePageContentRequest: {
@@ -137,7 +154,7 @@ describe('working document', () => {
           js: 'document.body.dataset.ready = "yes"',
         },
       },
-      { signal: expect.any(AbortSignal) },
+      { signal: expect.any(AbortSignal), mute: false },
     )
     api.save.mockImplementation(async (args) => ({
       data: page(
@@ -171,10 +188,14 @@ describe('working document', () => {
     expect(state.detail.value?.document).toBe(saved)
     expect(state.document.value).toBe(working)
     expect(state.dirty.value).toBe(true)
-    expect(state.validationState.value).toBe('pending')
+    expect(state.validationState.value).toBe('valid')
+    expect(state.validating.value).toBe(true)
+    expect(state.editable.value).toBe(true)
+    expect(state.saveable.value).toBe(false)
     expect(api.save).not.toHaveBeenCalled()
     await vi.advanceTimersByTimeAsync(400)
     expect(state.valid.value).toBe(true)
+    expect(state.saveable.value).toBe(true)
     state.move('undo')
     expect(state.document.value).toEqual(legacy)
     expect(state.dirty.value).toBe(false)
@@ -218,6 +239,30 @@ describe('working document', () => {
     expect(state.document.value?.html).toBe('Unsaved')
     expect(state.dirty.value).toBe(true)
     expect(api.updateSlug).toHaveBeenCalledTimes(1)
+  })
+  it('keeps the canvas editable while validation is in flight and blocks save until it settles', async () => {
+    const state = setup()
+    let finish!: () => void
+    api.validate.mockImplementationOnce(
+      () =>
+        new Promise<void>((resolve) => {
+          finish = resolve
+        }),
+    )
+    state.patch({ html: '<p>Still typing</p>' })
+    await vi.advanceTimersByTimeAsync(400)
+    expect(api.validate).toHaveBeenCalledTimes(1)
+    expect(state.validating.value).toBe(true)
+    expect(state.invalid.value).toBe(false)
+    expect(state.editable.value).toBe(true)
+    expect(state.saveable.value).toBe(false)
+    await expect(state.save()).rejects.toThrow('校验')
+    expect(api.save).not.toHaveBeenCalled()
+    finish()
+    await Promise.resolve()
+    expect(state.validating.value).toBe(false)
+    expect(state.validationState.value).toBe('valid')
+    expect(state.saveable.value).toBe(true)
   })
   it.each(['agentRunning', 'preparing'] as const)('blocks slug updates while %s', async (lock) => {
     const state = setup()

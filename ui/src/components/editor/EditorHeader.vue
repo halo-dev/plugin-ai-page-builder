@@ -19,7 +19,7 @@ const props = defineProps<{
   busy: boolean
   locked: boolean
   dirty: boolean
-  valid: boolean
+  saveable: boolean
   canUndo: boolean
   canRedo: boolean
   ready: boolean
@@ -138,7 +138,7 @@ const status = computed(() => {
       <button
         type="button"
         class="apb-btn-outline"
-        :disabled="locked || !dirty || !valid"
+        :disabled="locked || !dirty || !saveable"
         @click="emit('save')"
       >
         <IconSpinner v-if="busy" class="animate-spin text-sm" />
@@ -151,11 +151,11 @@ const status = computed(() => {
         :title="page.title"
         :slug="page.slug"
         :version="page.version"
-        :disabled="locked || dirty || !valid"
+        :disabled="locked || dirty || !saveable"
         :scripted="scripted"
         :writes="writes"
       >
-        <button type="button" class="apb-btn-primary" :disabled="locked || dirty || !valid">
+        <button type="button" class="apb-btn-primary" :disabled="locked || dirty || !saveable">
           <IconRocket class="text-sm" />
           发布
         </button>
@@ -164,7 +164,7 @@ const status = computed(() => {
         v-else
         type="button"
         class="apb-btn-primary"
-        :disabled="locked || dirty || !valid || busy"
+        :disabled="locked || dirty || !saveable || busy"
         @click="emit('publish')"
       >
         <IconRocket class="text-sm" />
