@@ -1,5 +1,5 @@
 import { computed, onScopeDispose, shallowRef } from 'vue'
-import { aiPageBuilderChatApi } from '../api/clients'
+import { aiPageBuilderChatApi, type SilentRequestConfig } from '../api/clients'
 import { usePageWrites, type PagePropertiesPatch } from './usePageWrites'
 import { errorMessage } from '../utils/error'
 import type { PageDetail, PageDocument } from '../api/generated'
@@ -73,10 +73,13 @@ export function useWorkingDocument() {
               js: snapshot.js ?? '',
             },
           },
-          // Not muted: a 401 here must still raise the login-expired dialog, since a
-          // failed validation disables save/publish and no other primary action could
-          // re-trigger authentication.
-          { signal: controller.signal },
+          {
+            signal: controller.signal,
+            // The first failure may still raise the global login-expired dialog; once the
+            // document is already invalid the inline banner is enough and typing must not
+            // stack a toast per keystroke.
+            mute: validationState.value === 'invalid',
+          } as SilentRequestConfig,
         )
         if (request === sequence) {
           validationState.value = 'valid'
