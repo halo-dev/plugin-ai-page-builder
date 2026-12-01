@@ -325,9 +325,10 @@ Badges are small 4px-radius rectangles, not pills. The canvas selection is the o
 
 ### Segmented Control
 
-- **Track:** 8px radius, divider fill, 2px padding; 32px tall on desktop, 44px in touch mode.
-- **Active option:** paper fill, 6px radius, shadow-sm, ink text. Idle options use tool gray and darken on hover.
-- **Semantics:** these are toggle groups (`aria-pressed`), not tabs. Label each group for assistive technology.
+- **Source:** Halo's `VSegmentedControl`, `size="sm"` in editor chrome (32px track, 28px option, 12px label, 14px icon).
+- **Track:** 4px radius, divider fill, 2px padding. The active option is a paper fill with a 2px radius and shadow-sm; idle options use tool gray and darken on hover.
+- **Device switches:** icon-only options carry an `ariaLabel`, which the component also shows as the tooltip.
+- **Semantics:** native radio-group semantics, not tabs. Label each group for assistive technology.
 
 ### Page Card
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
+import { VSegmentedControl } from '@halo-dev/components'
 import IconRefresh from '~icons/mingcute/refresh-2-line'
 import IconEdit from '~icons/mingcute/edit-2-line'
 import IconCode from '~icons/mingcute/code-line'
@@ -8,7 +9,6 @@ import IconDesktop from '~icons/mingcute/computer-line'
 import IconMobile from '~icons/mingcute/cellphone-line'
 import IconTablet from '~icons/mingcute/pad-line'
 import type { PreviewDevice } from '../../editor/preview-canvas'
-import ApbSegmented from '../ui/ApbSegmented.vue'
 
 defineProps<{
   locked: boolean
@@ -28,30 +28,12 @@ const device = defineModel<PreviewDevice>('device', { required: true })
 const viewOptions = [
   { value: 'visual', label: '编辑', icon: IconEdit },
   { value: 'source', label: '源码', icon: IconCode },
-  { value: 'runtime', label: '运行', icon: IconPlay, title: '运行已保存的草稿，脚本在沙箱中执行' },
+  { value: 'runtime', label: '运行', icon: IconPlay },
 ] as const
 const deviceOptions = [
-  {
-    value: 'desktop',
-    label: '桌面',
-    icon: IconDesktop,
-    title: '桌面 1280px',
-    labelClass: 'md:hidden',
-  },
-  {
-    value: 'tablet',
-    label: '平板',
-    icon: IconTablet,
-    title: '平板 768px',
-    labelClass: 'md:hidden',
-  },
-  {
-    value: 'mobile',
-    label: '手机',
-    icon: IconMobile,
-    title: '手机 390px',
-    labelClass: 'md:hidden',
-  },
+  { value: 'desktop', icon: IconDesktop, ariaLabel: '桌面 1280px' },
+  { value: 'tablet', icon: IconTablet, ariaLabel: '平板 768px' },
+  { value: 'mobile', icon: IconMobile, ariaLabel: '手机 390px' },
 ] as const
 </script>
 
@@ -59,11 +41,11 @@ const deviceOptions = [
   <div
     class="flex shrink-0 flex-wrap items-center gap-2 border-b border-gray-200 bg-white px-3 py-1.5 xl:h-11 xl:flex-nowrap xl:py-0"
   >
-    <ApbSegmented
+    <VSegmentedControl
       v-model="view"
       :options="viewOptions"
       :disabled="locked"
-      touch
+      size="sm"
       aria-label="编辑视图"
     />
     <span
@@ -134,11 +116,11 @@ const deviceOptions = [
       >
         <component :is="previewModeIcon.icon" class="text-base" />
       </button>
-      <ApbSegmented
+      <VSegmentedControl
         v-if="view !== 'source' || hasStreamPreview"
         v-model="device"
         :options="deviceOptions"
-        touch
+        size="sm"
         aria-label="预览设备"
       />
     </div>

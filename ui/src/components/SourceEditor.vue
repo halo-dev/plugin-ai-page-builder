@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue'
+import { VSegmentedControl } from '@halo-dev/components'
 import type { PageDocument } from '../api/generated'
-import ApbSegmented from './ui/ApbSegmented.vue'
 const props = defineProps<{ document: PageDocument; disabled: boolean }>()
 const emit = defineEmits<{ change: [value: Partial<Pick<PageDocument, 'html' | 'css' | 'js'>>] }>()
 const language = shallowRef<'html' | 'css' | 'js'>('html')
@@ -17,10 +17,11 @@ function change(value: string) {
 <template>
   <section class="flex h-full min-h-0 min-w-0 flex-col bg-white" aria-label="页面源码">
     <div class="flex h-11 shrink-0 items-center gap-2 border-b border-gray-200 px-3">
-      <ApbSegmented
+      <VSegmentedControl
         v-model="language"
         :options="languages"
         :disabled="disabled"
+        size="sm"
         aria-label="源码语言"
       />
       <span class="ml-auto text-xs text-gray-500">编辑后自动校验</span>

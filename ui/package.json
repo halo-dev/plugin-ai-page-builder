@@ -22,7 +22,7 @@
     "@codemirror/view": "^6.43.14",
     "@halo-dev/ai-foundation-sdk": "1.1.0",
     "@halo-dev/api-client": "^2.26.0",
-    "@halo-dev/components": "^2.26.0",
+    "@halo-dev/components": "https://pkg.pr.new/@halo-dev/components@e8f29e0",
     "@halo-dev/ui-shared": "^2.26.0",
     "@tanstack/vue-query": "^4.44.0",
     "@vueuse/core": "^14.4.0",

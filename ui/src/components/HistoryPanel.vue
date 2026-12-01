@@ -1,7 +1,15 @@
 <script setup lang="ts">
 import { computed, shallowRef, useTemplateRef, watch } from 'vue'
 import { useQuery } from '@tanstack/vue-query'
-import { Toast, VAlert, VButton, VEmpty, VLoading, VModal } from '@halo-dev/components'
+import {
+  Toast,
+  VAlert,
+  VButton,
+  VEmpty,
+  VLoading,
+  VModal,
+  VSegmentedControl,
+} from '@halo-dev/components'
 import IconLink from '~icons/mingcute/link-line'
 import IconExternal from '~icons/mingcute/external-link-line'
 import IconEye from '~icons/mingcute/eye-line'
@@ -18,7 +26,6 @@ import FixedPreviewViewport from './FixedPreviewViewport.vue'
 import { usePreviewFrame } from '../composables/usePreviewFrame'
 import { fullTime, sourceLabel, timeAgo } from '../editor/revision-display'
 import RevisionList from './history/RevisionList.vue'
-import ApbSegmented from './ui/ApbSegmented.vue'
 
 const props = defineProps<{
   name: string
@@ -61,27 +68,9 @@ const viewOptions = [
 ] as const
 const device = shallowRef<PreviewDevice>(initialPreviewDevice())
 const deviceOptions = [
-  {
-    value: 'desktop',
-    label: '桌面',
-    icon: IconDesktop,
-    title: '桌面 1280px',
-    labelClass: 'md:hidden',
-  },
-  {
-    value: 'tablet',
-    label: '平板',
-    icon: IconTablet,
-    title: '平板 768px',
-    labelClass: 'md:hidden',
-  },
-  {
-    value: 'mobile',
-    label: '手机',
-    icon: IconMobile,
-    title: '手机 390px',
-    labelClass: 'md:hidden',
-  },
+  { value: 'desktop', icon: IconDesktop, ariaLabel: '桌面 1280px' },
+  { value: 'tablet', icon: IconTablet, ariaLabel: '平板 768px' },
+  { value: 'mobile', icon: IconMobile, ariaLabel: '手机 390px' },
 ] as const
 
 // The diff tab compares against the revision's own parent revision, not the current draft
@@ -184,14 +173,19 @@ function refetchDetails() {
                 </template>
               </p>
             </div>
-            <ApbSegmented
+            <VSegmentedControl
               v-if="view === 'preview'"
               v-model="device"
               :options="deviceOptions"
-              touch
+              size="sm"
               aria-label="预览设备"
             />
-            <ApbSegmented v-model="view" :options="viewOptions" touch aria-label="历史视图" />
+            <VSegmentedControl
+              v-model="view"
+              :options="viewOptions"
+              size="sm"
+              aria-label="历史视图"
+            />
             <div class="flex items-center gap-1">
               <button
                 type="button"

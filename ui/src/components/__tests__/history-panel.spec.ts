@@ -82,6 +82,12 @@ vi.mock('@halo-dev/components', () => ({
     emits: ['click'],
     template: '<button :disabled="disabled" @click="$emit(\'click\')"><slot /></button>',
   },
+  VSegmentedControl: {
+    props: ['modelValue', 'options', 'disabled'],
+    emits: ['update:modelValue'],
+    template:
+      '<div><button v-for="option in options" :key="option.value" type="button" :disabled="disabled" @click="$emit(\'update:modelValue\', option.value)">{{ option.label }}</button></div>',
+  },
 }))
 // CodeMirror cannot render in jsdom; the diff editor is covered by its own rendering in app.
 vi.mock('../SourceComparison.vue', () => ({
