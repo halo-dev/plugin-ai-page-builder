@@ -46,11 +46,14 @@ vi.mock('vue-router', () => ({
 }))
 vi.mock('@halo-dev/components', () => ({
   VButton: defineComponent({
-    props: ['disabled'],
+    props: ['disabled', 'label'],
     setup:
       (props, { slots, attrs }) =>
       () =>
-        h('button', { ...attrs, disabled: props.disabled }, slots.default?.()),
+        h('button', { ...attrs, disabled: props.disabled, 'aria-label': props.label }, [
+          slots.icon?.(),
+          slots.default?.(),
+        ]),
   }),
   VModal: defineComponent({
     name: 'VModal',

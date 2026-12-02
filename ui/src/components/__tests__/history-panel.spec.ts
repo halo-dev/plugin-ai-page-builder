@@ -78,9 +78,10 @@ vi.mock('@halo-dev/components', () => ({
     template: '<div data-test="alert">{{ title }}<slot name="actions" /></div>',
   },
   VButton: {
-    props: ['disabled'],
+    props: ['disabled', 'label'],
     emits: ['click'],
-    template: '<button :disabled="disabled" @click="$emit(\'click\')"><slot /></button>',
+    template:
+      '<button :disabled="disabled" :aria-label="label" @click="$emit(\'click\')"><slot name="icon" /><slot /></button>',
   },
   VSegmentedControl: {
     props: ['modelValue', 'options', 'disabled'],

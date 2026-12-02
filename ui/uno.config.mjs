@@ -10,8 +10,6 @@ export default defineConfig({
     'apb-btn-outline': 'apb-btn border border-gray-200 bg-white text-gray-700 hover:bg-gray-50',
     'apb-btn-ghost': 'apb-btn text-gray-600 hover:bg-gray-100',
     'apb-btn-danger': 'apb-btn text-red-600 hover:bg-red-50',
-    'apb-icon-btn':
-      'inline-flex items-center justify-center h-8 w-8 rounded-lg text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 disabled:opacity-40 disabled:pointer-events-none',
     'apb-chip': 'inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs leading-5',
     // border-solid is required: Halo console resets border-style:none on form elements globally.
     'apb-input':

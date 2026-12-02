@@ -9,7 +9,7 @@ import {
   watch,
 } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Toast, VLoading, VSegmentedControl } from '@halo-dev/components'
+import { Toast, VButton, VLoading, VSegmentedControl } from '@halo-dev/components'
 import IconClose from '~icons/mingcute/close-line'
 import IconRefresh from '~icons/mingcute/refresh-2-line'
 import IconChat from '~icons/mingcute/chat-3-line'
@@ -334,14 +334,9 @@ async function applySettingsAndClose(value: Parameters<typeof applySettings>[0])
       >
         <IconRefresh class="text-sm" />载入最新版本
       </button>
-      <button
-        type="button"
-        class="apb-icon-btn h-7 w-7 text-red-400 hover:bg-red-100 hover:text-red-700"
-        aria-label="关闭"
-        @click="error = ''"
-      >
-        <IconClose class="text-sm" />
-      </button>
+      <VButton size="xs" type="danger" variant="ghost" label="关闭" @click="error = ''">
+        <template #icon><IconClose class="text-sm" /></template>
+      </VButton>
     </div>
     <div
       v-if="themeMismatch"

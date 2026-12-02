@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { VButton } from '@halo-dev/components'
 import IconArrowLeft from '~icons/mingcute/arrow-left-line'
 import IconUndo from '~icons/mingcute/back-line'
 import IconRedo from '~icons/mingcute/forward-line'
@@ -54,15 +55,9 @@ const status = computed(() => {
   <header
     class="flex shrink-0 flex-wrap items-center gap-1.5 border-b border-gray-200 bg-white px-3 py-1.5 md:h-12 md:flex-nowrap md:py-0"
   >
-    <button
-      type="button"
-      class="apb-icon-btn"
-      aria-label="返回页面列表"
-      v-tooltip="'返回页面列表'"
-      @click="emit('back')"
-    >
-      <IconArrowLeft class="text-base" />
-    </button>
+    <VButton size="sm" variant="ghost" label="返回页面列表" @click="emit('back')">
+      <template #icon><IconArrowLeft class="text-base" /></template>
+    </VButton>
     <div class="min-w-0">
       <h1 class="max-w-56 truncate text-sm font-semibold leading-5" :title="title">{{ title }}</h1>
     </div>
@@ -83,57 +78,52 @@ const status = computed(() => {
       v-if="page && ready"
       class="ml-auto flex max-w-full items-center gap-1 overflow-x-auto max-md:w-full"
     >
-      <button
-        type="button"
-        class="apb-icon-btn"
+      <VButton
+        size="sm"
+        variant="ghost"
+        label="撤销（⌘/Ctrl Z）"
         :disabled="locked || !canUndo"
-        v-tooltip="'撤销（⌘/Ctrl Z）'"
-        aria-label="撤销"
         @click="emit('undo')"
       >
-        <IconUndo class="text-base" />
-      </button>
-      <button
-        type="button"
-        class="apb-icon-btn"
+        <template #icon><IconUndo class="text-base" /></template>
+      </VButton>
+      <VButton
+        size="sm"
+        variant="ghost"
+        label="重做（⌘/Ctrl Shift Z）"
         :disabled="locked || !canRedo"
-        v-tooltip="'重做（⌘/Ctrl Shift Z）'"
-        aria-label="重做"
         @click="emit('redo')"
       >
-        <IconRedo class="text-base" />
-      </button>
+        <template #icon><IconRedo class="text-base" /></template>
+      </VButton>
       <span class="mx-1 h-4 w-px bg-gray-200" />
-      <button
-        type="button"
-        class="apb-icon-btn"
+      <VButton
+        size="sm"
+        variant="ghost"
+        label="页面设置"
         :disabled="locked"
-        v-tooltip="'页面设置'"
-        aria-label="页面设置"
         @click="emit('settings')"
       >
-        <IconSettings class="text-base" />
-      </button>
-      <button
-        type="button"
-        class="apb-icon-btn"
+        <template #icon><IconSettings class="text-base" /></template>
+      </VButton>
+      <VButton
+        size="sm"
+        variant="ghost"
+        label="历史版本"
         :disabled="locked"
-        v-tooltip="'历史版本'"
-        aria-label="历史版本"
         @click="emit('history')"
       >
-        <IconHistory class="text-base" />
-      </button>
-      <button
-        type="button"
-        class="apb-icon-btn"
+        <template #icon><IconHistory class="text-base" /></template>
+      </VButton>
+      <VButton
+        size="sm"
+        variant="ghost"
+        label="预览（新窗口）"
         :disabled="locked"
-        v-tooltip="'预览（新窗口）'"
-        aria-label="预览"
         @click="emit('preview')"
       >
-        <IconExternal class="text-base" />
-      </button>
+        <template #icon><IconExternal class="text-base" /></template>
+      </VButton>
       <span class="mx-1 h-4 w-px bg-gray-200" />
       <button
         type="button"

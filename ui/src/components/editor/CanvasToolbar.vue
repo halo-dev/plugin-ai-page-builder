@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
-import { VSegmentedControl } from '@halo-dev/components'
+import { VButton, VSegmentedControl } from '@halo-dev/components'
 import IconRefresh from '~icons/mingcute/refresh-2-line'
 import IconEdit from '~icons/mingcute/edit-2-line'
 import IconCode from '~icons/mingcute/code-line'
@@ -96,26 +96,24 @@ const deviceOptions = [
       >运行的是已保存草稿</span
     >
     <div class="ml-auto flex items-center gap-2">
-      <button
+      <VButton
         v-if="view === 'runtime'"
-        type="button"
-        class="apb-icon-btn"
-        v-tooltip="'重新运行'"
-        aria-label="重新运行"
+        size="sm"
+        variant="ghost"
+        label="重新运行"
         @click="emit('refresh')"
       >
-        <IconRefresh class="text-base" />
-      </button>
-      <button
+        <template #icon><IconRefresh class="text-base" /></template>
+      </VButton>
+      <VButton
         v-if="rootStateCount && view !== 'runtime'"
-        type="button"
-        class="apb-icon-btn"
-        v-tooltip="previewModeIcon.title"
-        :aria-label="previewModeIcon.title"
+        size="sm"
+        variant="ghost"
+        :label="previewModeIcon.title"
         @click="emit('cycle-preview-mode')"
       >
-        <component :is="previewModeIcon.icon" class="text-base" />
-      </button>
+        <template #icon><component :is="previewModeIcon.icon" class="text-base" /></template>
+      </VButton>
       <VSegmentedControl
         v-if="view !== 'source' || hasStreamPreview"
         v-model="device"

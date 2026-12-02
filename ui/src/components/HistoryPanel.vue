@@ -187,24 +187,12 @@ function refetchDetails() {
               aria-label="历史视图"
             />
             <div class="flex items-center gap-1">
-              <button
-                type="button"
-                class="apb-icon-btn"
-                v-tooltip="'复制预览链接'"
-                aria-label="复制预览链接"
-                @click="copyPreviewLink"
-              >
-                <IconLink />
-              </button>
-              <button
-                type="button"
-                class="apb-icon-btn"
-                v-tooltip="'在新窗口打开预览'"
-                aria-label="在新窗口打开预览"
-                @click="openPreview"
-              >
-                <IconExternal />
-              </button>
+              <VButton size="sm" variant="ghost" label="复制预览链接" @click="copyPreviewLink">
+                <template #icon><IconLink /></template>
+              </VButton>
+              <VButton size="sm" variant="ghost" label="在新窗口打开预览" @click="openPreview">
+                <template #icon><IconExternal /></template>
+              </VButton>
               <VButton
                 size="sm"
                 type="secondary"
