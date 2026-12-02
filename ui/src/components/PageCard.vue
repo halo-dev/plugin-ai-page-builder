@@ -141,8 +141,8 @@ const themeWarning = computed(() => {
           访问 ↗
         </VButton>
         <VDropdown>
-          <VButton ghost size="sm" :disabled="disabled" :aria-label="`${item.title}的操作`">
-            <IconMore />
+          <VButton size="sm" variant="ghost" :disabled="disabled" :label="`${item.title}的操作`">
+            <template #icon><IconMore /></template>
           </VButton>
           <template #popper>
             <VDropdownItem

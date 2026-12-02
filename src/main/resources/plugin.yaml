@@ -4,7 +4,7 @@ metadata:
   name: ai-page-builder
 spec:
   enabled: true
-  requires: ">=2.26.0"
+  requires: ">=2.28.0"
   pluginDependencies:
     "mcp-server?": ">=1.3.0 & <2.0.0"
     "ai-foundation?": ">=1.1.1 & <2.0.0"

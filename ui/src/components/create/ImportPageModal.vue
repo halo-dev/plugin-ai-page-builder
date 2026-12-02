@@ -35,22 +35,6 @@ const {
     void router.push({ name: 'AiPageBuilderEditor', params: { name: detail.page.name } })
   },
 })
-
-function close() {
-  if (!pending.value) emit('close')
-}
-
-function guardEscape(event: KeyboardEvent) {
-  if (pending.value) event.stopImmediatePropagation()
-}
-
-function guardClose(event: MouseEvent) {
-  if (!pending.value) return
-  // The default VModal header close button cannot be disabled, so stop the
-  // click before it reaches VModal and hides the dialog mid-review.
-  if ((event.target as HTMLElement | null)?.closest('.modal-header-actions'))
-    event.stopPropagation()
-}
 </script>
 
 <template>
@@ -58,10 +42,9 @@ function guardClose(event: MouseEvent) {
     title="导入页面"
     :width="640"
     :layer-closable="false"
-    @keyup.esc.capture="guardEscape"
-    @click.capture="guardClose"
+    :before-close="() => !pending"
     mount-to-body
-    @close="close"
+    @close="emit('close')"
     ref="modal"
   >
     <div>
