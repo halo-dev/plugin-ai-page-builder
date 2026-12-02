@@ -31,7 +31,8 @@ function create() {
   <VModal
     title="手动创建页面"
     :width="500"
-    @close="!createMutation.isPending.value && emit('close')"
+    :before-close="() => !createMutation.isPending.value"
+    @close="emit('close')"
     ref="modal"
   >
     <FormKit

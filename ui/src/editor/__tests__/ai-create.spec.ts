@@ -68,11 +68,14 @@ vi.mock('@halo-dev/components', async () => {
         ),
   })
   const button = defineComponent({
-    props: ['disabled'],
+    props: ['disabled', 'label'],
     setup:
       (props, { slots }) =>
       () =>
-        h('button', { disabled: props.disabled }, slots.default?.()),
+        h('button', { disabled: props.disabled, 'aria-label': props.label }, [
+          slots.icon?.(),
+          slots.default?.(),
+        ]),
   })
   return {
     ...Object.fromEntries(

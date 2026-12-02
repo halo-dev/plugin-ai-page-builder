@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, shallowRef, useTemplateRef, type CSSProperties } from 'vue'
+import { VButton } from '@halo-dev/components'
 import IconClose from '~icons/mingcute/close-line'
 import ImageReplaceDropdown from '../ImageReplaceDropdown.vue'
 import type { PageDocument } from '../../api/generated'
@@ -101,14 +102,9 @@ function replaceImage(url: string) {
       >
         父区块
       </button>
-      <button
-        type="button"
-        class="apb-icon-btn ml-auto h-6 w-6"
-        aria-label="取消选择"
-        @click="emit('close')"
-      >
-        <IconClose class="text-xs" />
-      </button>
+      <VButton class="ml-auto" size="xs" variant="ghost" label="取消选择" @click="emit('close')">
+        <template #icon><IconClose class="text-xs" /></template>
+      </VButton>
     </div>
     <template v-if="annotationTarget">
       <p class="mb-1.5 line-clamp-2 text-xs leading-5 text-gray-500">

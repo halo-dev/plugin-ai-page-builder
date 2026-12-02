@@ -79,6 +79,48 @@ vi.mock('@halo-dev/components', async (importOriginal) => {
         () =>
           h('button', { type: 'button', disabled: props.disabled }, slots.default?.()),
     }),
+    // The current @halo-dev/components build renders VModal through reka-ui dialogs,
+    // which recurse under jsdom. Emulate its close paths and beforeClose contract.
+    VModal: defineComponent({
+      props: ['title', 'width', 'layerClosable', 'beforeClose'],
+      emits: ['close'],
+      setup(props, { slots, emit, expose }) {
+        const close = async () => {
+          if (props.beforeClose && !(await props.beforeClose())) return
+          emit('close')
+        }
+        expose({ close })
+        return () =>
+          h(
+            'div',
+            {
+              class: 'modal-layer',
+              onClick: () => {
+                if (props.layerClosable) void close()
+              },
+            },
+            [
+              h(
+                'div',
+                {
+                  class: 'modal-content',
+                  role: 'dialog',
+                  onKeyup: (event: KeyboardEvent) => {
+                    if (event.key === 'Escape') void close()
+                  },
+                },
+                [
+                  h('div', { class: 'modal-header-actions' }, [
+                    h('span', { onClick: () => void close() }),
+                  ]),
+                  slots.default?.(),
+                  slots.footer?.(),
+                ],
+              ),
+            ],
+          )
+      },
+    }),
   }
 })
 

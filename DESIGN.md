@@ -116,7 +116,7 @@ components:
   icon-button:
     backgroundColor: "transparent"
     textColor: "{colors.tool-gray}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.xs}"
     size: "32px"
     height: "32px"
     width: "32px"
@@ -302,14 +302,16 @@ Badges are small 4px-radius rectangles, not pills. The canvas selection is the o
 - **Outline:** paper fill, 1px hairline border, graphite-hover text; hover to gray-50 fill.
 - **Ghost:** transparent, tool-gray text; hover to divider fill and ink text.
 - **Danger:** transparent, failure-red text; hover to failure surface.
-- **Console boundary:** VButton in lists and dialogs uses console navy, 4px radius, 36px height, 14px text, 16px horizontal padding. Do not use it inside the workbench toolbar.
+- **Console boundary:** the workbench uses VButton and VSegmentedControl directly so its actions and switches share Console geometry and behavior.
 - **Focus:** keep a visible 2px focus outline; the Console accent is mint, the default browser ring is acceptable only where the Console already owns it.
 
 ### Icon Buttons
 
-- **Shape:** 32×32, 8px radius, tool-gray icon at 14–16px.
-- **Hover:** divider fill and ink icon. Disabled at 40%.
-- **Touch:** critical mobile controls (view switch, device switch, panel switch) grow to 44px; desktop icon buttons remain 32px.
+- **Source:** Halo's `VButton` with `variant="ghost"`. `size="sm"` (32px) for toolbar actions, `size="xs"` (24px) for inline dismiss controls; icon-only content gets the square layout automatically.
+- **Shape:** 4px radius, 16px icon at `sm`, 12px at `xs`. Chat send and stop stay 32px circles via `shape="circle"`.
+- **Label:** `label` supplies both the accessible name and the hover tooltip; do not combine it with `v-tooltip`.
+- **Hover:** divider fill and ink icon. Disabled at 50%.
+- **Touch:** icon buttons keep their desktop size on narrow screens; the segmented controls remain the primary touch targets.
 
 ### Chips
 
@@ -325,9 +327,10 @@ Badges are small 4px-radius rectangles, not pills. The canvas selection is the o
 
 ### Segmented Control
 
-- **Track:** 8px radius, divider fill, 2px padding; 32px tall on desktop, 44px in touch mode.
-- **Active option:** paper fill, 6px radius, shadow-sm, ink text. Idle options use tool gray and darken on hover.
-- **Semantics:** these are toggle groups (`aria-pressed`), not tabs. Label each group for assistive technology.
+- **Source:** Halo's `VSegmentedControl`, `size="sm"` in editor chrome (32px track, 28px option, 12px label, 14px icon).
+- **Track:** 4px radius, divider fill, 2px padding. The active option is a paper fill with a 2px radius and shadow-sm; idle options use tool gray and darken on hover.
+- **Device switches:** icon-only options carry an `ariaLabel`, which the component also shows as the tooltip.
+- **Semantics:** native radio-group semantics, not tabs. Label each group for assistive technology.
 
 ### Page Card
 

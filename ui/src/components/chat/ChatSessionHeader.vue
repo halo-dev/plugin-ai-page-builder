@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { VDropdown, VDropdownItem } from '@halo-dev/components'
+import { VButton, VDropdown, VDropdownItem } from '@halo-dev/components'
 import IconSparkles from '~icons/mingcute/sparkles-line'
 import IconAdd from '~icons/mingcute/add-line'
 import IconMore from '~icons/mingcute/more-2-line'
@@ -51,26 +51,24 @@ const emit = defineEmits<{
       </template>
     </VDropdown>
     <div class="ml-auto flex items-center">
-      <button
-        type="button"
-        class="apb-icon-btn h-7 w-7"
-        v-tooltip="'新建会话'"
-        aria-label="新建会话"
+      <VButton
+        size="sm"
+        variant="ghost"
+        label="新建会话"
         :disabled="busy || disabled"
         @click="emit('create')"
       >
-        <IconAdd class="text-base" />
-      </button>
+        <template #icon><IconAdd class="text-base" /></template>
+      </VButton>
       <VDropdown class="flex">
-        <button
-          type="button"
-          class="apb-icon-btn h-7 w-7"
-          v-tooltip="'会话操作'"
-          aria-label="会话操作"
+        <VButton
+          size="sm"
+          variant="ghost"
+          label="会话操作"
           :disabled="busy || disabled || !sessionId"
         >
-          <IconMore class="text-base" />
-        </button>
+          <template #icon><IconMore class="text-base" /></template>
+        </VButton>
         <template #popper>
           <VDropdownItem v-close-popper type="danger" @click="emit('delete')">
             {{ defaultSession ? '清空会话' : '删除会话' }}

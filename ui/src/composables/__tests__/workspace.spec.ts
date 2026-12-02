@@ -46,11 +46,14 @@ vi.mock('vue-router', () => ({
 }))
 vi.mock('@halo-dev/components', () => ({
   VButton: defineComponent({
-    props: ['disabled'],
+    props: ['disabled', 'label'],
     setup:
       (props, { slots, attrs }) =>
       () =>
-        h('button', { ...attrs, disabled: props.disabled }, slots.default?.()),
+        h('button', { ...attrs, disabled: props.disabled, 'aria-label': props.label }, [
+          slots.icon?.(),
+          slots.default?.(),
+        ]),
   }),
   VModal: defineComponent({
     name: 'VModal',
@@ -75,6 +78,27 @@ vi.mock('@halo-dev/components', () => ({
   VLoading: defineComponent({ setup: () => () => h('div') }),
   VStatusDot: defineComponent({ setup: () => () => h('div') }),
   VAlert: defineComponent({ props: ['title'], setup: (props) => () => h('div', props.title) }),
+  VSegmentedControl: defineComponent({
+    props: ['modelValue', 'options', 'disabled'],
+    emits: ['update:modelValue'],
+    setup:
+      (props, { emit }) =>
+      () =>
+        h(
+          'div',
+          (props.options as { value: string; label?: string }[]).map((option) =>
+            h(
+              'button',
+              {
+                type: 'button',
+                disabled: props.disabled,
+                onClick: () => emit('update:modelValue', option.value),
+              },
+              option.label,
+            ),
+          ),
+        ),
+  }),
   IconArrowLeft: defineComponent({ setup: () => () => h('i') }),
   Dialog: { warning: mocks.warning },
   Toast: {

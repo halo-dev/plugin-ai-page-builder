@@ -24,6 +24,12 @@ vi.mock('../../api/clients', () => ({
 vi.mock('../../api/stream', () => ({ authenticatedChatFetch: api.fetch }))
 vi.mock('@halo-dev/components', () => ({
   Dialog: {},
+  VButton: {
+    props: ['disabled', 'label'],
+    emits: ['click'],
+    template:
+      '<button :disabled="disabled" :aria-label="label" @click="$emit(\'click\')"><slot name="icon" /><slot /></button>',
+  },
   VDropdown: { template: '<div><slot /></div>' },
   VDropdownItem: { template: '<button><slot /></button>' },
   VLoading: { template: '<span />' },

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, shallowRef, useTemplateRef, watch } from 'vue'
+import { VButton } from '@halo-dev/components'
 import IconClose from '~icons/mingcute/close-line'
 import CanvasZoomControls from './editor/CanvasZoomControls.vue'
 import ElementInspector from './editor/ElementInspector.vue'
@@ -522,14 +523,15 @@ onBeforeUnmount(() => {
         <span class="min-w-0 flex-1"
           >点击画布元素即可编辑或添加批注；聚焦画布后可用方向键选择。</span
         >
-        <button
-          type="button"
-          class="apb-icon-btn h-6 w-6 shrink-0"
-          aria-label="不再显示画布提示"
+        <VButton
+          class="shrink-0"
+          size="xs"
+          variant="ghost"
+          label="不再显示画布提示"
           @click="dismissHint"
         >
-          <IconClose class="text-sm" />
-        </button>
+          <template #icon><IconClose class="text-sm" /></template>
+        </VButton>
       </div>
       <div
         ref="stage"

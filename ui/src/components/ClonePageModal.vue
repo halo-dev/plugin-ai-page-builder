@@ -37,7 +37,8 @@ function clone() {
   <VModal
     title="克隆页面"
     :width="500"
-    @close="!mutation.isPending.value && emit('close')"
+    :before-close="() => !mutation.isPending.value"
+    @close="emit('close')"
     ref="modal"
   >
     <p class="mb-4 text-[13px] leading-6 text-gray-500">

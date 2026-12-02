@@ -78,9 +78,16 @@ vi.mock('@halo-dev/components', () => ({
     template: '<div data-test="alert">{{ title }}<slot name="actions" /></div>',
   },
   VButton: {
-    props: ['disabled'],
+    props: ['disabled', 'label'],
     emits: ['click'],
-    template: '<button :disabled="disabled" @click="$emit(\'click\')"><slot /></button>',
+    template:
+      '<button :disabled="disabled" :aria-label="label" @click="$emit(\'click\')"><slot name="icon" /><slot /></button>',
+  },
+  VSegmentedControl: {
+    props: ['modelValue', 'options', 'disabled'],
+    emits: ['update:modelValue'],
+    template:
+      '<div><button v-for="option in options" :key="option.value" type="button" :disabled="disabled" @click="$emit(\'update:modelValue\', option.value)">{{ option.label }}</button></div>',
   },
 }))
 // CodeMirror cannot render in jsdom; the diff editor is covered by its own rendering in app.
