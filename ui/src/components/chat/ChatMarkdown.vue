@@ -40,7 +40,7 @@ defineProps<{ content: string; final: boolean }>()
   overflow: auto;
   max-height: 280px;
   padding: 10px;
-  background: #f3f4f6;
+  background: var(--ui-color-surface-muted);
   border-radius: 6px;
   font-size: 12px;
 }
@@ -48,7 +48,7 @@ defineProps<{ content: string; final: boolean }>()
   font-family: ui-monospace, monospace;
 }
 .apb-md :deep(:not(pre) > code) {
-  background: #f3f4f6;
+  background: var(--ui-color-surface-muted);
   padding: 1px 5px;
   border-radius: 4px;
   font-size: 0.92em;
@@ -69,11 +69,11 @@ defineProps<{ content: string; final: boolean }>()
 }
 .apb-md :deep(blockquote) {
   padding-left: 12px;
-  border-left: 2px solid #d1d5db;
-  color: #6b7280;
+  border-left: 2px solid var(--ui-color-border-strong);
+  color: var(--ui-color-foreground-muted);
 }
 .apb-md :deep(a) {
-  color: #4338ca;
+  color: var(--ui-color-primary-strong);
   text-decoration: underline;
 }
 .apb-md :deep(h1),
@@ -90,7 +90,7 @@ defineProps<{ content: string; final: boolean }>()
 }
 .apb-md :deep(td),
 .apb-md :deep(th) {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--ui-color-border);
   padding: 5px 8px;
 }
 .apb-md :deep(img) {

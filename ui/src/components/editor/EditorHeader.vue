@@ -43,16 +43,16 @@ const status = computed(() => {
   const page = props.page
   if (page?.publishedRevision) {
     return page.hasUnpublishedChanges
-      ? { chip: 'bg-amber-50 text-amber-700', text: '发布：有未发布修改' }
-      : { chip: 'bg-emerald-50 text-emerald-700', text: '发布：已发布' }
+      ? { chip: 'bg-warning-soft text-warning-strong', text: '发布：有未发布修改' }
+      : { chip: 'bg-success-soft text-success-strong', text: '发布：已发布' }
   }
-  return { chip: 'bg-gray-100 text-gray-600', text: '发布：未发布' }
+  return { chip: 'bg-surface-muted text-foreground-muted', text: '发布：未发布' }
 })
 </script>
 
 <template>
   <header
-    class="flex shrink-0 flex-wrap items-center gap-1.5 border-b border-gray-200 bg-white px-3 py-1.5 md:h-12 md:flex-nowrap md:py-0"
+    class="flex shrink-0 flex-wrap items-center gap-1.5 border-b border-border bg-surface px-3 py-1.5 md:h-12 md:flex-nowrap md:py-0"
   >
     <button
       type="button"
@@ -72,7 +72,7 @@ const status = computed(() => {
     <button
       v-if="publicUrl"
       type="button"
-      class="apb-chip max-w-44 shrink-0 bg-blue-50 text-blue-700 hover:bg-blue-100"
+      class="apb-chip max-w-44 shrink-0 bg-primary-soft text-primary-strong hover:bg-primary/15"
       v-tooltip="`打开公开页面：${publicUrl}`"
       @click="emit('open-public')"
     >
@@ -103,7 +103,7 @@ const status = computed(() => {
       >
         <IconRedo class="text-base" />
       </button>
-      <span class="mx-1 h-4 w-px bg-gray-200" />
+      <span class="mx-1 h-4 w-px bg-border" />
       <button
         type="button"
         class="apb-icon-btn"
@@ -134,7 +134,7 @@ const status = computed(() => {
       >
         <IconExternal class="text-base" />
       </button>
-      <span class="mx-1 h-4 w-px bg-gray-200" />
+      <span class="mx-1 h-4 w-px bg-border" />
       <button
         type="button"
         class="apb-btn-outline"

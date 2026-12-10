@@ -67,7 +67,7 @@ onBeforeUnmount(() => {
 <template>
   <div
     ref="root"
-    class="relative aspect-[16/10] overflow-hidden border-b border-gray-200 bg-gray-100"
+    class="relative aspect-[16/10] overflow-hidden border-b border-border bg-surface-muted"
   >
     <iframe
       v-if="content && !empty"
@@ -78,32 +78,34 @@ onBeforeUnmount(() => {
       referrerpolicy="no-referrer"
       tabindex="-1"
       aria-hidden="true"
-      class="pointer-events-none absolute inset-0 h-[675px] w-[1080px] border-0 bg-white [transform-origin:top_left]"
+      class="pointer-events-none absolute inset-0 h-[675px] w-[1080px] border-0 bg-surface [transform-origin:top_left]"
       :style="{ transform: `scale(${width / 1080})` }"
     />
     <div
       v-else
-      class="flex h-full flex-col items-center justify-center gap-3 text-xs text-gray-400"
+      class="flex h-full flex-col items-center justify-center gap-3 text-xs text-foreground-subtle"
     >
-      <template v-if="loading"><span class="h-2 w-20 rounded bg-gray-200" />正在加载预览</template>
+      <template v-if="loading"
+        ><span class="h-2 w-20 rounded bg-surface-fill" />正在加载预览</template
+      >
       <template v-else-if="failed"
         >暂时无法预览<VButton size="sm" @click.stop="load">重试</VButton></template
       >
       <template v-else
         ><span
-          class="grid h-[86px] w-[68px] place-content-center rounded border border-gray-200 bg-white text-2xl text-gray-300"
+          class="grid h-[86px] w-[68px] place-content-center rounded border border-border bg-surface text-2xl text-foreground-subtle"
           >Aa</span
         >{{ content ? '从一张空白页面开始' : '页面预览' }}</template
       >
     </div>
     <button
       v-if="!failed"
-      class="group absolute inset-0 grid cursor-pointer place-items-center border-0 bg-transparent focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-gray-900"
+      class="group absolute inset-0 grid cursor-pointer place-items-center border-0 bg-transparent focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-ring"
       :aria-label="`编辑${title}`"
       @click="emit('open')"
     >
       <span
-        class="rounded-md bg-gray-900 px-3.5 py-2 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+        class="rounded-md bg-primary px-3.5 py-2 text-xs text-primary-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
         >打开编辑器 ↗</span
       >
     </button>

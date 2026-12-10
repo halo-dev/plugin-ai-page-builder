@@ -25,7 +25,7 @@ const footer = computed(() => reviewFooter(props.review.verdict))
 </script>
 
 <template>
-  <div class="mt-4 rounded-md border border-gray-200 p-3">
+  <div class="mt-4 rounded-md border border-border p-3">
     <VAlert
       :type="meta.alertType"
       :title="meta.label"
@@ -36,32 +36,32 @@ const footer = computed(() => reviewFooter(props.review.verdict))
       <div
         v-for="(finding, index) in review.findings"
         :key="index"
-        class="rounded-md bg-gray-50 p-3"
+        class="rounded-md bg-surface-subtle p-3"
       >
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <span :class="['rounded px-1.5 py-0.5 font-medium', severityClass(finding.severity)]">
             {{ severityLabel(finding.severity) }}
           </span>
-          <span class="text-gray-600">{{ categoryLabel(finding.category) }}</span>
-          <span class="font-mono text-gray-500">{{ finding.file }}</span>
+          <span class="text-foreground-muted">{{ categoryLabel(finding.category) }}</span>
+          <span class="font-mono text-foreground-muted">{{ finding.file }}</span>
         </div>
         <pre
           v-if="finding.evidence"
-          class="mt-2 max-h-24 overflow-auto whitespace-pre-wrap break-all rounded bg-white p-2 text-xs text-gray-700"
+          class="mt-2 max-h-24 overflow-auto whitespace-pre-wrap break-all rounded bg-surface p-2 text-xs text-foreground-secondary"
           >{{ finding.evidence }}</pre>
-        <p class="mt-2 text-sm text-gray-700">{{ finding.explanation }}</p>
+        <p class="mt-2 text-sm text-foreground-secondary">{{ finding.explanation }}</p>
       </div>
     </div>
-    <p v-else class="mt-2 text-sm text-gray-500">未发现具体风险项。</p>
-    <label v-if="suspicious" class="mt-3 flex items-start gap-2 text-sm text-gray-700">
+    <p v-else class="mt-2 text-sm text-foreground-muted">未发现具体风险项。</p>
+    <label v-if="suspicious" class="mt-3 flex items-start gap-2 text-sm text-foreground-secondary">
       <input v-model="confirmed" type="checkbox" class="mt-1" :disabled="pending" />
       <span>我已了解上述风险，仍要导入此页面包。</span>
     </label>
-    <div class="mt-3 flex items-center justify-between text-xs text-gray-500">
+    <div class="mt-3 flex items-center justify-between text-xs text-foreground-muted">
       <button
         v-if="!malicious"
         type="button"
-        class="text-blue-600 hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+        class="text-link hover:text-link-hover hover:underline disabled:cursor-not-allowed disabled:opacity-50"
         :disabled="pending"
         @click="emit('review-again')"
       >

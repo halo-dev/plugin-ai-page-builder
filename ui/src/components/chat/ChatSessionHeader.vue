@@ -23,8 +23,8 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <header class="flex h-12 shrink-0 items-center gap-1 border-b border-gray-100 px-3">
-    <IconSparkles class="text-base text-gray-700" />
+  <header class="flex h-12 shrink-0 items-center gap-1 border-b border-border px-3">
+    <IconSparkles class="text-base text-foreground-secondary" />
     <VDropdown>
       <button
         type="button"
@@ -33,7 +33,7 @@ const emit = defineEmits<{
         :aria-label="`当前会话：${currentSession?.title || '新会话'}，点击切换`"
       >
         <span class="truncate">{{ currentSession?.title || '新会话' }}</span>
-        <IconArrowDown class="shrink-0 text-xs text-gray-400" />
+        <IconArrowDown class="shrink-0 text-xs text-foreground-subtle" />
       </button>
       <template #popper>
         <VDropdownItem
@@ -43,7 +43,7 @@ const emit = defineEmits<{
           @click="emit('select', session.sessionId)"
         >
           <template #prefix-icon>
-            <IconCheck v-if="session.sessionId === sessionId" class="text-xs text-emerald-600" />
+            <IconCheck v-if="session.sessionId === sessionId" class="text-xs text-success" />
             <span v-else class="w-3.5 shrink-0" aria-hidden="true" />
           </template>
           {{ session.title || '新会话' }}

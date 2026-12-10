@@ -217,7 +217,7 @@ watch(blankPage, () => (activePresetGroup.value = 0))
 </script>
 
 <template>
-  <aside class="h-full min-h-0 min-w-0 flex-col bg-white" aria-label="页面助手">
+  <aside class="h-full min-h-0 min-w-0 flex-col bg-surface" aria-label="页面助手">
     <ChatSessionHeader
       :sessions="sessions"
       :current-session="currentSession"
@@ -265,22 +265,26 @@ watch(blankPage, () => (activePresetGroup.value = 0))
         :answer-error="answerError"
         @answer="answerQuestion"
       />
-      <p v-if="waitingForUser && !loading" class="text-xs leading-5 text-gray-500" role="status">
+      <p
+        v-if="waitingForUser && !loading"
+        class="text-xs leading-5 text-foreground-muted"
+        role="status"
+      >
         等待你的回答，提交后助手将继续。也可以点击下方停止按钮取消本轮。
       </p>
       <div
         v-else-if="running && !loading"
-        class="flex items-center gap-2 text-xs text-gray-500"
+        class="flex items-center gap-2 text-xs text-foreground-muted"
         role="status"
       >
         <span class="flex gap-1">
           <span
-            class="h-1.5 w-1.5 animate-pulse rounded-full bg-gray-400 [animation-delay:-0.3s]"
+            class="h-1.5 w-1.5 animate-pulse rounded-full bg-foreground-subtle [animation-delay:-0.3s]"
           />
           <span
-            class="h-1.5 w-1.5 animate-pulse rounded-full bg-gray-400 [animation-delay:-0.15s]"
+            class="h-1.5 w-1.5 animate-pulse rounded-full bg-foreground-subtle [animation-delay:-0.15s]"
           />
-          <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-gray-400" />
+          <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-foreground-subtle" />
         </span>
         {{
           activeRun?.status === 'committing'
@@ -290,7 +294,7 @@ watch(blankPage, () => (activePresetGroup.value = 0))
               : '助手正在处理页面…'
         }}
       </div>
-      <p v-else-if="notice" class="text-xs text-gray-500" role="status">{{ notice }}</p>
+      <p v-else-if="notice" class="text-xs text-foreground-muted" role="status">{{ notice }}</p>
     </div>
     <div class="flex min-h-0 flex-col px-3 pb-3">
       <div class="min-h-0 flex-1 overflow-y-auto">
@@ -303,7 +307,7 @@ watch(blankPage, () => (activePresetGroup.value = 0))
         />
         <div
           v-if="recovery && !running"
-          class="mb-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900"
+          class="mb-2 rounded-lg border border-warning/30 bg-warning-soft px-3 py-2 text-xs leading-5 text-warning-strong"
           role="status"
         >
           <p>进度已保留，尚未写入草稿。</p>
@@ -338,7 +342,7 @@ watch(blankPage, () => (activePresetGroup.value = 0))
         </div>
         <div
           v-if="refreshError"
-          class="mb-2 flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900"
+          class="mb-2 flex items-start gap-2 rounded-lg bg-warning-soft px-3 py-2 text-xs leading-5 text-warning-strong"
           role="alert"
         >
           <p class="min-w-0 flex-1">{{ refreshError }}</p>
@@ -353,7 +357,7 @@ watch(blankPage, () => (activePresetGroup.value = 0))
         </div>
         <div
           v-if="error && (!recovery || running)"
-          class="mb-2 flex items-start gap-2 rounded-lg bg-red-50 px-3 py-2 text-xs leading-5 text-red-700"
+          class="mb-2 flex items-start gap-2 rounded-lg bg-danger-soft px-3 py-2 text-xs leading-5 text-danger-strong"
           role="alert"
         >
           <p class="min-w-0 flex-1">{{ error }}</p>
@@ -380,12 +384,12 @@ watch(blankPage, () => (activePresetGroup.value = 0))
         </div>
         <div
           v-if="!loading && !available"
-          class="mb-2 flex items-center gap-2 rounded-lg bg-gray-50 px-3 py-2 text-xs leading-5 text-gray-500"
+          class="mb-2 flex items-center gap-2 rounded-lg bg-surface-subtle px-3 py-2 text-xs leading-5 text-foreground-muted"
         >
           <p class="min-w-0 flex-1">{{ statusMessage || 'AI 服务尚未启用，仍可手动编辑页面。' }}</p>
           <button
             type="button"
-            class="shrink-0 font-medium text-gray-700 underline"
+            class="shrink-0 font-medium text-foreground-secondary underline"
             @click="checkStatus"
           >
             重新检测

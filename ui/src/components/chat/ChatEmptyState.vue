@@ -22,11 +22,11 @@ const activePresets = computed(
 
 <template>
   <div class="flex min-h-full flex-col items-center justify-center gap-3 px-1 py-6 text-center">
-    <span class="grid h-11 w-11 place-items-center rounded-2xl bg-gray-900 text-white">
+    <span class="grid h-11 w-11 place-items-center rounded-2xl bg-primary text-primary-foreground">
       <IconSparkles class="text-xl" />
     </span>
     <h2 class="text-base font-semibold">{{ blankPage ? '从一个想法开始' : '想调整哪里？' }}</h2>
-    <p class="max-w-64 text-xs leading-5 text-gray-500">
+    <p class="max-w-64 text-xs leading-5 text-foreground-muted">
       {{
         blankPage
           ? '描述想要的页面，或从下面的页面类型开始。生成内容会先保存为草稿，也可以直接在右侧画布中编辑。'
@@ -42,8 +42,8 @@ const activePresets = computed(
           class="rounded-full px-2.5 py-1 text-xs transition-colors"
           :class="
             index === activePresetGroup
-              ? 'bg-gray-900 text-white'
-              : 'text-gray-500 hover:bg-gray-100 hover:text-gray-800'
+              ? 'bg-primary text-primary-foreground'
+              : 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
           "
           :aria-pressed="index === activePresetGroup"
           @click="activePresetGroup = index"
@@ -51,13 +51,15 @@ const activePresets = computed(
           {{ group.label }}
         </button>
       </div>
-      <p v-else class="mb-1.5 text-xs text-gray-500">{{ suggestionGroups[0]?.label }}</p>
+      <p v-else class="mb-1.5 text-xs text-foreground-muted">
+        {{ suggestionGroups[0]?.label }}
+      </p>
       <div class="flex flex-wrap justify-center gap-1.5">
         <button
           v-for="preset in activePresets"
           :key="preset.label"
           type="button"
-          class="rounded-full border border-gray-200 px-2.5 py-1 text-xs text-gray-600 transition-colors hover:border-gray-300 hover:bg-gray-50 hover:text-gray-900 disabled:cursor-not-allowed disabled:opacity-50"
+          class="rounded-full border border-border px-2.5 py-1 text-xs text-foreground-muted transition-colors hover:border-border-strong hover:bg-surface-subtle hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50"
           :disabled="disabled || !available"
           @click="emit('pick', preset.prompt)"
         >
