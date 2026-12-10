@@ -102,7 +102,7 @@ function submit() {
       <div class="flex items-center justify-between gap-3">
         <VSpace>
           <VButton
-            type="secondary"
+            color="neutral"
             :loading="disabled"
             :disabled="disabled"
             @click="form?.node.submit()"
@@ -110,7 +110,7 @@ function submit() {
           >
           <VButton @click="modal?.close()">取消</VButton>
         </VSpace>
-        <VButton v-if="published" ghost :disabled="disabled" @click="emit('unpublish')"
+        <VButton v-if="published" variant="ghost" :disabled="disabled" @click="emit('unpublish')"
           >取消发布</VButton
         >
       </div>

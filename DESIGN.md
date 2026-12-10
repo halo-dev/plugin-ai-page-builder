@@ -182,7 +182,7 @@ AI Page Builder is a theme-aware workbench rather than a generic page builder. T
 
 The product lives inside Halo Console, so it inherits Console primitives for standard navigation, forms, dialogs, and list buttons. The plugin-owned surfaces are deliberately more authored but still Console-compatible: 8px controls, 12px floating panels, 16px conversational surfaces, 13px default UI text, and compact 32px controls. The canvas receives the largest and calmest area; hints and validation overlays appear only when needed and never resize it.
 
-Density is compact without feeling cramped. The workbench is read and scanned for long stretches, so supporting text never falls below gray-500, metadata never falls below 12px, and semantic color is always paired with a label, not used alone. The one overt visual gesture is the indigo canvas selection language: it marks exactly where the user is working, then gets out of the way.
+Density is compact without feeling cramped. The workbench is read and scanned for long stretches, so supporting text never falls below gray-500, metadata never falls below 12px, and semantic color is always paired with a label, not used alone. The one overt visual gesture is the primary-token canvas selection language: it marks exactly where the user is working, then gets out of the way.
 
 **Key Characteristics:**
 
@@ -196,24 +196,25 @@ Density is compact without feeling cramped. The workbench is read and scanned fo
 
 A neutral-first palette: grays build the desk, and every chromatic color is a signal with a job.
 
+The hex values below describe Halo's default light preset for reference only. The plugin reads Halo's semantic `--ui-color-*` design tokens, so dark mode and alternate presets such as Catppuccin are owned by the host; the plugin does not ship its own palette.
+
 ### Primary
 
 - **Graphite Ink** (#111827): primary action fill, primary text, workbench headings, and the darkest structural ink. It is the default answer for "make this important".
 - **Graphite Hover** (#374151): primary-button hover, outline-button labels, and strong secondary text. It is the step between ink and tool gray.
-- **Console Navy** (#0e1731): the primary action inside Halo Console-owned surfaces, such as list headers and modal footers. Keep it out of the workbench toolbar and other plugin-owned chrome.
+- **Console Navy** (#0e1731): the primary action inside Halo Console-owned surfaces, such as list headers and modal footers. Plugin chrome uses the same host `primary` token rather than a separate navy.
 
 ### Secondary
 
-- **Halo Mint** (#4ccba0): the single brand accent. Use it for focus rings, selected creation choices, and active indicators. It is a signal of "you are here", not a surface color.
+- **Halo Mint** (#4ccba0): Halo's `primary` token in the default preset. Use it for primary actions, focus rings, selected creation choices, and active indicators. It follows the active Halo preset and is a signal of "you are here", not a surface color.
 
 ### Tertiary
 
-- **Selection Indigo** (#6366f1): the canvas editing language. A 2px indigo-500 border marks the selected element; indigo-400 at 1px plus an indigo-500/5 fill marks hover; indigo-700 is reserved for annotation labels and target markers.
-- **Published Emerald** (#047857) on **Published Surface** (#ecfdf5): published state and successful completion.
-- **Attention Amber** (#b45309) on **Attention Surface** (#fffbeb): pending, unvalidated, unsaved, and configuration warnings.
-- **Failure Red** (#b91c1c) on **Failure Surface** (#fef2f2): failed runs, destructive actions, and blocking errors.
-- **Info Blue** (#1d4ed8) on **Info Surface** (#eff6ff): in-progress generation, saving, and informational links.
-- **Script Violet** (#7e22ce) on **Script Surface** (#faf5ff): pages that contain executable scripts.
+- **Selection Primary** (#4ccba0): the canvas editing language now uses Halo's `primary` token. A 2px border marks the selected element; a 1px border plus a 5% primary fill marks hover.
+- **Published Success** (#047857) on **Success Surface** (#ecfdf5): published state and successful completion, from Halo's `success` tokens.
+- **Attention Warning** (#b45309) on **Warning Surface** (#fffbeb): pending, unvalidated, unsaved, and configuration warnings, from Halo's `warning` tokens.
+- **Failure Danger** (#b91c1c) on **Danger Surface** (#fef2f2): failed runs, destructive actions, and blocking errors, from Halo's `danger` tokens.
+- **Info Blue** (#1d4ed8) on **Info Surface** (#eff6ff): in-progress generation, saving, informational links, and pages that contain executable scripts, from Halo's `info` tokens.
 
 ### Neutral
 
@@ -227,7 +228,7 @@ A neutral-first palette: grays build the desk, and every chromatic color is a si
 
 ### Named Rules
 
-**The Rare Mint Rule.** Halo mint covers at most about 10% of any screen. It marks focus, active, or a selected creation choice; if it is filling a surface, it has become decoration and should be removed.
+**The Rare Primary Rule.** The host primary color covers at most about 10% of any screen. It marks focus, active, selection, or a selected creation choice; if it is filling a surface, it has become decoration and should be removed.
 
 **The Same-Hue Tint Rule.** A status surface, its text, and its border come from the same hue. Use the 700 text on the 50 surface — never gray text on a tinted status surface.
 
@@ -297,24 +298,28 @@ Badges are small 4px-radius rectangles, not pills. The canvas selection is the o
 
 ### Buttons
 
-- **Shape:** 8px radius, 32px height, 13px/500 label.
-- **Primary:** graphite ink fill with paper text; hover to graphite hover; disabled at 50% opacity with no pointer events.
-- **Outline:** paper fill, 1px hairline border, graphite-hover text; hover to gray-50 fill.
-- **Ghost:** transparent, tool-gray text; hover to divider fill and ink text.
-- **Danger:** transparent, failure-red text; hover to failure surface.
-- **Console boundary:** VButton in lists and dialogs uses console navy, 4px radius, 36px height, 14px text, 16px horizontal padding. Do not use it inside the workbench toolbar.
-- **Focus:** keep a visible 2px focus outline; the Console accent is mint, the default browser ring is acceptable only where the Console already owns it.
+- **Source:** Halo's `VButton` for Console-owned actions, with `color`, `variant`, and `shape`; do not use the deprecated `type`, `ghost`, or `circle` props.
+- **Primary:** `color="primary"` and the default solid variant; the fill follows Halo's primary token.
+- **Outline:** `color="neutral"` and the default outline variant for secondary actions.
+- **Ghost:** `variant="ghost"` for quiet actions and icon buttons.
+- **Danger:** `color="danger"` with `variant="ghost"` or `variant="outline"` for destructive actions.
+- **Plugin-only compact actions:** the `apb-btn-*` shortcuts remain for dense workbench text buttons where Halo's 28–32px control geometry is too large for the row.
+- **Focus:** keep Halo's visible focus ring; do not remove it.
 
 ### Icon Buttons
 
-- **Shape:** 32×32, 8px radius, tool-gray icon at 14–16px.
-- **Hover:** divider fill and ink icon. Disabled at 40%.
-- **Touch:** critical mobile controls (view switch, device switch, panel switch) grow to 44px; desktop icon buttons remain 32px.
+- **Source:** Halo's `VButton` with `variant="ghost"`. `size="sm"` for toolbar actions and `size="xs"` for inline dismiss controls; icon-only content gets the square layout automatically.
+- **Label:** `label` supplies both the accessible name and the hover tooltip; do not add a second `v-tooltip`.
+- **Shape:** 24px at `xs`, 28px at `sm`, 32px at `md`. Chat send and stop use `shape="circle"` at `md`.
+- **Hover:** host surface-hover fill and foreground icon. Disabled follows Halo's 50% opacity.
+- **Touch:** icon buttons keep their desktop size on narrow screens; segmented controls remain the primary touch targets.
 
 ### Chips
 
-- **Style:** full pill, 12px/20 caption, 2×8 padding, 24px height, tinted semantic surface, no border by default.
-- **Status:** prefix the axis so the meaning is explicit, for example `草稿：已保存`, `发布：已发布`, and `主题：Ethereal · 复用布局`. The theme/layout chip is a button that opens page settings.
+- **Status source:** Halo's `VTag` with `variant="soft"` and a semantic `color`. Use `size="md"` in editor chrome and `size="sm"` in cards.
+- **Style:** semantic tint from Halo tokens; no plugin-owned status colors.
+- **Status copy:** prefix the axis so the meaning is explicit, for example `草稿：已保存`, `发布：已发布`, and `主题：Ethereal · 复用布局`.
+- **Action chips:** the theme/layout chip remains a plugin-owned `apb-chip` button because it opens page settings rather than stating a status.
 - **Rule:** chips state, they do not decorate. A chip without a status or action should become text.
 
 ### Inputs / Fields
@@ -325,9 +330,10 @@ Badges are small 4px-radius rectangles, not pills. The canvas selection is the o
 
 ### Segmented Control
 
-- **Track:** 8px radius, divider fill, 2px padding; 32px tall on desktop, 44px in touch mode.
-- **Active option:** paper fill, 6px radius, shadow-sm, ink text. Idle options use tool gray and darken on hover.
-- **Semantics:** these are toggle groups (`aria-pressed`), not tabs. Label each group for assistive technology.
+- **Source:** Halo's `VSegmentedControl` with `size="sm"` in editor chrome.
+- **Track:** Halo token surface-muted fill with the component's size-specific inset and sliding indicator.
+- **Device switches:** icon-only options carry an `ariaLabel`, which the component also shows as the tooltip.
+- **Semantics:** native radio-group semantics, not tabs. Label each group for assistive technology.
 
 ### Page Card
 

@@ -65,7 +65,7 @@ function clone() {
     <template #footer
       ><VSpace
         ><VButton
-          type="secondary"
+          color="neutral"
           :loading="mutation.isPending.value"
           :disabled="mutation.isPending.value"
           @click="formNode?.submit()"

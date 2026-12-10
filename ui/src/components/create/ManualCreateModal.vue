@@ -61,7 +61,7 @@ function create() {
         <VButton
           :loading="createMutation.isPending.value"
           :disabled="createMutation.isPending.value"
-          type="secondary"
+          color="neutral"
           @click="formNode?.submit()"
         >
           创建页面
