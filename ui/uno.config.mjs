@@ -1,8 +1,17 @@
-import { presetWind3 } from 'unocss'
-import { defineConfig } from 'unocss'
+import { defineConfig, presetWind4 } from 'unocss'
 
 export default defineConfig({
-  presets: [presetWind3()],
+  presets: [
+    presetWind4({
+      dark: { dark: '[data-theme="dark"]' },
+      preflights: { reset: false },
+    }),
+  ],
+  // Keep UnoCSS cascade layers inside a plugin-owned namespace so they cannot
+  // reorder Halo's own Tailwind layers.
+  outputToCssLayers: {
+    cssLayerName: (layer) => `apb-${layer}`,
+  },
   shortcuts: {
     'apb-btn':
       'inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg text-[13px] font-medium transition-colors select-none whitespace-nowrap disabled:opacity-50 disabled:pointer-events-none',
