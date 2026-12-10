@@ -8,11 +8,14 @@ vi.mock('@halo-dev/components', async () => {
   const { defineComponent, h } = await import('vue')
   return {
     VButton: defineComponent({
-      props: ['disabled'],
+      props: ['disabled', 'label'],
       setup:
         (props, { slots, attrs }) =>
         () =>
-          h('button', { ...attrs, disabled: props.disabled }, slots.default?.()),
+          h('button', { ...attrs, disabled: props.disabled, 'aria-label': props.label }, [
+            slots.icon?.(),
+            slots.default?.(),
+          ]),
     }),
     VDropdown: { template: '<div><slot /><slot name="popper" /></div>' },
     VDropdownDivider: { template: '<div />' },
@@ -24,6 +27,13 @@ vi.mock('@halo-dev/components', async () => {
     VStatusDot: defineComponent({
       props: ['state', 'text'],
       setup: (props) => () => h('span', props.text),
+    }),
+    VTag: defineComponent({
+      props: ['color', 'title'],
+      setup:
+        (_, { slots }) =>
+        () =>
+          h('span', slots.default?.()),
     }),
     Toast: {
       error: vi.fn<(message: string) => void>(),

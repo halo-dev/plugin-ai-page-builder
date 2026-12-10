@@ -68,11 +68,14 @@ vi.mock('@halo-dev/components', async () => {
         ),
   })
   const button = defineComponent({
-    props: ['disabled'],
+    props: ['disabled', 'label'],
     setup:
       (props, { slots }) =>
       () =>
-        h('button', { disabled: props.disabled }, slots.default?.()),
+        h('button', { disabled: props.disabled, 'aria-label': props.label }, [
+          slots.icon?.(),
+          slots.default?.(),
+        ]),
   })
   return {
     ...Object.fromEntries(
@@ -88,6 +91,8 @@ vi.mock('@halo-dev/components', async () => {
         'VPagination',
         'VSpace',
         'VStatusDot',
+        'VTag',
+        'VSegmentedControl',
         'IconAddCircle',
         'IconGrid',
         'IconMore',
@@ -201,9 +206,7 @@ describe('page creation', () => {
       '_blank',
       'noopener',
     )
-    const previewButtons = wrapper
-      .findAll('button')
-      .filter((button) => button.text() === '预览 ↗')
+    const previewButtons = wrapper.findAll('button').filter((button) => button.text() === '预览 ↗')
     await previewButtons[previewButtons.length - 1]!.trigger('click')
     expect(open).toHaveBeenLastCalledWith('/preview/draft-id', '_blank', 'noopener')
     open.mockRestore()

@@ -41,6 +41,11 @@ vi.mock('@halo-dev/components', () => ({
   VDropdown: { template: '<div><slot /></div>' },
   VDropdownItem: { template: '<button><slot /></button>' },
   VLoading: { template: '<span />' },
+  VButton: {
+    props: ['disabled', 'label'],
+    template:
+      '<button :disabled="disabled" :aria-label="label"><slot name="icon" /><slot /></button>',
+  },
 }))
 
 async function panel(document: PageDetail['document']) {
