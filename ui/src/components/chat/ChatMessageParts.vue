@@ -93,14 +93,14 @@ function toolIcon(name: string): Component {
       >
         <p
           class="break-all text-xs leading-5"
-          :class="part.tool.tone === 'error' ? 'text-red-600' : 'text-gray-500'"
+          :class="part.tool.tone === 'error' ? 'text-danger' : 'text-foreground-muted'"
         >
           {{ part.tool.summary }}
         </p>
       </ChatDisclosureRow>
       <p
         v-if="part.tool.tone === 'error'"
-        class="mb-1 break-all pl-[22px] text-xs leading-5 text-red-600"
+        class="mb-1 break-all pl-[22px] text-xs leading-5 text-danger"
         data-tool-error
       >
         {{ part.tool.summary }}
@@ -121,7 +121,7 @@ function toolIcon(name: string): Component {
 /* Thinking reads one step below the answer: compact, muted, and never louder
    than the row that opened it. */
 .apb-reasoning-body :deep(.apb-md) {
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   font-size: 13px;
   line-height: 21px;
 }

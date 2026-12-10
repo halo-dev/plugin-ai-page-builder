@@ -19,7 +19,7 @@ defineExpose({ refresh: reload })
 </script>
 
 <template>
-  <section class="flex h-full min-h-0 flex-col bg-gray-100 p-3" aria-label="主题运行预览">
+  <section class="flex h-full min-h-0 flex-col bg-surface-muted p-3" aria-label="主题运行预览">
     <VAlert v-if="error" type="error" title="预览加载失败" :description="error">
       <template #actions>
         <VButton @click="reload">重新加载</VButton>
@@ -30,7 +30,7 @@ defineExpose({ refresh: reload })
       <iframe
         :key="generation"
         :src="src"
-        class="block h-full w-full border-0 bg-white"
+        class="block h-full w-full border-0 bg-surface"
         title="页面运行预览"
         sandbox="allow-scripts"
         referrerpolicy="no-referrer"

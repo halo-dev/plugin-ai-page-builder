@@ -295,7 +295,7 @@ async function applySettingsAndClose(value: Parameters<typeof applySettings>[0])
        stretch the shell and makes the document scrollable). overflow:clip (not hidden) also
        forbids wheel-chained/programmatic scrolling of this container -->
   <main
-    class="flex w-full flex-col overflow-hidden bg-gray-50 text-gray-900"
+    class="flex w-full flex-col overflow-hidden bg-background text-foreground"
     style="position: fixed; inset: 0; overflow: clip; overscroll-behavior: contain"
   >
     <EditorHeader
@@ -323,13 +323,13 @@ async function applySettingsAndClose(value: Parameters<typeof applySettings>[0])
     />
     <div
       v-if="error && detail"
-      class="flex shrink-0 flex-wrap items-center gap-2 border-b border-red-100 bg-red-50 px-4 py-2 text-xs text-red-700"
+      class="flex shrink-0 flex-wrap items-center gap-2 border-b border-danger/20 bg-danger-soft px-4 py-2 text-xs text-danger-strong"
       role="alert"
     >
       <span class="min-w-0 flex-1">{{ error }}</span>
       <button
         type="button"
-        class="apb-btn-outline h-7 border-red-200 bg-white text-xs"
+        class="apb-btn-outline h-7 border-danger/30 bg-surface text-xs"
         :disabled="locked"
         @click="reload"
       >
@@ -337,7 +337,7 @@ async function applySettingsAndClose(value: Parameters<typeof applySettings>[0])
       </button>
       <button
         type="button"
-        class="apb-icon-btn h-7 w-7 text-red-400 hover:bg-red-100 hover:text-red-700"
+        class="apb-icon-btn h-7 w-7 text-danger hover:bg-danger-soft hover:text-danger-strong"
         aria-label="关闭"
         @click="error = ''"
       >
@@ -346,7 +346,7 @@ async function applySettingsAndClose(value: Parameters<typeof applySettings>[0])
     </div>
     <div
       v-if="themeMismatch"
-      class="shrink-0 border-b border-amber-100 bg-amber-50 px-4 py-2 text-xs leading-5 text-amber-700"
+      class="shrink-0 border-b border-warning/20 bg-warning-soft px-4 py-2 text-xs leading-5 text-warning-strong"
       role="status"
     >
       当前草稿基于「{{ themeMismatch.saved }}」保存，站点当前主题为「{{
@@ -360,11 +360,11 @@ async function applySettingsAndClose(value: Parameters<typeof applySettings>[0])
       role="alert"
     >
       <section
-        class="w-full max-w-md rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm"
+        class="w-full max-w-md rounded-xl border border-border bg-surface p-6 text-center shadow-sm"
       >
-        <p class="text-sm font-semibold text-gray-900">无法打开页面工作台</p>
-        <p class="mt-2 text-sm leading-6 text-gray-600">{{ error }}</p>
-        <p class="mt-1 text-xs leading-5 text-gray-500">页面标识：{{ pageName }}</p>
+        <p class="text-sm font-semibold text-foreground">无法打开页面工作台</p>
+        <p class="mt-2 text-sm leading-6 text-foreground-muted">{{ error }}</p>
+        <p class="mt-1 text-xs leading-5 text-foreground-muted">页面标识：{{ pageName }}</p>
         <div class="mt-5 flex flex-wrap justify-center gap-2">
           <button type="button" class="apb-btn-primary" @click="reload">
             <IconRefresh class="text-sm" />
@@ -375,7 +375,7 @@ async function applySettingsAndClose(value: Parameters<typeof applySettings>[0])
       </section>
     </div>
     <template v-else-if="working && detail">
-      <div class="border-b border-gray-200 bg-white px-3 py-2 md:hidden">
+      <div class="border-b border-border bg-surface px-3 py-2 md:hidden">
         <ApbSegmented
           v-model="mobilePanel"
           :options="mobilePanelOptions"
@@ -386,7 +386,7 @@ async function applySettingsAndClose(value: Parameters<typeof applySettings>[0])
       <div class="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)] md:grid-cols-[380px_minmax(0,1fr)]">
         <AiPanel
           :key="detail.page.name"
-          class="border-r border-gray-200"
+          class="border-r border-border"
           :class="mobilePanel === 'chat' ? 'flex' : 'hidden md:flex'"
           :page-name="detail.page.name"
           :disabled="busy || preparing || !valid || settingsOpen || historyOpen"
@@ -435,8 +435,8 @@ async function applySettingsAndClose(value: Parameters<typeof applySettings>[0])
               :class="[
                 view === 'source' && !streamPreview ? 'top-11' : 'top-0',
                 validationState === 'invalid'
-                  ? 'border-red-100 bg-red-50 text-red-700'
-                  : 'border-amber-100 bg-amber-50 text-amber-700',
+                  ? 'border-danger/20 bg-danger-soft text-danger-strong'
+                  : 'border-warning/20 bg-warning-soft text-warning-strong',
               ]"
               role="status"
             >

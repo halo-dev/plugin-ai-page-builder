@@ -42,9 +42,9 @@ export function severityLabel(severity: string) {
 }
 
 export function severityClass(severity: string) {
-  if (severity === 'critical' || severity === 'high') return 'bg-red-50 text-red-700'
-  if (severity === 'medium') return 'bg-amber-50 text-amber-700'
-  return 'bg-gray-100 text-gray-600'
+  if (severity === 'critical' || severity === 'high') return 'bg-danger-soft text-danger-strong'
+  if (severity === 'medium') return 'bg-warning-soft text-warning-strong'
+  return 'bg-surface-muted text-foreground-muted'
 }
 
 export function categoryLabel(category: string) {

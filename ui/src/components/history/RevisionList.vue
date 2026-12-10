@@ -19,7 +19,7 @@ const sourceIcon = (source: string) =>
 
 <template>
   <nav
-    class="max-h-44 shrink-0 overflow-auto border-b border-gray-100 p-1.5 md:max-h-none md:w-60 md:border-b-0 md:border-r"
+    class="max-h-44 shrink-0 overflow-auto border-b border-border p-1.5 md:max-h-none md:w-60 md:border-b-0 md:border-r"
     aria-label="历史版本列表"
   >
     <div class="flex flex-col gap-0.5">
@@ -28,31 +28,31 @@ const sourceIcon = (source: string) =>
         :key="revision.name"
         type="button"
         class="relative flex w-full flex-col gap-1 rounded-md px-2.5 py-2 text-left transition-colors"
-        :class="selectedName === revision.name ? 'bg-gray-100' : 'hover:bg-gray-50'"
+        :class="selectedName === revision.name ? 'bg-surface-muted' : 'hover:bg-surface-subtle'"
         :aria-pressed="selectedName === revision.name"
         @click="emit('select', revision)"
       >
         <span
           v-if="selectedName === revision.name"
-          class="absolute inset-y-2 left-0 w-0.5 rounded-full bg-gray-900"
+          class="absolute inset-y-2 left-0 w-0.5 rounded-full bg-primary"
         />
         <span class="flex items-center gap-1.5">
-          <strong class="min-w-0 flex-1 truncate text-[13px] font-medium text-gray-900">{{
+          <strong class="min-w-0 flex-1 truncate text-[13px] font-medium text-foreground">{{
             fullTime(revision.createdAt)
           }}</strong>
           <span
             v-if="revision.name === draftRevision"
-            class="shrink-0 rounded bg-blue-50 px-1 text-[10px] leading-4 text-blue-600"
+            class="shrink-0 rounded bg-primary-soft px-1 text-[10px] leading-4 text-primary-strong"
             >当前草稿</span
           >
           <span
             v-if="revision.name === publishedRevision"
-            class="shrink-0 rounded bg-green-50 px-1 text-[10px] leading-4 text-green-700"
+            class="shrink-0 rounded bg-success-soft px-1 text-[10px] leading-4 text-success-strong"
             >已发布</span
           >
         </span>
         <span
-          class="flex items-center gap-1 text-xs text-gray-600"
+          class="flex items-center gap-1 text-xs text-foreground-muted"
           :title="fullTime(revision.createdAt)"
         >
           <component :is="sourceIcon(revision.source)" class="shrink-0" />
@@ -61,7 +61,7 @@ const sourceIcon = (source: string) =>
             {{ revision.createdBy }}</span
           >
         </span>
-        <span v-if="revision.theme" class="truncate text-xs text-gray-600">
+        <span v-if="revision.theme" class="truncate text-xs text-foreground-muted">
           主题：{{ revision.theme.displayName || revision.theme.name }}
         </span>
       </button>
