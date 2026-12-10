@@ -44,7 +44,7 @@ class PageChatEndpointTest {
                 .returnResult()
                 .getResponseBody();
         assertThat(body)
-                .contains("data:{", "\"type\":\"start\"", "data:[DONE]")
+                .contains("data: {", "\"type\":\"start\"", "data: [DONE]")
                 .doesNotContain("\nevent:injection", "\r");
     }
 
