@@ -21,9 +21,9 @@
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.43.14",
     "@halo-dev/ai-foundation-sdk": "1.1.0",
-    "@halo-dev/api-client": "^2.26.0",
-    "@halo-dev/components": "^2.26.0",
-    "@halo-dev/ui-shared": "^2.26.0",
+    "@halo-dev/api-client": "https://pkg.pr.new/halo-dev/halo/@halo-dev/api-client@f8471ae",
+    "@halo-dev/components": "https://pkg.pr.new/halo-dev/halo/@halo-dev/components@f8471ae",
+    "@halo-dev/ui-shared": "https://pkg.pr.new/halo-dev/halo/@halo-dev/ui-shared@f8471ae",
     "@tanstack/vue-query": "^4.44.0",
     "@vueuse/core": "^14.4.0",
     "@vueuse/router": "^14.4.0",
@@ -31,10 +31,10 @@
     "codemirror": "^6.0.2",
     "markstream-vue": "2.0.18",
     "vue": "^3.5.40",
-    "vue-router": "~5.1.0"
+    "vue-router": "~5.6.1"
   },
   "devDependencies": {
-    "@halo-dev/ui-plugin-bundler-kit": "^2.26.0",
+    "@halo-dev/ui-plugin-bundler-kit": "https://pkg.pr.new/halo-dev/halo/@halo-dev/ui-plugin-bundler-kit@f8471ae",
     "@iconify-json/mingcute": "^1.2.8",
     "@iconify-json/tabler": "^1.2.42",
     "@tsconfig/node24": "^24.0.4",
