@@ -9,7 +9,7 @@ import {
   watch,
 } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Toast, VLoading } from '@halo-dev/components'
+import { Toast, VButton, VLoading, VSegmentedControl } from '@halo-dev/components'
 import IconClose from '~icons/mingcute/close-line'
 import IconRefresh from '~icons/mingcute/refresh-2-line'
 import IconChat from '~icons/mingcute/chat-3-line'
@@ -21,7 +21,6 @@ import { pageKeys, queryClient } from '../lib/query-client'
 import AiPanel from '../components/AiPanel.vue'
 import PageSettings from '../components/PageSettings.vue'
 import SourceEditor from '../components/SourceEditor.vue'
-import ApbSegmented from '../components/ui/ApbSegmented.vue'
 import EditorHeader from '../components/editor/EditorHeader.vue'
 import CanvasToolbar from '../components/editor/CanvasToolbar.vue'
 import { useWorkingDocument } from '../composables/useWorkingDocument'
@@ -335,14 +334,9 @@ async function applySettingsAndClose(value: Parameters<typeof applySettings>[0])
       >
         <IconRefresh class="text-sm" />载入最新版本
       </button>
-      <button
-        type="button"
-        class="apb-icon-btn h-7 w-7 text-danger hover:bg-danger-soft hover:text-danger-strong"
-        aria-label="关闭"
-        @click="error = ''"
-      >
-        <IconClose class="text-sm" />
-      </button>
+      <VButton size="xs" color="danger" variant="ghost" label="关闭" @click="error = ''">
+        <template #icon><IconClose class="text-sm" /></template>
+      </VButton>
     </div>
     <div
       v-if="themeMismatch"
@@ -376,11 +370,11 @@ async function applySettingsAndClose(value: Parameters<typeof applySettings>[0])
     </div>
     <template v-else-if="working && detail">
       <div class="border-b border-border bg-surface px-3 py-2 md:hidden">
-        <ApbSegmented
+        <VSegmentedControl
           v-model="mobilePanel"
           :options="mobilePanelOptions"
+          size="sm"
           aria-label="工作台区域"
-          touch
         />
       </div>
       <div class="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)] md:grid-cols-[380px_minmax(0,1fr)]">

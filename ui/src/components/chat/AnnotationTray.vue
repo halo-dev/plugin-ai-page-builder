@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { VButton } from '@halo-dev/components'
 import IconChevron from '~icons/mingcute/right-line'
 import IconClose from '~icons/mingcute/close-line'
 import type { AnnotationDraft } from '../../editor/annotations'
@@ -45,15 +46,16 @@ const open = defineModel<boolean>('open', { default: false })
           <p class="truncate text-foreground-muted">{{ item.comment }}</p>
           <p v-if="item.stale">内容已变化，请移除后重新选择</p>
         </div>
-        <button
-          type="button"
-          class="apb-icon-btn h-6 w-6 shrink-0"
-          aria-label="移除批注"
+        <VButton
+          class="shrink-0"
+          size="xs"
+          variant="ghost"
+          label="移除批注"
           :disabled="running || disabled"
           @click="emit('remove', item.id)"
         >
-          <IconClose class="text-xs" />
-        </button>
+          <template #icon><IconClose class="text-xs" /></template>
+        </VButton>
       </div>
     </div>
   </div>

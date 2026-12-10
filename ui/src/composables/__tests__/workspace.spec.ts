@@ -46,11 +46,36 @@ vi.mock('vue-router', () => ({
 }))
 vi.mock('@halo-dev/components', () => ({
   VButton: defineComponent({
-    props: ['disabled'],
+    props: ['disabled', 'label'],
     setup:
       (props, { slots, attrs }) =>
       () =>
-        h('button', { ...attrs, disabled: props.disabled }, slots.default?.()),
+        h('button', { ...attrs, disabled: props.disabled, 'aria-label': props.label }, [
+          slots.icon?.(),
+          slots.default?.(),
+        ]),
+  }),
+  VSegmentedControl: defineComponent({
+    props: ['modelValue', 'options', 'disabled'],
+    emits: ['update:modelValue'],
+    setup:
+      (props, { emit }) =>
+      () =>
+        h(
+          'div',
+          (props.options as { value: string; label?: string; ariaLabel?: string }[]).map((option) =>
+            h(
+              'button',
+              {
+                type: 'button',
+                disabled: props.disabled,
+                'aria-label': option.ariaLabel,
+                onClick: () => emit('update:modelValue', option.value),
+              },
+              option.label || option.ariaLabel,
+            ),
+          ),
+        ),
   }),
   VModal: defineComponent({
     name: 'VModal',
@@ -74,6 +99,12 @@ vi.mock('@halo-dev/components', () => ({
   }),
   VLoading: defineComponent({ setup: () => () => h('div') }),
   VStatusDot: defineComponent({ setup: () => () => h('div') }),
+  VTag: defineComponent({
+    setup:
+      (_, { slots }) =>
+      () =>
+        h('span', slots.default?.()),
+  }),
   VAlert: defineComponent({ props: ['title'], setup: (props) => () => h('div', props.title) }),
   IconArrowLeft: defineComponent({ setup: () => () => h('i') }),
   Dialog: { warning: mocks.warning },
@@ -643,9 +674,7 @@ describe('workspace integration', () => {
       page: { ...page.page, version: 2, slug: 'remote-path', description: 'Remote description' },
     })
     wrapper.findComponent({ ref: 'form' }).vm.$emit('submit')
-    expect(wrapper.emitted('apply')).toEqual([
-      [{ title: 'Buffered', authorizeRequired: true }],
-    ])
+    expect(wrapper.emitted('apply')).toEqual([[{ title: 'Buffered', authorizeRequired: true }]])
     wrapper.unmount()
   })
   it('emits an empty settings patch when a legacy description is untouched', async () => {

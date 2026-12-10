@@ -124,7 +124,7 @@ function canClose() {
     <template #footer>
       <VSpace>
         <VButton
-          type="secondary"
+          color="neutral"
           :loading="pending"
           :disabled="
             pending || (phase === 'select' && !aiAvailable) || (phase === 'report' && !canImport)

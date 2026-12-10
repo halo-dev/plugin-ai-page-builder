@@ -176,7 +176,7 @@ const {
   <VPageHeader title="页面工坊">
     <template #icon><IconFileAi /></template>
     <template #actions>
-      <VButton type="secondary" @click="router.push({ name: 'AiPageBuilderNew' })">
+      <VButton color="neutral" @click="router.push({ name: 'AiPageBuilderNew' })">
         <template #icon><IconAddCircle /></template>
         新建页面
       </VButton>
