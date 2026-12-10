@@ -33,9 +33,9 @@ describe('import review helpers', () => {
   it('maps severity and category labels', () => {
     expect(severityLabel('critical')).toBe('严重')
     expect(severityLabel('unknown')).toBe('unknown')
-    expect(severityClass('high')).toBe('bg-red-50 text-red-700')
-    expect(severityClass('medium')).toBe('bg-amber-50 text-amber-700')
-    expect(severityClass('low')).toBe('bg-gray-100 text-gray-600')
+    expect(severityClass('high')).toBe('bg-danger-soft text-danger-strong')
+    expect(severityClass('medium')).toBe('bg-warning-soft text-warning-strong')
+    expect(severityClass('low')).toBe('bg-surface-muted text-foreground-muted')
     expect(categoryLabel('phishing')).toBe('钓鱼内容')
     expect(categoryLabel('unknown')).toBe('其他风险')
   })

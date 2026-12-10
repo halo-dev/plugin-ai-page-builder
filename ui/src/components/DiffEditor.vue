@@ -23,9 +23,9 @@ const theme = EditorView.theme({
   '&': {
     maxHeight: '24rem',
     fontSize: '12px',
-    border: '1px solid var(--color-gray-200, #e5e7eb)',
+    border: '1px solid var(--ui-color-border)',
     borderRadius: '0.5rem',
-    backgroundColor: '#fff',
+    backgroundColor: 'var(--ui-color-surface)',
   },
   '.cm-scroller': {
     overflow: 'auto',

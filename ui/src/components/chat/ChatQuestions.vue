@@ -89,12 +89,12 @@ function submit() {
 <template>
   <form
     ref="form"
-    class="my-3 space-y-3 rounded-lg border border-gray-200 px-3 py-3 text-xs"
+    class="my-3 space-y-3 rounded-lg border border-border px-3 py-3 text-xs"
     aria-label="助手的问题"
     :aria-busy="submitting || undefined"
     @submit.prevent="submit"
   >
-    <p class="font-medium text-gray-600">
+    <p class="font-medium text-foreground-muted">
       {{ answered ? '已回答' : pending ? '请确认以下问题' : '本轮未回答' }}
     </p>
     <fieldset
@@ -103,43 +103,43 @@ function submit() {
       class="min-w-0 space-y-2"
       :disabled="!pending || submitting"
     >
-      <legend class="mb-2 break-words leading-5 text-gray-700">
+      <legend class="mb-2 break-words leading-5 text-foreground-secondary">
         {{ index + 1 }}. {{ item.title }}
       </legend>
-      <p v-if="answered" class="whitespace-pre-wrap break-words leading-5 text-gray-500">
+      <p v-if="answered" class="whitespace-pre-wrap break-words leading-5 text-foreground-muted">
         {{ answerText(item.id) }}
       </p>
       <template v-else-if="pending">
         <label
           v-for="option in item.options"
           :key="option.id"
-          class="flex cursor-pointer items-start gap-2 rounded-lg border border-gray-200 px-2.5 py-2 leading-5 text-gray-600 has-[:checked]:border-gray-400 has-[:checked]:bg-gray-50"
+          class="flex cursor-pointer items-start gap-2 rounded-lg border border-border px-2.5 py-2 leading-5 text-foreground-muted has-[:checked]:border-border-strong has-[:checked]:bg-surface-subtle"
         >
           <input
             v-model="answers[item.id]!.optionId"
             type="radio"
             :name="`${question.id}-${item.id}`"
             :value="option.id"
-            class="mt-1 shrink-0 accent-gray-900"
+            class="mt-1 shrink-0 accent-primary"
           />
           <span class="min-w-0 break-words">{{ option.label }}</span>
         </label>
         <label
           v-if="item.allowCustomAnswer && item.options.length"
-          class="flex items-center gap-2 text-gray-500"
+          class="flex items-center gap-2 text-foreground-muted"
         >
           <input
             v-model="answers[item.id]!.optionId"
             type="radio"
             :name="`${question.id}-${item.id}`"
             value=""
-            class="accent-gray-900"
+            class="accent-primary"
           />
           自己填写
         </label>
         <label
           v-if="item.allowCustomAnswer || !item.options.length"
-          class="block space-y-1.5 text-gray-500"
+          class="block space-y-1.5 text-foreground-muted"
         >
           <span>{{ answers[item.id]!.optionId ? '补充说明（选填）' : '你的回答' }}</span>
           <textarea
@@ -152,7 +152,7 @@ function submit() {
         </label>
         <p
           v-if="attempted && invalid.some((question) => question.id === item.id)"
-          class="text-red-600"
+          class="text-danger"
           role="alert"
         >
           请选择一项或填写回答，最多 2000 字。
@@ -160,7 +160,7 @@ function submit() {
       </template>
     </fieldset>
     <template v-if="pending && !answered">
-      <p v-if="error" class="break-words leading-5 text-red-600" role="alert">{{ error }}</p>
+      <p v-if="error" class="break-words leading-5 text-danger" role="alert">{{ error }}</p>
       <div class="flex flex-wrap items-center gap-2">
         <button
           type="submit"
@@ -170,7 +170,7 @@ function submit() {
           <IconSpinner v-if="submitting" class="animate-spin" />
           {{ submitting ? '正在提交…' : error ? '重新提交' : '提交回答' }}
         </button>
-        <span class="text-gray-500">提交后继续生成</span>
+        <span class="text-foreground-muted">提交后继续生成</span>
       </div>
     </template>
   </form>

@@ -63,12 +63,12 @@ watch(prompt, async () => {
 
 <template>
   <div
-    class="rounded-2xl border border-gray-200 bg-white shadow-sm transition focus-within:border-gray-400"
+    class="rounded-2xl border border-border bg-surface shadow-sm transition focus-within:border-border-strong"
   >
     <textarea
       ref="input"
       v-model="prompt"
-      class="block max-h-[min(180px,25dvh)] min-h-[64px] w-full resize-none bg-transparent px-3.5 pt-3 text-[13px] leading-6 outline-none placeholder:text-gray-500"
+      class="block max-h-[min(180px,25dvh)] min-h-[64px] w-full resize-none bg-transparent px-3.5 pt-3 text-[13px] leading-6 outline-none placeholder:text-foreground-subtle"
       aria-label="描述你的想法"
       :placeholder="
         steering
@@ -83,7 +83,7 @@ watch(prompt, async () => {
       @compositionstart="composing = true"
       @compositionend="composing = false"
     />
-    <p v-if="needsModel" class="px-3.5 pb-1 text-xs leading-5 text-gray-600" role="status">
+    <p v-if="needsModel" class="px-3.5 pb-1 text-xs leading-5 text-foreground-muted" role="status">
       请先选择模型后发送
     </p>
     <div class="flex items-center gap-2 px-2.5 pb-2.5">
@@ -103,7 +103,7 @@ watch(prompt, async () => {
       <button
         v-if="running"
         type="button"
-        class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-gray-200 text-gray-600 transition-colors hover:bg-gray-100 disabled:opacity-40"
+        class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-border text-foreground-muted transition-colors hover:bg-surface-muted disabled:opacity-40"
         v-tooltip="'停止'"
         aria-label="停止"
         :disabled="!canStop"
@@ -114,7 +114,7 @@ watch(prompt, async () => {
       <button
         v-if="steering"
         type="button"
-        class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gray-900 text-white transition hover:bg-gray-700 disabled:pointer-events-none disabled:opacity-40"
+        class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition hover:bg-primary-hover disabled:pointer-events-none disabled:opacity-40"
         v-tooltip="'发送补充要求'"
         aria-label="发送补充要求"
         :disabled="steerDisabled"
@@ -125,7 +125,7 @@ watch(prompt, async () => {
       <button
         v-else-if="!running"
         type="button"
-        class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gray-900 text-white transition hover:bg-gray-700 disabled:pointer-events-none disabled:opacity-40"
+        class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition hover:bg-primary-hover disabled:pointer-events-none disabled:opacity-40"
         v-tooltip="'发送'"
         aria-label="发送"
         :disabled="sendDisabled"

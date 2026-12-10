@@ -43,11 +43,11 @@ const generating = computed(() => !!props.run)
 const runStatus = computed(() => {
   switch (props.run?.status) {
     case 'waiting_for_user':
-      return { text: '等待回答', class: 'bg-amber-50 text-amber-700' }
+      return { text: '等待回答', class: 'bg-warning-soft text-warning-strong' }
     case 'committing':
-      return { text: '保存中', class: 'bg-blue-50 text-blue-700' }
+      return { text: '保存中', class: 'bg-info-soft text-info-strong' }
     default:
-      return { text: 'AI 生成中', class: 'bg-blue-50 text-blue-700' }
+      return { text: 'AI 生成中', class: 'bg-info-soft text-info-strong' }
   }
 })
 const runDetail = computed(() =>
@@ -80,7 +80,7 @@ const themeWarning = computed(() => {
 
 <template>
   <article
-    class="min-w-0 overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow hover:border-gray-300 hover:shadow-md"
+    class="min-w-0 overflow-hidden rounded-lg border border-border bg-surface transition-shadow hover:border-border-strong hover:shadow-md"
   >
     <PagePreviewCard
       :name="item.name"
@@ -92,10 +92,10 @@ const themeWarning = computed(() => {
     <div class="p-4">
       <RouterLink
         :to="{ name: 'AiPageBuilderEditor', params: { name: item.name } }"
-        class="block truncate text-sm font-semibold text-gray-800 hover:underline"
+        class="block truncate text-sm font-semibold text-foreground hover:underline"
         >{{ item.title }}</RouterLink
       >
-      <p class="mt-1 break-all text-xs text-gray-400">
+      <p class="mt-1 break-all text-xs text-foreground-subtle">
         {{ item.slug ? '/' + item.slug : '未设置访问路径' }}
       </p>
       <div class="mt-3.5 flex items-center justify-between gap-2">
@@ -115,14 +115,16 @@ const themeWarning = computed(() => {
           <span
             v-if="themeWarning"
             v-tooltip="themeWarning.detail"
-            class="shrink-0 whitespace-nowrap rounded bg-amber-50 px-1.5 py-0.5 text-[11px] leading-4 text-amber-700"
+            class="shrink-0 whitespace-nowrap rounded bg-warning-soft px-1.5 py-0.5 text-[11px] leading-4 text-warning-strong"
           >
             {{ themeWarning.text }}
           </span>
         </div>
-        <span v-tooltip="updatedAtFull" class="text-[11px] text-gray-400">{{ updatedAt }}</span>
+        <span v-tooltip="updatedAtFull" class="text-[11px] text-foreground-subtle">{{
+          updatedAt
+        }}</span>
       </div>
-      <div class="mt-4 flex items-center gap-2 border-t border-gray-100 pt-3.5">
+      <div class="mt-4 flex items-center gap-2 border-t border-border pt-3.5">
         <VButton
           v-tooltip="'在受保护模式下访问页面，内容是最新的版本，可能包含未发布修改'"
           size="sm"

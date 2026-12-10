@@ -32,23 +32,23 @@ const status = computed(
 <template>
   <div class="flex h-full min-h-0 flex-col">
     <p
-      class="flex shrink-0 items-center gap-1.5 border-b border-indigo-100 bg-indigo-50 px-4 py-2 text-xs text-indigo-700"
+      class="flex shrink-0 items-center gap-1.5 border-b border-primary/20 bg-primary-soft px-4 py-2 text-xs text-primary-strong"
       role="status"
     >
       <IconCheck v-if="preview.status === 'staged' || preview.status === 'checkpoint'" />
       <IconSpinner v-else class="animate-spin" />
       {{ status }}
     </p>
-    <div class="flex min-h-0 flex-1 flex-col bg-gray-100 p-3">
+    <div class="flex min-h-0 flex-1 flex-col bg-surface-muted p-3">
       <FixedPreviewViewport v-if="source" :device="device">
         <iframe
-          class="block h-full w-full border-0 bg-white"
+          class="block h-full w-full border-0 bg-surface"
           title="生成中的临时只读预览"
           sandbox=""
           :srcdoc="source"
         />
       </FixedPreviewViewport>
-      <p v-else class="px-4 py-12 text-center text-[13px] text-gray-500">
+      <p v-else class="px-4 py-12 text-center text-[13px] text-foreground-muted">
         内容通过校验后将在这里预览。当前草稿保持不变。
       </p>
     </div>

@@ -52,7 +52,7 @@ function submit() {
   <VModal title="页面设置" :width="560" @close="emit('close')" ref="modal">
     <!-- Wrap conditional content in a stable container for VModal's default slot. -->
     <div>
-      <p class="mb-4 text-sm text-gray-500">
+      <p class="mb-4 text-sm text-foreground-muted">
         属性保存后立即生效，历史版本只记录页面内容，不包含这些属性。
       </p>
       <FormKit ref="form" type="form" :actions="false" :disabled="disabled" @submit="submit">

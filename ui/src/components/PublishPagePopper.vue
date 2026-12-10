@@ -175,7 +175,7 @@ function keydown(event: KeyboardEvent) {
     <slot />
     <template #popper>
       <div class="w-80 p-2">
-        <p class="mb-2.5 text-sm font-semibold text-gray-900">发布页面</p>
+        <p class="mb-2.5 text-sm font-semibold text-foreground">发布页面</p>
         <FormKit
           v-slot="{ state }"
           v-model="form"
@@ -205,7 +205,7 @@ function keydown(event: KeyboardEvent) {
             />
           </div>
           <div v-if="scriptedState" class="py-4">
-            <p class="rounded-md bg-amber-50 px-2.5 py-2 text-xs leading-5 text-amber-700">
+            <p class="rounded-md bg-warning-soft px-2.5 py-2 text-xs leading-5 text-warning-strong">
               此页面包含脚本，发布后会在访客浏览器中自动执行。
             </p>
           </div>
@@ -228,7 +228,7 @@ function keydown(event: KeyboardEvent) {
 
 <style scoped>
 .apb-publish-slug :deep(.formkit-help) {
-  color: #4b5563;
+  color: var(--ui-color-foreground-secondary);
   font-size: 12px;
   line-height: 1.5;
   overflow-wrap: anywhere;

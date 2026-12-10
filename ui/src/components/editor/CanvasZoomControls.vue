@@ -11,7 +11,7 @@ const scalePercent = computed(() => Math.round(props.scale * 100))
 
 <template>
   <div
-    class="absolute bottom-6 right-6 z-[5] flex items-center rounded-lg border border-gray-200 bg-white text-xs shadow-sm"
+    class="absolute bottom-6 right-6 z-[5] flex items-center rounded-lg border border-border bg-surface text-xs shadow-sm"
     role="group"
     aria-label="画布缩放"
   >
@@ -26,7 +26,7 @@ const scalePercent = computed(() => Math.round(props.scale * 100))
     </button>
     <button
       type="button"
-      class="h-7 min-w-12 px-1 text-center text-gray-600 hover:bg-gray-50"
+      class="h-7 min-w-12 px-1 text-center text-foreground-muted hover:bg-surface-subtle"
       title="适应画布"
       aria-label="适应画布"
       @click="emit('fit')"

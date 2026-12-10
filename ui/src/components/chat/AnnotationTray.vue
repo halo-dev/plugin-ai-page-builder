@@ -16,16 +16,16 @@ const open = defineModel<boolean>('open', { default: false })
   <div v-if="annotations.length" class="mb-2">
     <button
       type="button"
-      class="flex w-full items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1.5 text-xs text-gray-600"
+      class="flex w-full items-center gap-1.5 rounded-lg border border-border bg-surface-subtle px-2.5 py-1.5 text-xs text-foreground-muted"
       :aria-expanded="open"
       @click="open = !open"
     >
       <IconChevron
-        class="shrink-0 text-gray-400 transition-transform"
+        class="shrink-0 text-foreground-subtle transition-transform"
         :class="{ 'rotate-90': open }"
       />
       <span class="shrink-0 font-medium">{{ annotations.length }} 条批注</span>
-      <span class="min-w-0 truncate text-gray-500">
+      <span class="min-w-0 truncate text-foreground-muted">
         {{ annotations[0]?.tag }} · {{ annotations[0]?.summary }}
       </span>
     </button>
@@ -36,13 +36,13 @@ const open = defineModel<boolean>('open', { default: false })
         class="flex items-start gap-2 rounded-lg border px-2.5 py-1.5 text-xs leading-5"
         :class="
           item.stale
-            ? 'border-amber-200 bg-amber-50 text-amber-700'
-            : 'border-gray-200 bg-gray-50 text-gray-600'
+            ? 'border-warning/30 bg-warning-soft text-warning-strong'
+            : 'border-border bg-surface-subtle text-foreground-muted'
         "
       >
         <div class="min-w-0 flex-1">
           <span class="font-medium">{{ item.tag }}</span> · {{ item.summary }}
-          <p class="truncate text-gray-500">{{ item.comment }}</p>
+          <p class="truncate text-foreground-muted">{{ item.comment }}</p>
           <p v-if="item.stale">内容已变化，请移除后重新选择</p>
         </div>
         <button

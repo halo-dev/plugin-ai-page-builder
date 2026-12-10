@@ -170,13 +170,16 @@ function refetchDetails() {
         />
         <section v-if="selected" class="flex min-h-0 min-w-0 flex-1 flex-col">
           <header
-            class="flex shrink-0 flex-wrap items-center gap-2 border-b border-gray-100 px-4 py-3"
+            class="flex shrink-0 flex-wrap items-center gap-2 border-b border-border px-4 py-3"
           >
             <div class="min-w-0 flex-1 basis-40">
-              <h3 class="truncate text-sm font-semibold text-gray-900">
+              <h3 class="truncate text-sm font-semibold text-foreground">
                 {{ fullTime(selected.createdAt) }}
               </h3>
-              <p class="truncate text-xs text-gray-500" :title="fullTime(selected.createdAt)">
+              <p
+                class="truncate text-xs text-foreground-muted"
+                :title="fullTime(selected.createdAt)"
+              >
                 {{ timeAgo(selected.createdAt) }} · {{ sourceLabel(selected.source) }} ·
                 {{ selected.createdBy }}
                 <template v-if="selected.theme">
@@ -220,12 +223,12 @@ function refetchDetails() {
               >
             </div>
           </header>
-          <p class="px-4 py-2 text-xs text-gray-500">
+          <p class="px-4 py-2 text-xs text-foreground-muted">
             历史只记录页面内容，预览使用当前页面属性；恢复不会更改标题、描述、路径或布局。
           </p>
           <div
             v-if="view === 'preview'"
-            class="relative flex min-h-0 flex-1 flex-col bg-gray-100 p-4"
+            class="relative flex min-h-0 flex-1 flex-col bg-surface-muted p-4"
           >
             <VAlert
               v-if="previewError"
@@ -244,7 +247,7 @@ function refetchDetails() {
               <iframe
                 :key="`${selected.name}-${previewGeneration}`"
                 :src="previewLink"
-                class="block h-full w-full rounded-lg border-0 bg-white shadow-sm"
+                class="block h-full w-full rounded-lg border-0 bg-surface shadow-sm"
                 title="历史版本预览"
                 sandbox="allow-scripts"
                 referrerpolicy="no-referrer"
@@ -263,7 +266,7 @@ function refetchDetails() {
               ></VAlert
             >
             <template v-else-if="document"
-              ><p class="mb-3 text-xs text-gray-500">
+              ><p class="mb-3 text-xs text-foreground-muted">
                 {{ parentRevision ? '上一版本 → 选中版本' : '首个版本，修改前无内容' }}
               </p>
               <SourceComparison :before="previousDocument ?? EMPTY_DOCUMENT" :after="document"
