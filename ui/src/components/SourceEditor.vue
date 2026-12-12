@@ -40,10 +40,12 @@ function change(value: string) {
 
 <!-- CodeMirror renders its own DOM; only :deep() can reach it. -->
 <style scoped>
-.apb-code :deep(.cm-editor) {
-  min-height: 100%;
-}
-.apb-code :deep(.cm-scroller) {
-  overflow: auto;
+@layer halo-plugins.ai-page-builder.components {
+  .apb-code :deep(.cm-editor) {
+    min-height: 100%;
+  }
+  .apb-code :deep(.cm-scroller) {
+    overflow: auto;
+  }
 }
 </style>

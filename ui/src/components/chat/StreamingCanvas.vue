@@ -36,7 +36,7 @@ const status = computed(
       role="status"
     >
       <IconCheck v-if="preview.status === 'staged' || preview.status === 'checkpoint'" />
-      <IconSpinner v-else class="animate-spin" />
+      <IconSpinner v-else class="animate-apb-spin" />
       {{ status }}
     </p>
     <div class="flex min-h-0 flex-1 flex-col bg-surface-muted p-3">

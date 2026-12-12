@@ -19,7 +19,7 @@ const sourceIcon = (source: string) =>
 
 <template>
   <nav
-    class="max-h-44 shrink-0 overflow-auto border-b border-border p-1.5 md:max-h-none md:w-60 md:border-b-0 md:border-r"
+    class="apb-revision-list max-h-44 shrink-0 overflow-auto border-border p-1.5 md:max-h-none md:w-60"
     aria-label="历史版本列表"
   >
     <div class="flex flex-col gap-0.5">
@@ -68,3 +68,18 @@ const sourceIcon = (source: string) =>
     </div>
   </nav>
 </template>
+
+<style scoped>
+@layer halo-plugins.ai-page-builder.components {
+  .apb-revision-list {
+    border-bottom: 1px solid var(--ui-color-border);
+  }
+
+  @media (min-width: 48rem) {
+    .apb-revision-list {
+      border-bottom-width: 0;
+      border-right: 1px solid var(--ui-color-border);
+    }
+  }
+}
+</style>

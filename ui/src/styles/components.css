@@ -1,0 +1,14 @@
+@layer halo-plugins.ai-page-builder.components {
+  .apb-input {
+    border-color: var(--ui-color-border);
+  }
+
+  .apb-input:focus {
+    border-color: var(--ui-color-border-strong);
+  }
+
+  .apb-model button[role='combobox'] {
+    background-color: var(--ui-color-surface) !important;
+    color: var(--ui-color-foreground) !important;
+  }
+}

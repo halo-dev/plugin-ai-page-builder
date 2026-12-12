@@ -105,9 +105,22 @@ onBeforeUnmount(() => {
       @click="emit('open')"
     >
       <span
-        class="rounded-md bg-primary px-3.5 py-2 text-xs text-primary-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+        class="apb-preview-reveal rounded-md bg-primary px-3.5 py-2 text-xs text-primary-foreground transition-opacity"
         >打开编辑器 ↗</span
       >
     </button>
   </div>
 </template>
+
+<style scoped>
+@layer halo-plugins.ai-page-builder.components {
+  .apb-preview-reveal {
+    opacity: 0;
+  }
+
+  .group:hover .apb-preview-reveal,
+  .group:focus-visible .apb-preview-reveal {
+    opacity: 1;
+  }
+}
+</style>

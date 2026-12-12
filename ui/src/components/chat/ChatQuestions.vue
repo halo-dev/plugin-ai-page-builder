@@ -167,7 +167,7 @@ function submit() {
           class="apb-btn-primary h-7 gap-1.5 px-2.5 text-xs"
           :disabled="submitting"
         >
-          <IconSpinner v-if="submitting" class="animate-spin" />
+          <IconSpinner v-if="submitting" class="animate-apb-spin" />
           {{ submitting ? '正在提交…' : error ? '重新提交' : '提交回答' }}
         </button>
         <span class="text-foreground-muted">提交后继续生成</span>
