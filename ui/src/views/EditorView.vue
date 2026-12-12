@@ -380,8 +380,8 @@ async function applySettingsAndClose(value: Parameters<typeof applySettings>[0])
       <div class="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)] md:grid-cols-[380px_minmax(0,1fr)]">
         <AiPanel
           :key="detail.page.name"
-          class="border-r border-border"
-          :class="mobilePanel === 'chat' ? 'flex' : 'hidden md:flex'"
+          class="apb-workspace-pane border-r border-border"
+          :class="{ 'apb-workspace-pane--mobile-active': mobilePanel === 'chat' }"
           :page-name="detail.page.name"
           :disabled="busy || preparing || !valid || settingsOpen || historyOpen"
           :dirty="dirty"
@@ -401,8 +401,8 @@ async function applySettingsAndClose(value: Parameters<typeof applySettings>[0])
           @committed="adopt($event)"
         />
         <section
-          class="min-h-0 min-w-0 flex-col"
-          :class="mobilePanel === 'canvas' ? 'flex' : 'hidden md:flex'"
+          class="apb-workspace-pane min-h-0 min-w-0 flex-col"
+          :class="{ 'apb-workspace-pane--mobile-active': mobilePanel === 'canvas' }"
           aria-label="页面编辑区"
         >
           <CanvasToolbar
@@ -499,3 +499,21 @@ async function applySettingsAndClose(value: Parameters<typeof applySettings>[0])
     </template>
   </main>
 </template>
+
+<style scoped>
+@layer halo-plugins.ai-page-builder.components {
+  .apb-workspace-pane {
+    display: none;
+  }
+
+  .apb-workspace-pane--mobile-active {
+    display: flex;
+  }
+
+  @media (min-width: 48rem) {
+    .apb-workspace-pane {
+      display: flex;
+    }
+  }
+}
+</style>

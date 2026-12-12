@@ -70,67 +70,69 @@ function toggle() {
 </template>
 
 <style scoped>
-.apb-disclosure-row {
-  color: var(--ui-color-foreground-muted);
-  transition: color 100ms ease;
-}
-.apb-disclosure-row[data-expandable] {
-  cursor: pointer;
-}
-.apb-disclosure-row[data-expandable]:hover {
-  color: var(--ui-color-foreground-muted);
-}
-/* Failures and pending questions keep their own tone instead of the hover grey. */
-.apb-disclosure-row[data-tone='error'],
-.apb-disclosure-row[data-tone='error']:hover {
-  color: var(--ui-color-danger);
-}
-.apb-disclosure-row[data-tone='warn'],
-.apb-disclosure-row[data-tone='warn']:hover {
-  color: var(--ui-color-warning-strong);
-}
-.apb-disclosure-row:focus-visible {
-  border-radius: 4px;
-  outline: 2px solid var(--ui-color-ring);
-  outline-offset: 2px;
-}
-.apb-disclosure-icon {
-  opacity: 1;
-  transition: opacity 100ms ease;
-}
-.apb-disclosure-chevron {
-  opacity: 0;
-  transition: opacity 100ms ease;
-}
-.apb-disclosure-row[data-expandable]:hover .apb-disclosure-icon,
-.apb-disclosure-row[aria-expanded='true'] .apb-disclosure-icon {
-  opacity: 0;
-}
-.apb-disclosure-row[data-expandable]:hover .apb-disclosure-chevron,
-.apb-disclosure-row[aria-expanded='true'] .apb-disclosure-chevron {
-  opacity: 1;
-}
-/* Running rows pulse the leading glyph; the text itself stays at full contrast. */
-.apb-disclosure-row[data-running] .apb-disclosure-leading {
-  animation: apb-disclosure-pulse 1.6s ease-in-out infinite;
-}
-@keyframes apb-disclosure-pulse {
-  0%,
-  100% {
+@layer halo-plugins.ai-page-builder.components {
+  .apb-disclosure-row {
+    color: var(--ui-color-foreground-muted);
+    transition: color 100ms ease;
+  }
+  .apb-disclosure-row[data-expandable] {
+    cursor: pointer;
+  }
+  .apb-disclosure-row[data-expandable]:hover {
+    color: var(--ui-color-foreground-muted);
+  }
+  /* Failures and pending questions keep their own tone instead of the hover grey. */
+  .apb-disclosure-row[data-tone='error'],
+  .apb-disclosure-row[data-tone='error']:hover {
+    color: var(--ui-color-danger);
+  }
+  .apb-disclosure-row[data-tone='warn'],
+  .apb-disclosure-row[data-tone='warn']:hover {
+    color: var(--ui-color-warning-strong);
+  }
+  .apb-disclosure-row:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid var(--ui-color-ring);
+    outline-offset: 2px;
+  }
+  .apb-disclosure-icon {
+    opacity: 1;
+    transition: opacity 100ms ease;
+  }
+  .apb-disclosure-chevron {
+    opacity: 0;
+    transition: opacity 100ms ease;
+  }
+  .apb-disclosure-row[data-expandable]:hover .apb-disclosure-icon,
+  .apb-disclosure-row[aria-expanded='true'] .apb-disclosure-icon {
+    opacity: 0;
+  }
+  .apb-disclosure-row[data-expandable]:hover .apb-disclosure-chevron,
+  .apb-disclosure-row[aria-expanded='true'] .apb-disclosure-chevron {
     opacity: 1;
   }
-  50% {
-    opacity: 0.4;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .apb-disclosure-row,
-  .apb-disclosure-icon,
-  .apb-disclosure-chevron {
-    transition: none;
-  }
+  /* Running rows pulse the leading glyph; the text itself stays at full contrast. */
   .apb-disclosure-row[data-running] .apb-disclosure-leading {
-    animation: none;
+    animation: apb-disclosure-pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes apb-disclosure-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.4;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .apb-disclosure-row,
+    .apb-disclosure-icon,
+    .apb-disclosure-chevron {
+      transition: none;
+    }
+    .apb-disclosure-row[data-running] .apb-disclosure-leading {
+      animation: none;
+    }
   }
 }
 </style>

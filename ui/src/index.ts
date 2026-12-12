@@ -1,3 +1,6 @@
+import './styles/layers.css'
+import './styles/theme.css'
+import './styles/components.css'
 import { definePlugin, type PluginModule, type RouteRecordAppend } from '@halo-dev/ui-shared'
 import { RouterView, type RouteRecordRaw } from 'vue-router'
 import IconFileAi from '~icons/tabler/file-ai'

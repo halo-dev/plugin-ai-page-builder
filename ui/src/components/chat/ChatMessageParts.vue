@@ -118,14 +118,16 @@ function toolIcon(name: string): Component {
 </template>
 
 <style scoped>
-/* Thinking reads one step below the answer: compact, muted, and never louder
-   than the row that opened it. */
-.apb-reasoning-body :deep(.apb-md) {
-  color: var(--ui-color-foreground-muted);
-  font-size: 13px;
-  line-height: 21px;
-}
-.apb-reasoning-body :deep(.apb-md p) {
-  margin: 0.4em 0;
+@layer halo-plugins.ai-page-builder.components {
+  /* Thinking reads one step below the answer: compact, muted, and never louder
+     than the row that opened it. */
+  .apb-reasoning-body :deep(.apb-md) {
+    color: var(--ui-color-foreground-muted);
+    font-size: 13px;
+    line-height: 21px;
+  }
+  .apb-reasoning-body :deep(.apb-md p) {
+    margin: 0.4em 0;
+  }
 }
 </style>
