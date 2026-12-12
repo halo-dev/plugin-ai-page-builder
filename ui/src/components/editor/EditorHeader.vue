@@ -52,7 +52,7 @@ const status = computed(() => {
 
 <template>
   <header
-    class="flex shrink-0 flex-wrap items-center gap-1.5 border-b border-border bg-surface px-3 py-1.5 md:h-12 md:flex-nowrap md:py-0"
+    class="apb-editor-header flex shrink-0 items-center gap-1.5 border-b border-border bg-surface px-3 md:h-12"
   >
     <VButton size="sm" variant="ghost" label="返回页面列表" @click="emit('back')">
       <template #icon><IconArrowLeft class="text-base" /></template>
@@ -60,20 +60,13 @@ const status = computed(() => {
     <div class="min-w-0">
       <h1 class="max-w-56 truncate text-sm font-semibold leading-5" :title="title">{{ title }}</h1>
     </div>
-    <VTag
-      v-if="page"
-      class="ml-1 shrink-0"
-      size="md"
-      variant="soft"
-      :color="status.color"
-      rounded
-    >
+    <VTag v-if="page" class="ml-1 shrink-0" size="md" variant="soft" :color="status.color" rounded>
       {{ status.text }}
     </VTag>
     <button
       v-if="publicUrl"
       type="button"
-      class="apb-chip max-w-44 shrink-0 bg-primary-soft text-primary-strong hover:bg-primary/15"
+      class="apb-chip apb-status-chip max-w-44 shrink-0 text-primary-strong"
       v-tooltip="`打开公开页面：${publicUrl}`"
       @click="emit('open-public')"
     >
@@ -168,3 +161,29 @@ const status = computed(() => {
     </div>
   </header>
 </template>
+
+<style scoped>
+@layer halo-plugins.ai-page-builder.components {
+  .apb-editor-header {
+    flex-wrap: wrap;
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+  }
+
+  @media (min-width: 48rem) {
+    .apb-editor-header {
+      flex-wrap: nowrap;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+  }
+
+  .apb-status-chip {
+    background-color: var(--ui-color-primary-soft);
+  }
+
+  .apb-status-chip:hover {
+    background-color: color-mix(in srgb, var(--ui-color-primary) 15%, transparent);
+  }
+}
+</style>

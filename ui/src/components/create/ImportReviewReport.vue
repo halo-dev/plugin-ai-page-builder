@@ -61,7 +61,7 @@ const footer = computed(() => reviewFooter(props.review.verdict))
       <button
         v-if="!malicious"
         type="button"
-        class="text-link hover:text-link-hover hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+        class="apb-link hover:underline disabled:cursor-not-allowed disabled:opacity-50"
         :disabled="pending"
         @click="emit('review-again')"
       >
@@ -71,3 +71,15 @@ const footer = computed(() => reviewFooter(props.review.verdict))
     </div>
   </div>
 </template>
+
+<style scoped>
+@layer halo-plugins.ai-page-builder.components {
+  .apb-link {
+    color: color-mix(in oklab, var(--ui-color-primary) 52%, var(--ui-color-foreground));
+  }
+
+  .apb-link:hover {
+    color: color-mix(in oklab, var(--ui-color-primary) 40%, var(--ui-color-foreground));
+  }
+}
+</style>

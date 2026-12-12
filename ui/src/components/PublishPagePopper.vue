@@ -227,10 +227,12 @@ function keydown(event: KeyboardEvent) {
 </template>
 
 <style scoped>
-.apb-publish-slug :deep(.formkit-help) {
-  color: var(--ui-color-foreground-secondary);
-  font-size: 12px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
+@layer halo-plugins.ai-page-builder.components {
+  .apb-publish-slug :deep(.formkit-help) {
+    color: var(--ui-color-foreground-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
 }
 </style>

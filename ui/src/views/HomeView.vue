@@ -184,7 +184,7 @@ const {
   </VPageHeader>
   <div class="m-2 md:m-4">
     <div v-if="showToolbar" class="mb-6 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex w-full flex-1 items-center sm:w-auto">
+      <div class="apb-search-slot flex flex-1 items-center">
         <SearchInput v-model="keyword" placeholder="搜索标题或路径" />
       </div>
       <div class="flex flex-wrap items-center gap-6">
@@ -254,3 +254,17 @@ const {
     @unpublish="unpublishFromSettings"
   />
 </template>
+
+<style scoped>
+@layer halo-plugins.ai-page-builder.components {
+  .apb-search-slot {
+    width: 100%;
+  }
+
+  @media (min-width: 40rem) {
+    .apb-search-slot {
+      width: auto;
+    }
+  }
+}
+</style>

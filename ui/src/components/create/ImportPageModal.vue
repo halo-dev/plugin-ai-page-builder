@@ -104,11 +104,7 @@ function canClose() {
           :closable="false"
           description="正在审查页面包，可能需要几十秒到几分钟…"
         />
-        <button
-          type="button"
-          class="mt-2 text-xs text-link hover:text-link-hover hover:underline"
-          @click="cancelReview"
-        >
+        <button type="button" class="apb-link mt-2 text-xs hover:underline" @click="cancelReview">
           取消审查
         </button>
       </div>
@@ -141,7 +137,17 @@ function canClose() {
 
 <!-- FormKit renders its own wrapper; only :deep() can reach it. -->
 <style scoped>
-.apb-model :deep(.formkit-outer) {
-  padding: 0;
+@layer halo-plugins.ai-page-builder.components {
+  .apb-model :deep(.formkit-outer) {
+    padding: 0;
+  }
+
+  .apb-link {
+    color: color-mix(in oklab, var(--ui-color-primary) 52%, var(--ui-color-foreground));
+  }
+
+  .apb-link:hover {
+    color: color-mix(in oklab, var(--ui-color-primary) 40%, var(--ui-color-foreground));
+  }
 }
 </style>
