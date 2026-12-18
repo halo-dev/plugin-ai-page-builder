@@ -149,7 +149,7 @@ function refetchDetails() {
         title="暂无历史版本"
         class="m-4"
       />
-      <div v-if="revisions.length" class="flex h-full min-h-0 flex-col md:flex-row">
+      <div v-if="revisions.length" class="apb-history-layout flex h-full min-h-0">
         <RevisionList
           :revisions="revisions"
           :selected-name="selected?.name"
@@ -260,3 +260,17 @@ function refetchDetails() {
     <template #footer><VButton @click="modal?.close()">关闭</VButton></template>
   </VModal>
 </template>
+
+<style scoped>
+@layer halo-plugins.ai-page-builder.components {
+  .apb-history-layout {
+    flex-direction: column;
+  }
+
+  @media (min-width: 48rem) {
+    .apb-history-layout {
+      flex-direction: row;
+    }
+  }
+}
+</style>

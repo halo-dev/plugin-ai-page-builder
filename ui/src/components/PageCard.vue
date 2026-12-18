@@ -113,7 +113,7 @@ const themeWarning = computed(() => {
             <span
               aria-hidden="true"
               class="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-current align-middle"
-              :class="{ 'animate-pulse': run.status !== 'waiting_for_user' }"
+              :class="{ 'animate-apb-pulse': run.status !== 'waiting_for_user' }"
             />{{ runStatus.text }}
           </VTag>
           <VTag

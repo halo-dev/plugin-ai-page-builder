@@ -39,7 +39,7 @@ const deviceOptions = [
 
 <template>
   <div
-    class="flex shrink-0 flex-wrap items-center gap-2 border-b border-border bg-surface px-3 py-1.5 xl:h-11 xl:flex-nowrap xl:py-0"
+    class="apb-canvas-toolbar flex shrink-0 items-center gap-2 border-b border-border bg-surface px-3 xl:h-11"
   >
     <VSegmentedControl
       v-model="view"
@@ -86,7 +86,7 @@ const deviceOptions = [
     >
     <span
       v-if="view === 'visual' && !hasStreamPreview && scripted"
-      class="hidden text-xs text-foreground-muted lg:inline"
+      class="apb-script-hint text-xs text-foreground-muted"
       title="编辑画布不执行页面脚本，交互效果请在「运行」中查看"
       >脚本仅在「运行」中执行</span
     >
@@ -128,3 +128,31 @@ const deviceOptions = [
     </div>
   </div>
 </template>
+
+<style scoped>
+@layer halo-plugins.ai-page-builder.components {
+  .apb-canvas-toolbar {
+    flex-wrap: wrap;
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+  }
+
+  @media (min-width: 80rem) {
+    .apb-canvas-toolbar {
+      flex-wrap: nowrap;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+  }
+
+  .apb-script-hint {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .apb-script-hint {
+      display: inline;
+    }
+  }
+}
+</style>

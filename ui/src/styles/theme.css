@@ -1,0 +1,28 @@
+@layer halo-plugins.ai-page-builder.theme {
+  :root,
+  :host {
+    --text-xs-fontSize: var(--text-xs, 0.75rem);
+    --text-xs-lineHeight: var(--text-xs--line-height, 1rem);
+    --text-sm-fontSize: var(--text-sm, 0.875rem);
+    --text-sm-lineHeight: var(--text-sm--line-height, 1.25rem);
+    --text-base-fontSize: var(--text-base, 1rem);
+    --text-base-lineHeight: var(--text-base--line-height, 1.5rem);
+    --text-lg-fontSize: var(--text-lg, 1.125rem);
+    --text-lg-lineHeight: var(--text-lg--line-height, 1.75rem);
+    --text-xl-fontSize: var(--text-xl, 1.25rem);
+    --text-xl-lineHeight: var(--text-xl--line-height, 1.75rem);
+    --text-2xl-fontSize: var(--text-2xl, 1.5rem);
+    --text-2xl-lineHeight: var(--text-2xl--line-height, 2rem);
+    --fontWeight-normal: var(--font-weight-normal, 400);
+    --fontWeight-medium: var(--font-weight-medium, 500);
+    --fontWeight-semibold: var(--font-weight-semibold, 600);
+    --default-transition-timingFunction: var(
+      --default-transition-timing-function,
+      cubic-bezier(0.4, 0, 0.2, 1)
+    );
+    --ease-DEFAULT: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --container-md: 28rem;
+    --container-2xl: 42rem;
+  }
+}

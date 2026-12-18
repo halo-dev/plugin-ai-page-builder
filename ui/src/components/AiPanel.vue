@@ -242,7 +242,7 @@ watch(blankPage, () => (activePresetGroup.value = 0))
           :disabled="sessionBusy"
           @click="earlier"
         >
-          <IconSpinner v-if="loadingEarlier" class="animate-spin text-sm" />
+          <IconSpinner v-if="loadingEarlier" class="animate-apb-spin text-sm" />
           加载更早历史
         </button>
       </div>
@@ -279,12 +279,12 @@ watch(blankPage, () => (activePresetGroup.value = 0))
       >
         <span class="flex gap-1">
           <span
-            class="h-1.5 w-1.5 animate-pulse rounded-full bg-foreground-subtle [animation-delay:-0.3s]"
+            class="h-1.5 w-1.5 animate-apb-pulse rounded-full bg-foreground-subtle [animation-delay:-0.3s]"
           />
           <span
-            class="h-1.5 w-1.5 animate-pulse rounded-full bg-foreground-subtle [animation-delay:-0.15s]"
+            class="h-1.5 w-1.5 animate-apb-pulse rounded-full bg-foreground-subtle [animation-delay:-0.15s]"
           />
-          <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-foreground-subtle" />
+          <span class="h-1.5 w-1.5 animate-apb-pulse rounded-full bg-foreground-subtle" />
         </span>
         {{
           activeRun?.status === 'committing'

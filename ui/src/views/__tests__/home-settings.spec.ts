@@ -74,6 +74,7 @@ vi.mock('@halo-dev/components', async () => {
         'VLoading',
         'VModal',
         'VPageHeader',
+        'VPageShell',
         'VPagination',
         'VSpace',
         'VStatusDot',

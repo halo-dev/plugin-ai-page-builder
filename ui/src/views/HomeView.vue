@@ -10,6 +10,7 @@ import {
   VEmpty,
   VLoading,
   VPageHeader,
+  VPageShell,
   VPagination,
 } from '@halo-dev/components'
 import { utils } from '@halo-dev/ui-shared'
@@ -173,18 +174,20 @@ const {
 } = usePageSettingsEditor({ confirm: confirmDialog })
 </script>
 <template>
-  <VPageHeader title="页面工坊">
-    <template #icon><IconFileAi /></template>
-    <template #actions>
-      <VButton color="neutral" @click="router.push({ name: 'AiPageBuilderNew' })">
-        <template #icon><IconAddCircle /></template>
-        新建页面
-      </VButton>
+  <VPageShell>
+    <template #header>
+      <VPageHeader title="页面工坊">
+        <template #icon><IconFileAi /></template>
+        <template #actions>
+          <VButton color="neutral" @click="router.push({ name: 'AiPageBuilderNew' })">
+            <template #icon><IconAddCircle /></template>
+            新建页面
+          </VButton>
+        </template>
+      </VPageHeader>
     </template>
-  </VPageHeader>
-  <div class="m-2 md:m-4">
     <div v-if="showToolbar" class="mb-6 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex w-full flex-1 items-center sm:w-auto">
+      <div class="apb-search-slot flex w-full items-center sm:w-auto sm:flex-1">
         <SearchInput v-model="keyword" placeholder="搜索标题或路径" />
       </div>
       <div class="flex flex-wrap items-center gap-6">
@@ -236,7 +239,7 @@ const {
         @update:size="((size = $event), (page = 1))"
       />
     </div>
-  </div>
+  </VPageShell>
   <ClonePageModal
     v-if="cloneTarget"
     :page="cloneTarget"
@@ -254,3 +257,17 @@ const {
     @unpublish="unpublishFromSettings"
   />
 </template>
+
+<style scoped>
+@layer halo-plugins.ai-page-builder.components {
+  .apb-search-slot {
+    width: 100%;
+  }
+
+  @media (min-width: 40rem) {
+    .apb-search-slot {
+      width: auto;
+    }
+  }
+}
+</style>

@@ -63,9 +63,7 @@ watch(prompt, async () => {
 </script>
 
 <template>
-  <div
-    class="rounded-2xl border border-border bg-surface shadow-sm transition focus-within:border-border-strong"
-  >
+  <div class="apb-composer-frame rounded-2xl border bg-surface shadow-sm transition">
     <textarea
       ref="input"
       v-model="prompt"
@@ -139,7 +137,17 @@ watch(prompt, async () => {
 
 <!-- FormKit renders its own wrapper; only :deep() can reach it. -->
 <style scoped>
-.apb-model :deep(.formkit-outer) {
-  padding: 0;
+@layer halo-plugins.ai-page-builder.components {
+  .apb-model :deep(.formkit-outer) {
+    padding: 0;
+  }
+
+  .apb-composer-frame {
+    border-color: var(--ui-color-border);
+  }
+
+  .apb-composer-frame:focus-within {
+    border-color: var(--ui-color-border-strong);
+  }
 }
 </style>

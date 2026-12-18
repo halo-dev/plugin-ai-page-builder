@@ -9,7 +9,7 @@ import {
   watch,
 } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Toast, VButton, VLoading, VSegmentedControl } from '@halo-dev/components'
+import { Toast, VButton, VLoading, VPageShell, VSegmentedControl } from '@halo-dev/components'
 import IconClose from '~icons/mingcute/close-line'
 import IconRefresh from '~icons/mingcute/refresh-2-line'
 import IconChat from '~icons/mingcute/chat-3-line'
@@ -288,214 +288,239 @@ async function applySettingsAndClose(value: Parameters<typeof applySettings>[0])
 </script>
 
 <template>
-  <!-- position:fixed takes the workbench out of document flow: it is always exactly the
-       viewport, independent of the console shell (html/body/#app only have min-height:100vh,
-       so any in-flow height scheme — 100dvh, flex-1, height:100% — lets long chat content
-       stretch the shell and makes the document scrollable). overflow:clip (not hidden) also
-       forbids wheel-chained/programmatic scrolling of this container -->
-  <main
-    class="flex w-full flex-col overflow-hidden bg-background text-foreground"
-    style="position: fixed; inset: 0; overflow: clip; overscroll-behavior: contain"
+  <VPageShell
+    fill
+    bleed
+    class="h-dvh overflow-clip bg-background text-foreground"
+    style="overscroll-behavior: contain"
   >
-    <EditorHeader
-      :page="detail?.page"
-      :title="detail?.page.title || '页面工作台'"
-      :busy="busy"
-      :locked="locked"
-      :dirty="dirty"
-      :valid="valid"
-      :can-undo="canUndo"
-      :can-redo="canRedo"
-      :ready="!!detail && !loading"
-      :public-url="publicUrl"
-      :scripted="!!working?.js"
-      :writes="writes"
-      @back="back"
-      @undo="move('undo')"
-      @redo="move('redo')"
-      @settings="settingsOpen = true"
-      @history="historyOpen = true"
-      @preview="preview"
-      @save="saveDraft"
-      @publish="publish()"
-      @open-public="openPublicPage"
-    />
-    <div
-      v-if="error && detail"
-      class="flex shrink-0 flex-wrap items-center gap-2 border-b border-danger/20 bg-danger-soft px-4 py-2 text-xs text-danger-strong"
-      role="alert"
-    >
-      <span class="min-w-0 flex-1">{{ error }}</span>
-      <button
-        type="button"
-        class="apb-btn-outline h-7 border-danger/30 bg-surface text-xs"
-        :disabled="locked"
-        @click="reload"
+    <template #header>
+      <EditorHeader
+        :page="detail?.page"
+        :title="detail?.page.title || '页面工作台'"
+        :busy="busy"
+        :locked="locked"
+        :dirty="dirty"
+        :valid="valid"
+        :can-undo="canUndo"
+        :can-redo="canRedo"
+        :ready="!!detail && !loading"
+        :public-url="publicUrl"
+        :scripted="!!working?.js"
+        :writes="writes"
+        @back="back"
+        @undo="move('undo')"
+        @redo="move('redo')"
+        @settings="settingsOpen = true"
+        @history="historyOpen = true"
+        @preview="preview"
+        @save="saveDraft"
+        @publish="publish()"
+        @open-public="openPublicPage"
+      />
+    </template>
+    <main class="flex h-full min-h-0 flex-col overflow-hidden">
+      <div
+        v-if="error && detail"
+        class="flex shrink-0 flex-wrap items-center gap-2 border-b border-danger/20 bg-danger-soft px-4 py-2 text-xs text-danger-strong"
+        role="alert"
       >
-        <IconRefresh class="text-sm" />载入最新版本
-      </button>
-      <VButton size="xs" color="danger" variant="ghost" label="关闭" @click="error = ''">
-        <template #icon><IconClose class="text-sm" /></template>
-      </VButton>
-    </div>
-    <div
-      v-if="themeMismatch"
-      class="shrink-0 border-b border-warning/20 bg-warning-soft px-4 py-2 text-xs leading-5 text-warning-strong"
-      role="status"
-    >
-      当前草稿基于「{{ themeMismatch.saved }}」保存，站点当前主题为「{{
-        themeMismatch.current
-      }}」，页面样式可能已不适配。可以让 AI 调整以适配当前主题。
-    </div>
-    <VLoading v-if="loading" />
-    <div
-      v-else-if="error && !detail"
-      class="flex min-h-0 flex-1 items-center justify-center overflow-auto px-4 py-10"
-      role="alert"
-    >
-      <section
-        class="w-full max-w-md rounded-xl border border-border bg-surface p-6 text-center shadow-sm"
-      >
-        <p class="text-sm font-semibold text-foreground">无法打开页面工作台</p>
-        <p class="mt-2 text-sm leading-6 text-foreground-muted">{{ error }}</p>
-        <p class="mt-1 text-xs leading-5 text-foreground-muted">页面标识：{{ pageName }}</p>
-        <div class="mt-5 flex flex-wrap justify-center gap-2">
-          <button type="button" class="apb-btn-primary" @click="reload">
-            <IconRefresh class="text-sm" />
-            重试
-          </button>
-          <button type="button" class="apb-btn-outline" @click="back">返回页面列表</button>
-        </div>
-      </section>
-    </div>
-    <template v-else-if="working && detail">
-      <div class="border-b border-border bg-surface px-3 py-2 md:hidden">
-        <VSegmentedControl
-          v-model="mobilePanel"
-          :options="mobilePanelOptions"
-          size="sm"
-          aria-label="工作台区域"
-        />
-      </div>
-      <div class="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)] md:grid-cols-[380px_minmax(0,1fr)]">
-        <AiPanel
-          :key="detail.page.name"
-          class="border-r border-border"
-          :class="mobilePanel === 'chat' ? 'flex' : 'hidden md:flex'"
-          :page-name="detail.page.name"
-          :disabled="busy || preparing || !valid || settingsOpen || historyOpen"
-          :dirty="dirty"
-          :page-version="detail.page.version"
-          :prepare="prepareChat"
-          :document="working"
-          :annotations="annotations"
-          :initial-prompt="pendingAiPrompt"
-          :initial-model="pendingAiModel"
-          @remove-annotation="removeAnnotation"
-          @completed="clearAnnotations"
-          @preview="streamPreview = $event"
-          @running="agentRunning = $event"
-          @active="agentActive = $event"
-          @admitted="agentAdmitted = $event"
-          @confirmed="agentConfirmed = $event"
-          @committed="adopt($event)"
-        />
-        <section
-          class="min-h-0 min-w-0 flex-col"
-          :class="mobilePanel === 'canvas' ? 'flex' : 'hidden md:flex'"
-          aria-label="页面编辑区"
+        <span class="min-w-0 flex-1">{{ error }}</span>
+        <button
+          type="button"
+          class="apb-btn-outline h-7 border-danger/30 bg-surface text-xs"
+          :disabled="locked"
+          @click="reload"
         >
-          <CanvasToolbar
-            v-model:view="view"
-            v-model:device="device"
-            :locked="locked"
-            :saving="saving"
-            :dirty="dirty"
-            :scripted="!!working?.js"
-            :has-stream-preview="!!streamPreview"
-            :root-state-count="rootStates.length"
-            :preview-mode-icon="previewModeIcon"
-            :theme-name="themeContext?.displayName || themeContext?.themeName"
-            :theme-layout="detail.page.themeLayout"
-            @refresh="runtimePreview?.refresh()"
-            @cycle-preview-mode="cyclePreviewMode"
-            @settings="settingsOpen = true"
-          />
-          <div class="relative min-h-0 flex-1">
-            <!-- overlay: the validation notice must never push the canvas up and down -->
-            <div
-              v-if="!valid"
-              class="absolute inset-x-0 z-10 border-b px-4 py-2 text-xs leading-5"
-              :class="[
-                view === 'source' && !streamPreview ? 'top-11' : 'top-0',
-                validationState === 'invalid'
-                  ? 'border-danger/20 bg-danger-soft text-danger-strong'
-                  : 'border-warning/20 bg-warning-soft text-warning-strong',
-              ]"
-              role="status"
-            >
-              {{ validationState === 'pending' ? '正在校验源码，画布暂未同步…' : validationError }}
-              <span v-if="validationState === 'invalid'"> 画布保留上次有效内容，请修正源码。 </span>
-            </div>
-            <div class="h-full overflow-auto [&>*]:min-h-full">
-              <StreamingCanvas
-                v-if="streamPreview && view !== 'runtime'"
-                :preview="streamPreview"
-                :device="device"
-                :preview-css="themeContext?.previewCss || ''"
-                :root-state="rootState"
-                :theme-layout="detail.page.themeLayout"
-              />
-              <RuntimePreview
-                v-if="view === 'runtime'"
-                ref="runtimePreview"
-                :src="pagePreviewUrl(detail.page.name)"
-                :document="detail.document"
-                :device="device"
-                :page-version="detail.page.version"
-              />
-              <VisualEditor
-                v-show="view === 'visual' && !streamPreview"
-                :name="detail.page.name"
-                :document="working"
-                :page-version="detail.page.version"
-                :validated="valid"
-                :disabled="locked || !valid"
-                :device="device"
-                :root-state="rootState"
-                :root-states="rootStates"
-                :annotation-count="annotations.length"
-                @annotate="annotate"
-                @update:document="change"
-              /><SourceEditor
-                v-if="view === 'source' && !streamPreview"
-                :document="working"
-                :disabled="locked"
-                @change="patch"
-              />
-            </div>
+          <IconRefresh class="text-sm" />载入最新版本
+        </button>
+        <VButton size="xs" color="danger" variant="ghost" label="关闭" @click="error = ''">
+          <template #icon><IconClose class="text-sm" /></template>
+        </VButton>
+      </div>
+      <div
+        v-if="themeMismatch"
+        class="shrink-0 border-b border-warning/20 bg-warning-soft px-4 py-2 text-xs leading-5 text-warning-strong"
+        role="status"
+      >
+        当前草稿基于「{{ themeMismatch.saved }}」保存，站点当前主题为「{{
+          themeMismatch.current
+        }}」，页面样式可能已不适配。可以让 AI 调整以适配当前主题。
+      </div>
+      <VLoading v-if="loading" />
+      <div
+        v-else-if="error && !detail"
+        class="flex min-h-0 flex-1 items-center justify-center overflow-auto px-4 py-10"
+        role="alert"
+      >
+        <section
+          class="w-full max-w-md rounded-xl border border-border bg-surface p-6 text-center shadow-sm"
+        >
+          <p class="text-sm font-semibold text-foreground">无法打开页面工作台</p>
+          <p class="mt-2 text-sm leading-6 text-foreground-muted">{{ error }}</p>
+          <p class="mt-1 text-xs leading-5 text-foreground-muted">页面标识：{{ pageName }}</p>
+          <div class="mt-5 flex flex-wrap justify-center gap-2">
+            <button type="button" class="apb-btn-primary" @click="reload">
+              <IconRefresh class="text-sm" />
+              重试
+            </button>
+            <button type="button" class="apb-btn-outline" @click="back">返回页面列表</button>
           </div>
         </section>
       </div>
-      <PageSettings
-        v-if="settingsOpen"
-        :page="detail.page"
-        :disabled="locked"
-        :published="!!detail.page.publishedRevision"
-        @close="settingsOpen = false"
-        @apply="applySettingsAndClose"
-        @unpublish="publish(true)"
-      />
-      <HistoryPanel
-        v-if="historyOpen"
-        :name="detail.page.name"
-        :current="working"
-        :busy="locked || !valid"
-        :draft-revision="detail.page.draftRevision"
-        :published-revision="detail.page.publishedRevision"
-        @close="historyOpen = false"
-        @restore="restore"
-      />
-    </template>
-  </main>
+      <template v-else-if="working && detail">
+        <div class="border-b border-border bg-surface px-3 py-2 md:hidden">
+          <VSegmentedControl
+            v-model="mobilePanel"
+            :options="mobilePanelOptions"
+            size="sm"
+            aria-label="工作台区域"
+          />
+        </div>
+        <div
+          class="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)] md:grid-cols-[380px_minmax(0,1fr)]"
+        >
+          <AiPanel
+            :key="detail.page.name"
+            class="apb-workspace-pane border-r border-border"
+            :class="{ 'apb-workspace-pane--mobile-active': mobilePanel === 'chat' }"
+            :page-name="detail.page.name"
+            :disabled="busy || preparing || !valid || settingsOpen || historyOpen"
+            :dirty="dirty"
+            :page-version="detail.page.version"
+            :prepare="prepareChat"
+            :document="working"
+            :annotations="annotations"
+            :initial-prompt="pendingAiPrompt"
+            :initial-model="pendingAiModel"
+            @remove-annotation="removeAnnotation"
+            @completed="clearAnnotations"
+            @preview="streamPreview = $event"
+            @running="agentRunning = $event"
+            @active="agentActive = $event"
+            @admitted="agentAdmitted = $event"
+            @confirmed="agentConfirmed = $event"
+            @committed="adopt($event)"
+          />
+          <section
+            class="apb-workspace-pane min-h-0 min-w-0 flex-col"
+            :class="{ 'apb-workspace-pane--mobile-active': mobilePanel === 'canvas' }"
+            aria-label="页面编辑区"
+          >
+            <CanvasToolbar
+              v-model:view="view"
+              v-model:device="device"
+              :locked="locked"
+              :saving="saving"
+              :dirty="dirty"
+              :scripted="!!working?.js"
+              :has-stream-preview="!!streamPreview"
+              :root-state-count="rootStates.length"
+              :preview-mode-icon="previewModeIcon"
+              :theme-name="themeContext?.displayName || themeContext?.themeName"
+              :theme-layout="detail.page.themeLayout"
+              @refresh="runtimePreview?.refresh()"
+              @cycle-preview-mode="cyclePreviewMode"
+              @settings="settingsOpen = true"
+            />
+            <div class="relative min-h-0 flex-1">
+              <!-- overlay: the validation notice must never push the canvas up and down -->
+              <div
+                v-if="!valid"
+                class="absolute inset-x-0 z-10 border-b px-4 py-2 text-xs leading-5"
+                :class="[
+                  view === 'source' && !streamPreview ? 'top-11' : 'top-0',
+                  validationState === 'invalid'
+                    ? 'border-danger/20 bg-danger-soft text-danger-strong'
+                    : 'border-warning/20 bg-warning-soft text-warning-strong',
+                ]"
+                role="status"
+              >
+                {{
+                  validationState === 'pending' ? '正在校验源码，画布暂未同步…' : validationError
+                }}
+                <span v-if="validationState === 'invalid'">
+                  画布保留上次有效内容，请修正源码。
+                </span>
+              </div>
+              <div class="h-full overflow-auto [&>*]:min-h-full">
+                <StreamingCanvas
+                  v-if="streamPreview && view !== 'runtime'"
+                  :preview="streamPreview"
+                  :device="device"
+                  :preview-css="themeContext?.previewCss || ''"
+                  :root-state="rootState"
+                  :theme-layout="detail.page.themeLayout"
+                />
+                <RuntimePreview
+                  v-if="view === 'runtime'"
+                  ref="runtimePreview"
+                  :src="pagePreviewUrl(detail.page.name)"
+                  :document="detail.document"
+                  :device="device"
+                  :page-version="detail.page.version"
+                />
+                <VisualEditor
+                  v-show="view === 'visual' && !streamPreview"
+                  :name="detail.page.name"
+                  :document="working"
+                  :page-version="detail.page.version"
+                  :validated="valid"
+                  :disabled="locked || !valid"
+                  :device="device"
+                  :root-state="rootState"
+                  :root-states="rootStates"
+                  :annotation-count="annotations.length"
+                  @annotate="annotate"
+                  @update:document="change"
+                /><SourceEditor
+                  v-if="view === 'source' && !streamPreview"
+                  :document="working"
+                  :disabled="locked"
+                  @change="patch"
+                />
+              </div>
+            </div>
+          </section>
+        </div>
+      </template>
+    </main>
+  </VPageShell>
+  <PageSettings
+    v-if="settingsOpen && working && detail"
+    :page="detail.page"
+    :disabled="locked"
+    :published="!!detail.page.publishedRevision"
+    @close="settingsOpen = false"
+    @apply="applySettingsAndClose"
+    @unpublish="publish(true)"
+  />
+  <HistoryPanel
+    v-if="historyOpen && working && detail"
+    :name="detail.page.name"
+    :current="working"
+    :busy="locked || !valid"
+    :draft-revision="detail.page.draftRevision"
+    :published-revision="detail.page.publishedRevision"
+    @close="historyOpen = false"
+    @restore="restore"
+  />
 </template>
+
+<style scoped>
+@layer halo-plugins.ai-page-builder.components {
+  .apb-workspace-pane {
+    display: none;
+  }
+
+  .apb-workspace-pane--mobile-active {
+    display: flex;
+  }
+
+  @media (min-width: 48rem) {
+    .apb-workspace-pane {
+      display: flex;
+    }
+  }
+}
+</style>
