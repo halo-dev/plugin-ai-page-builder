@@ -40,16 +40,8 @@ function close() {
   if (!pending.value) emit('close')
 }
 
-function guardEscape(event: KeyboardEvent) {
-  if (pending.value) event.stopImmediatePropagation()
-}
-
-function guardClose(event: MouseEvent) {
-  if (!pending.value) return
-  // The default VModal header close button cannot be disabled, so stop the
-  // click before it reaches VModal and hides the dialog mid-review.
-  if ((event.target as HTMLElement | null)?.closest('.modal-header-actions'))
-    event.stopPropagation()
+function canClose() {
+  return !pending.value
 }
 </script>
 
@@ -58,8 +50,7 @@ function guardClose(event: MouseEvent) {
     title="导入页面"
     :width="640"
     :layer-closable="false"
-    @keyup.esc.capture="guardEscape"
-    @click.capture="guardClose"
+    :before-close="canClose"
     mount-to-body
     @close="close"
     ref="modal"
