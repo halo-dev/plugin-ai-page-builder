@@ -212,7 +212,7 @@ function keydown(event: KeyboardEvent) {
           <div class="pt-4 flex justify-end">
             <VButton
               size="sm"
-              type="secondary"
+              color="neutral"
               :loading="pending"
               :disabled="pending || disabled || scriptPending || !state.valid"
               @click="formNode?.submit()"

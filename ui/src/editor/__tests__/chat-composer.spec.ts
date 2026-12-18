@@ -5,19 +5,25 @@ import ChatComposer from '../../components/chat/ChatComposer.vue'
 
 vi.mock('@halo-dev/components', () => ({
   VButton: defineComponent({
-    props: ['disabled'],
+    props: ['disabled', 'label'],
     setup:
       (props, { slots }) =>
       () =>
-        h('button', { disabled: props.disabled }, slots.default?.()),
+        h('button', { disabled: props.disabled, 'aria-label': props.label }, [
+          slots.icon?.(),
+          slots.default?.(),
+        ]),
   }),
 }))
 const button = defineComponent({
-  props: ['disabled'],
+  props: ['disabled', 'label'],
   setup:
     (props, { slots }) =>
     () =>
-      h('button', { disabled: props.disabled }, slots.default?.()),
+      h('button', { disabled: props.disabled, 'aria-label': props.label }, [
+        slots.icon?.(),
+        slots.default?.(),
+      ]),
 })
 function composer() {
   return mount(ChatComposer, {

@@ -6,6 +6,7 @@ import {
   VDropdownDivider,
   VDropdownItem,
   VStatusDot,
+  VTag,
 } from '@halo-dev/components'
 import { utils } from '@halo-dev/ui-shared'
 import IconMore from '~icons/mingcute/more-2-line'
@@ -43,11 +44,11 @@ const generating = computed(() => !!props.run)
 const runStatus = computed(() => {
   switch (props.run?.status) {
     case 'waiting_for_user':
-      return { text: '等待回答', class: 'bg-warning-soft text-warning-strong' }
+      return { text: '等待回答', color: 'warning' as const }
     case 'committing':
-      return { text: '保存中', class: 'bg-info-soft text-info-strong' }
+      return { text: '保存中', color: 'info' as const }
     default:
-      return { text: 'AI 生成中', class: 'bg-info-soft text-info-strong' }
+      return { text: 'AI 生成中', color: 'info' as const }
   }
 })
 const runDetail = computed(() =>
@@ -101,24 +102,30 @@ const themeWarning = computed(() => {
       <div class="mt-3.5 flex items-center justify-between gap-2">
         <div class="flex min-w-0 flex-wrap items-center gap-2">
           <VStatusDot :state="status.state" :text="status.text" />
-          <span
+          <VTag
             v-if="run"
-            v-tooltip="runDetail"
-            class="shrink-0 whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] leading-4"
-            :class="runStatus.class"
+            :title="runDetail"
+            class="shrink-0"
+            size="sm"
+            variant="soft"
+            :color="runStatus.color"
           >
             <span
+              aria-hidden="true"
               class="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-current align-middle"
               :class="{ 'animate-pulse': run.status !== 'waiting_for_user' }"
             />{{ runStatus.text }}
-          </span>
-          <span
+          </VTag>
+          <VTag
             v-if="themeWarning"
-            v-tooltip="themeWarning.detail"
-            class="shrink-0 whitespace-nowrap rounded bg-warning-soft px-1.5 py-0.5 text-[11px] leading-4 text-warning-strong"
+            :title="themeWarning.detail"
+            class="shrink-0"
+            size="sm"
+            variant="soft"
+            color="warning"
           >
             {{ themeWarning.text }}
-          </span>
+          </VTag>
         </div>
         <span v-tooltip="updatedAtFull" class="text-[11px] text-foreground-subtle">{{
           updatedAt
@@ -143,8 +150,8 @@ const themeWarning = computed(() => {
           访问 ↗
         </VButton>
         <VDropdown>
-          <VButton ghost size="sm" :disabled="disabled" :aria-label="`${item.title}的操作`">
-            <IconMore />
+          <VButton size="sm" variant="ghost" :disabled="disabled" :label="`${item.title}的操作`">
+            <template #icon><IconMore /></template>
           </VButton>
           <template #popper>
             <VDropdownItem

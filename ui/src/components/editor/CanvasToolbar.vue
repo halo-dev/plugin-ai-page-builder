@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
+import { VButton, VSegmentedControl, VTag } from '@halo-dev/components'
 import IconRefresh from '~icons/mingcute/refresh-2-line'
 import IconEdit from '~icons/mingcute/edit-2-line'
 import IconCode from '~icons/mingcute/code-line'
@@ -8,7 +9,6 @@ import IconDesktop from '~icons/mingcute/computer-line'
 import IconMobile from '~icons/mingcute/cellphone-line'
 import IconTablet from '~icons/mingcute/pad-line'
 import type { PreviewDevice } from '../../editor/preview-canvas'
-import ApbSegmented from '../ui/ApbSegmented.vue'
 
 defineProps<{
   locked: boolean
@@ -28,30 +28,12 @@ const device = defineModel<PreviewDevice>('device', { required: true })
 const viewOptions = [
   { value: 'visual', label: '编辑', icon: IconEdit },
   { value: 'source', label: '源码', icon: IconCode },
-  { value: 'runtime', label: '运行', icon: IconPlay, title: '运行已保存的草稿，脚本在沙箱中执行' },
+  { value: 'runtime', label: '运行', icon: IconPlay },
 ] as const
 const deviceOptions = [
-  {
-    value: 'desktop',
-    label: '桌面',
-    icon: IconDesktop,
-    title: '桌面 1280px',
-    labelClass: 'md:hidden',
-  },
-  {
-    value: 'tablet',
-    label: '平板',
-    icon: IconTablet,
-    title: '平板 768px',
-    labelClass: 'md:hidden',
-  },
-  {
-    value: 'mobile',
-    label: '手机',
-    icon: IconMobile,
-    title: '手机 390px',
-    labelClass: 'md:hidden',
-  },
+  { value: 'desktop', icon: IconDesktop, ariaLabel: '桌面 1280px' },
+  { value: 'tablet', icon: IconTablet, ariaLabel: '平板 768px' },
+  { value: 'mobile', icon: IconMobile, ariaLabel: '手机 390px' },
 ] as const
 </script>
 
@@ -59,29 +41,27 @@ const deviceOptions = [
   <div
     class="flex shrink-0 flex-wrap items-center gap-2 border-b border-border bg-surface px-3 py-1.5 xl:h-11 xl:flex-nowrap xl:py-0"
   >
-    <ApbSegmented
+    <VSegmentedControl
       v-model="view"
       :options="viewOptions"
       :disabled="locked"
-      touch
+      size="sm"
       aria-label="编辑视图"
     />
-    <span
-      class="apb-chip"
-      :class="
-        saving
-          ? 'bg-info-soft text-info-strong'
-          : dirty
-            ? 'bg-warning-soft text-warning-strong'
-            : 'bg-success-soft text-success-strong'
-      "
+    <VTag
+      size="md"
+      variant="soft"
+      :color="saving ? 'info' : dirty ? 'warning' : 'success'"
+      class="shrink-0"
+      rounded
     >
       <span
+        aria-hidden="true"
         class="h-1.5 w-1.5 rounded-full"
         :class="saving ? 'bg-info' : dirty ? 'bg-warning' : 'bg-success'"
       />
       草稿：{{ saving ? '保存中…' : dirty ? '未保存' : '已保存' }}
-    </span>
+    </VTag>
     <button
       type="button"
       class="apb-chip bg-surface-subtle text-foreground-muted hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-60"
@@ -95,11 +75,14 @@ const deviceOptions = [
       <span aria-hidden="true">·</span>
       <span>{{ themeLayout ? '复用布局' : '独立渲染' }}</span>
     </button>
-    <span
+    <VTag
       v-if="scripted"
-      class="apb-chip bg-info-soft text-info-strong"
       title="页面包含 JavaScript，编辑画布不执行脚本；交互效果请在「运行」中查看，发布后会在访客浏览器中执行"
-      >含脚本</span
+      size="md"
+      variant="soft"
+      color="info"
+      rounded
+      >含脚本</VTag
     >
     <span
       v-if="view === 'visual' && !hasStreamPreview && scripted"
@@ -107,38 +90,39 @@ const deviceOptions = [
       title="编辑画布不执行页面脚本，交互效果请在「运行」中查看"
       >脚本仅在「运行」中执行</span
     >
-    <span
+    <VTag
       v-if="view === 'runtime' && dirty"
-      class="apb-chip bg-warning-soft text-warning-strong"
       title="运行预览只读取已保存的草稿，请先保存再查看最新修改"
-      >运行的是已保存草稿</span
+      size="md"
+      variant="soft"
+      color="warning"
+      rounded
+      >运行的是已保存草稿</VTag
     >
     <div class="ml-auto flex items-center gap-2">
-      <button
+      <VButton
         v-if="view === 'runtime'"
-        type="button"
-        class="apb-icon-btn"
-        v-tooltip="'重新运行'"
-        aria-label="重新运行"
+        size="sm"
+        variant="ghost"
+        label="重新运行"
         @click="emit('refresh')"
       >
-        <IconRefresh class="text-base" />
-      </button>
-      <button
+        <template #icon><IconRefresh class="text-base" /></template>
+      </VButton>
+      <VButton
         v-if="rootStateCount && view !== 'runtime'"
-        type="button"
-        class="apb-icon-btn"
-        v-tooltip="previewModeIcon.title"
-        :aria-label="previewModeIcon.title"
+        size="sm"
+        variant="ghost"
+        :label="previewModeIcon.title"
         @click="emit('cycle-preview-mode')"
       >
-        <component :is="previewModeIcon.icon" class="text-base" />
-      </button>
-      <ApbSegmented
+        <template #icon><component :is="previewModeIcon.icon" class="text-base" /></template>
+      </VButton>
+      <VSegmentedControl
         v-if="view !== 'source' || hasStreamPreview"
         v-model="device"
         :options="deviceOptions"
-        touch
+        size="sm"
         aria-label="预览设备"
       />
     </div>

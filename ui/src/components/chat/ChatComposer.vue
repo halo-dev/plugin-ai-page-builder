@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { VButton } from '@halo-dev/components'
 import IconArrowUp from '~icons/mingcute/arrow-up-line'
 import IconStop from '~icons/mingcute/stop-fill'
 
@@ -100,39 +101,38 @@ watch(prompt, async () => {
         />
       </div>
       <slot name="footer" />
-      <button
+      <VButton
         v-if="running"
-        type="button"
-        class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-border text-foreground-muted transition-colors hover:bg-surface-muted disabled:opacity-40"
-        v-tooltip="'停止'"
-        aria-label="停止"
+        size="md"
+        shape="circle"
+        label="停止"
         :disabled="!canStop"
         @click="emit('stop')"
       >
-        <IconStop class="text-sm" />
-      </button>
-      <button
+        <template #icon><IconStop class="text-sm" /></template>
+      </VButton>
+      <VButton
         v-if="steering"
-        type="button"
-        class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition hover:bg-primary-hover disabled:pointer-events-none disabled:opacity-40"
-        v-tooltip="'发送补充要求'"
-        aria-label="发送补充要求"
+        color="primary"
+        size="md"
+        shape="circle"
+        label="发送补充要求"
         :disabled="steerDisabled"
         @click="emit('steer')"
       >
-        <IconArrowUp class="text-base" />
-      </button>
-      <button
+        <template #icon><IconArrowUp class="text-base" /></template>
+      </VButton>
+      <VButton
         v-else-if="!running"
-        type="button"
-        class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition hover:bg-primary-hover disabled:pointer-events-none disabled:opacity-40"
-        v-tooltip="'发送'"
-        aria-label="发送"
+        color="primary"
+        size="md"
+        shape="circle"
+        label="发送"
         :disabled="sendDisabled"
         @click="emit('send')"
       >
-        <IconArrowUp class="text-base" />
-      </button>
+        <template #icon><IconArrowUp class="text-base" /></template>
+      </VButton>
     </div>
   </div>
 </template>

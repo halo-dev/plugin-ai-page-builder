@@ -12,7 +12,7 @@ const router = useRouter()
   <VPageHeader title="新建页面">
     <template #icon><IconFileAi /></template>
     <template #actions>
-      <VButton ghost @click="router.push({ name: 'AiPageBuilderPages' })">
+      <VButton variant="ghost" @click="router.push({ name: 'AiPageBuilderPages' })">
         <template #icon><IconArrowLeft /></template>
         返回列表
       </VButton>
