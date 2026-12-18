@@ -40,7 +40,7 @@ function clone() {
     @close="!mutation.isPending.value && emit('close')"
     ref="modal"
   >
-    <p class="mb-4 text-[13px] leading-6 text-gray-500">
+    <p class="mb-4 text-[13px] leading-6 text-foreground-muted">
       复制「{{ page.title }}」已保存的草稿，新页面不会自动发布。
     </p>
     <FormKit

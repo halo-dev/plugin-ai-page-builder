@@ -513,10 +513,10 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="flex h-full min-w-0 flex-col">
-    <div class="relative min-h-0 flex-1 bg-gray-100 p-3">
+    <div class="relative min-h-0 flex-1 bg-surface-muted p-3">
       <div
         v-if="showHint"
-        class="absolute left-1/2 top-3 z-[3] flex w-[min(92%,30rem)] -translate-x-1/2 items-start gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs leading-5 text-gray-600 shadow-sm"
+        class="absolute left-1/2 top-3 z-[3] flex w-[min(92%,30rem)] -translate-x-1/2 items-start gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-xs leading-5 text-foreground-muted shadow-sm"
         role="status"
       >
         <span class="min-w-0 flex-1"
@@ -533,14 +533,14 @@ onBeforeUnmount(() => {
       </div>
       <div
         ref="stage"
-        class="relative h-full overflow-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gray-900"
+        class="relative h-full overflow-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
         tabindex="0"
         role="group"
         aria-label="页面画布：点击元素编辑，或聚焦后使用方向键选择"
         @scroll="onStageScroll"
         @keydown="onStageKeydown"
       >
-        <div ref="frameWrap" class="relative mx-auto bg-white" :style="wrapStyle">
+        <div ref="frameWrap" class="relative mx-auto bg-surface" :style="wrapStyle">
           <iframe
             v-if="preview"
             :key="preview.id"
@@ -555,12 +555,12 @@ onBeforeUnmount(() => {
           <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
             <div
               v-if="showHoverOutline"
-              class="absolute z-[1] border border-indigo-400 bg-indigo-500/5"
+              class="absolute z-[1] border border-primary bg-primary/5"
               :style="hoverOutline"
             />
             <div
               v-if="outline && editable"
-              class="absolute z-[1] border-2 border-indigo-500"
+              class="absolute z-[1] border-2 border-primary"
               :style="outline"
             />
           </div>
@@ -587,7 +587,7 @@ onBeforeUnmount(() => {
       <CanvasZoomControls :scale="scale" @zoom="zoom" @fit="fit" />
       <div
         v-if="unsupported || previewError"
-        class="absolute inset-3 z-[4] flex flex-col items-center justify-center gap-3 bg-white text-sm text-gray-500"
+        class="absolute inset-3 z-[4] flex flex-col items-center justify-center gap-3 bg-surface text-sm text-foreground-muted"
       >
         <p>{{ previewError || '当前主题不支持画布内预览，编辑请使用源码模式。' }}</p>
         <p v-if="!validated">请先修正源码并等待校验通过。</p>

@@ -57,7 +57,7 @@ const deviceOptions = [
 
 <template>
   <div
-    class="flex shrink-0 flex-wrap items-center gap-2 border-b border-gray-200 bg-white px-3 py-1.5 xl:h-11 xl:flex-nowrap xl:py-0"
+    class="flex shrink-0 flex-wrap items-center gap-2 border-b border-border bg-surface px-3 py-1.5 xl:h-11 xl:flex-nowrap xl:py-0"
   >
     <ApbSegmented
       v-model="view"
@@ -70,21 +70,21 @@ const deviceOptions = [
       class="apb-chip"
       :class="
         saving
-          ? 'bg-blue-50 text-blue-700'
+          ? 'bg-info-soft text-info-strong'
           : dirty
-            ? 'bg-amber-50 text-amber-700'
-            : 'bg-emerald-50 text-emerald-700'
+            ? 'bg-warning-soft text-warning-strong'
+            : 'bg-success-soft text-success-strong'
       "
     >
       <span
         class="h-1.5 w-1.5 rounded-full"
-        :class="saving ? 'bg-blue-500' : dirty ? 'bg-amber-500' : 'bg-emerald-500'"
+        :class="saving ? 'bg-info' : dirty ? 'bg-warning' : 'bg-success'"
       />
       草稿：{{ saving ? '保存中…' : dirty ? '未保存' : '已保存' }}
     </span>
     <button
       type="button"
-      class="apb-chip bg-gray-50 text-gray-600 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-60"
+      class="apb-chip bg-surface-subtle text-foreground-muted hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-60"
       :disabled="locked"
       :title="`${themeName ? `当前主题：${themeName}` : '未识别当前主题'}；${
         themeLayout ? '复用主题布局' : '独立渲染，不套用主题的页头页尾'
@@ -97,19 +97,19 @@ const deviceOptions = [
     </button>
     <span
       v-if="scripted"
-      class="apb-chip bg-purple-50 text-purple-700"
+      class="apb-chip bg-info-soft text-info-strong"
       title="页面包含 JavaScript，编辑画布不执行脚本；交互效果请在「运行」中查看，发布后会在访客浏览器中执行"
       >含脚本</span
     >
     <span
       v-if="view === 'visual' && !hasStreamPreview && scripted"
-      class="hidden text-xs text-gray-500 lg:inline"
+      class="hidden text-xs text-foreground-muted lg:inline"
       title="编辑画布不执行页面脚本，交互效果请在「运行」中查看"
       >脚本仅在「运行」中执行</span
     >
     <span
       v-if="view === 'runtime' && dirty"
-      class="apb-chip bg-amber-50 text-amber-700"
+      class="apb-chip bg-warning-soft text-warning-strong"
       title="运行预览只读取已保存的草稿，请先保存再查看最新修改"
       >运行的是已保存草稿</span
     >

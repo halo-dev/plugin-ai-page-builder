@@ -18,7 +18,7 @@ const model = defineModel<T>({ required: true })
 
 <template>
   <div
-    class="inline-flex shrink-0 items-center gap-0.5 rounded-lg bg-gray-100 p-0.5"
+    class="inline-flex shrink-0 items-center gap-0.5 rounded-lg bg-surface-muted p-0.5"
     role="group"
     :aria-label="ariaLabel"
   >
@@ -34,8 +34,8 @@ const model = defineModel<T>({ required: true })
       :class="[
         touch ? 'h-11 md:h-7' : 'h-7',
         model === option.value
-          ? 'bg-white text-gray-900 shadow-sm'
-          : 'text-gray-600 hover:text-gray-900',
+          ? 'bg-surface text-foreground shadow-sm'
+          : 'text-foreground-muted hover:text-foreground',
       ]"
       @click="model = option.value"
     >

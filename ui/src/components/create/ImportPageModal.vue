@@ -60,8 +60,8 @@ function canClose() {
 
       <div v-if="aiAvailable" class="mt-4">
         <div class="mb-2 flex items-baseline justify-between gap-2">
-          <label class="text-sm font-medium text-gray-700">审查模型</label>
-          <span class="text-xs text-gray-400">可选</span>
+          <label class="text-sm font-medium text-foreground-secondary">审查模型</label>
+          <span class="text-xs text-foreground-subtle">可选</span>
         </div>
         <div class="apb-model">
           <FormKit
@@ -75,7 +75,9 @@ function canClose() {
             :disabled="pending || malicious"
           />
         </div>
-        <p class="mt-1.5 text-xs text-gray-500">不选择时使用 AI Foundation 配置的默认模型。</p>
+        <p class="mt-1.5 text-xs text-foreground-muted">
+          不选择时使用 AI Foundation 配置的默认模型。
+        </p>
       </div>
       <div v-else class="mt-4">
         <VAlert
@@ -104,7 +106,7 @@ function canClose() {
         />
         <button
           type="button"
-          class="mt-2 text-xs text-blue-600 hover:underline"
+          class="mt-2 text-xs text-link hover:text-link-hover hover:underline"
           @click="cancelReview"
         >
           取消审查

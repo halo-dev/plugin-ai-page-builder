@@ -71,27 +71,27 @@ function toggle() {
 
 <style scoped>
 .apb-disclosure-row {
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
   transition: color 100ms ease;
 }
 .apb-disclosure-row[data-expandable] {
   cursor: pointer;
 }
 .apb-disclosure-row[data-expandable]:hover {
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
 }
 /* Failures and pending questions keep their own tone instead of the hover grey. */
 .apb-disclosure-row[data-tone='error'],
 .apb-disclosure-row[data-tone='error']:hover {
-  color: #dc2626;
+  color: var(--ui-color-danger);
 }
 .apb-disclosure-row[data-tone='warn'],
 .apb-disclosure-row[data-tone='warn']:hover {
-  color: #b45309;
+  color: var(--ui-color-warning-strong);
 }
 .apb-disclosure-row:focus-visible {
   border-radius: 4px;
-  outline: 2px solid #4ccba0;
+  outline: 2px solid var(--ui-color-ring);
   outline-offset: 2px;
 }
 .apb-disclosure-icon {

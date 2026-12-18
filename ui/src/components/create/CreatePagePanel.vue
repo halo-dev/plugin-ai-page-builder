@@ -120,8 +120,10 @@ function submit() {
 
 <template>
   <div class="mx-auto flex w-full max-w-2xl flex-col px-4">
-    <h1 class="text-center text-2xl font-semibold text-gray-900">想做一个什么页面？</h1>
-    <p class="mt-2 text-center text-sm text-gray-500">描述你的想法，AI 会立即开始生成页面。</p>
+    <h1 class="text-center text-2xl font-semibold text-foreground">想做一个什么页面？</h1>
+    <p class="mt-2 text-center text-sm text-foreground-muted">
+      描述你的想法，AI 会立即开始生成页面。
+    </p>
     <div class="mt-6">
       <ChatComposer
         v-model:prompt="prompt"
@@ -142,8 +144,8 @@ function submit() {
             class="shrink-0 rounded-full border px-2.5 py-1 text-xs transition-colors"
             :class="
               themeLayout
-                ? 'border-accent bg-accent/10 text-accent'
-                : 'border-gray-200 text-gray-500 hover:bg-gray-50'
+                ? 'border-primary bg-primary/10 text-primary'
+                : 'border-border text-foreground-muted hover:bg-surface-subtle'
             "
             v-tooltip="'开启后页面套用主题的页头页尾与基础样式'"
             @click="themeLayout = !themeLayout"
@@ -152,17 +154,17 @@ function submit() {
           </button>
         </template>
       </ChatComposer>
-      <p v-if="!available" class="mt-2 text-xs text-amber-600">{{ statusMessage }}</p>
+      <p v-if="!available" class="mt-2 text-xs text-warning-strong">{{ statusMessage }}</p>
     </div>
     <div class="mt-6 max-h-52 space-y-3 overflow-y-auto pr-1">
       <div v-for="group in promptPresetGroups" :key="group.label">
-        <p class="mb-1.5 text-xs text-gray-400">{{ group.label }}</p>
+        <p class="mb-1.5 text-xs text-foreground-subtle">{{ group.label }}</p>
         <div class="flex flex-wrap gap-1.5">
           <button
             v-for="preset in group.presets"
             :key="preset.label"
             type="button"
-            class="rounded-full border border-gray-200 px-2.5 py-1 text-xs text-gray-600 transition-colors hover:border-gray-300 hover:bg-gray-50 hover:text-gray-900"
+            class="rounded-full border border-border px-2.5 py-1 text-xs text-foreground-muted transition-colors hover:border-border-strong hover:bg-surface-subtle hover:text-foreground"
             @click="prompt = preset.prompt"
           >
             {{ preset.label }}
@@ -173,14 +175,14 @@ function submit() {
     <div class="mt-6 flex justify-center gap-4">
       <button
         type="button"
-        class="text-xs text-gray-400 underline hover:text-gray-600"
+        class="text-xs text-foreground-subtle underline hover:text-foreground-muted"
         @click="manualOpen = true"
       >
         手动创建页面
       </button>
       <button
         type="button"
-        class="text-xs text-gray-400 underline hover:text-gray-600"
+        class="text-xs text-foreground-subtle underline hover:text-foreground-muted"
         @click="importOpen = true"
       >
         导入页面

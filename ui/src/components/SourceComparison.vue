@@ -19,7 +19,7 @@ const fields = [
 <template>
   <div class="flex flex-col gap-4">
     <section v-for="field in fields" :key="field.key">
-      <p class="mb-1.5 text-xs font-medium text-gray-500">
+      <p class="mb-1.5 text-xs font-medium text-foreground-muted">
         {{ field.label }}
         <span v-if="(before[field.key] ?? '') === (after[field.key] ?? '')" class="font-normal"
           >（无变化）</span
