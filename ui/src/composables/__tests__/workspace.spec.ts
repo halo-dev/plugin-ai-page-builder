@@ -98,6 +98,12 @@ vi.mock('@halo-dev/components', () => ({
         h('div', slots.default?.()),
   }),
   VLoading: defineComponent({ setup: () => () => h('div') }),
+  VPageShell: defineComponent({
+    setup:
+      (_, { slots }) =>
+      () =>
+        h('div', [slots.header?.(), slots.default?.()]),
+  }),
   VStatusDot: defineComponent({ setup: () => () => h('div') }),
   VTag: defineComponent({
     setup:
