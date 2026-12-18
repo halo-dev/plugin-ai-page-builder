@@ -4,9 +4,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.fasterxml.jackson.annotation.JsonValue;
-import com.fasterxml.jackson.databind.JavaType;
-import com.fasterxml.jackson.databind.type.TypeFactory;
-import com.fasterxml.jackson.databind.util.LookupCache;
 import io.swagger.v3.core.util.Json;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -25,6 +22,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.JavaType;
+import tools.jackson.databind.type.TypeFactory;
+import tools.jackson.databind.util.LookupCache;
 
 public class PublicApiSchemaResolverTest {
     private final PublicApiSchemaResolver resolver = new PublicApiSchemaResolver();
@@ -283,7 +283,8 @@ public class PublicApiSchemaResolverTest {
     private static void assertNoPluginTypesInGlobalCaches(ClassLoader loader) throws Exception {
         var field = TypeFactory.class.getDeclaredField("_typeCache");
         field.setAccessible(true);
-        for (var factory : List.of(TypeFactory.defaultInstance(), Json.mapper().getTypeFactory())) {
+        for (var factory :
+                List.of(TypeFactory.createDefaultInstance(), Json.mapper().getTypeFactory())) {
             var cache = (LookupCache<Object, JavaType>) field.get(factory);
             var retained = new ArrayList<String>();
             cache.contents((key, value) -> {
