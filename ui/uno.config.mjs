@@ -3,6 +3,29 @@ import presetHaloDesignTokens from '@halo-dev/design-tokens/unocss'
 
 const haloDesignTokens = presetHaloDesignTokens({ preset: 'wind4' })
 
+const haloRadii = {
+  DEFAULT: 'var(--ui-radius-md)',
+  xs: 'var(--ui-radius-xs)',
+  sm: 'var(--ui-radius-sm)',
+  md: 'var(--ui-radius-md)',
+  lg: 'var(--ui-radius-lg)',
+  xl: 'var(--ui-radius-xl)',
+  '2xl': 'var(--ui-radius-2xl)',
+  '3xl': 'var(--ui-radius-3xl)',
+  base: 'var(--ui-radius)',
+}
+
+const radiusCorners = {
+  t: ['top-left', 'top-right'],
+  r: ['top-right', 'bottom-right'],
+  b: ['bottom-right', 'bottom-left'],
+  l: ['bottom-left', 'top-left'],
+  tl: ['top-left'],
+  tr: ['top-right'],
+  br: ['bottom-right'],
+  bl: ['bottom-left'],
+}
+
 export default defineConfig({
   presets: [
     presetWind4({
@@ -11,6 +34,22 @@ export default defineConfig({
       preflights: { reset: false, theme: false },
     }),
     { ...haloDesignTokens, preflights: [] },
+  ],
+  rules: [
+    [
+      /^rounded(?:-([trbl]{1,2}))?(?:-(.+))?$/,
+      ([, corner, size = 'DEFAULT']) => {
+        if (!(size in haloRadii)) return
+        const radius = haloRadii[size]
+        if (corner) {
+          const corners = radiusCorners[corner]
+          if (!corners) return
+          return Object.fromEntries(corners.map((name) => [`border-${name}-radius`, radius]))
+        }
+        return { 'border-radius': radius }
+      },
+    ],
+    [/^font-(sans|mono)$/, ([, name]) => ({ 'font-family': `var(--ui-font-${name})` })],
   ],
   theme: {
     animation: {

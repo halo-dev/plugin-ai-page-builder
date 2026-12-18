@@ -20,23 +20,6 @@
       --default-transition-timing-function,
       cubic-bezier(0.4, 0, 0.2, 1)
     );
-    --radius-xs: var(--ui-radius-xs);
-    --radius-sm: var(--ui-radius-sm);
-    --radius-md: var(--ui-radius-md);
-    --radius-lg: var(--ui-radius-lg);
-    --radius-xl: var(--ui-radius-xl);
-    --radius-2xl: var(--ui-radius-2xl);
-    --radius-3xl: var(--ui-radius-3xl);
-    --radius-DEFAULT: var(--ui-radius-md);
-    --shadow-2xs: var(--ui-shadow-2xs);
-    --shadow-xs: var(--ui-shadow-xs);
-    --shadow-sm: var(--ui-shadow-sm);
-    --shadow-md: var(--ui-shadow-md);
-    --shadow-lg: var(--ui-shadow-lg);
-    --shadow-xl: var(--ui-shadow-xl);
-    --shadow-2xl: var(--ui-shadow-2xl);
-    --font-sans: var(--ui-font-sans, ui-sans-serif, system-ui, sans-serif);
-    --font-mono: var(--ui-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
     --ease-DEFAULT: cubic-bezier(0.4, 0, 0.2, 1);
     --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
     --container-md: 28rem;
