@@ -35,7 +35,7 @@ defineExpose({ refresh: reload })
   <section class="flex h-full min-h-0 flex-col bg-surface-muted p-3" aria-label="主题运行预览">
     <div
       v-if="dirty"
-      class="mb-3 flex shrink-0 flex-wrap items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-800"
+      class="mb-3 flex shrink-0 flex-wrap items-center gap-2 rounded-lg border border-warning/20 bg-warning-soft px-3 py-2 text-xs leading-5 text-warning-strong"
       role="status"
     >
       <span class="min-w-0 flex-1">当前有未保存的修改，运行视图显示的是上次保存的草稿。</span>
