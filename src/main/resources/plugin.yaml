@@ -8,6 +8,7 @@ spec:
   pluginDependencies:
     "mcp-server?": ">=1.3.0 & <2.0.0"
     "ai-foundation?": ">=1.1.1 & <2.0.0"
+    "PluginSitemap?": ">=1.4.0 & <2.0.0"
   author:
     name: Halo
     website: https://github.com/halo-dev

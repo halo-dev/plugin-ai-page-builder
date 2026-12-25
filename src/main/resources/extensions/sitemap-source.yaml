@@ -1,0 +1,9 @@
+apiVersion: plugin.halo.run/v1alpha1
+kind: ExtensionDefinition
+metadata:
+  name: ai-page-builder-sitemap-source
+spec:
+  className: run.halo.aipagebuilder.sitemap.AiPageBuilderSitemapSource
+  extensionPointName: sitemap-source
+  displayName: "AI 页面工坊"
+  description: "将已发布且公开访问的 AI 页面添加到站点地图"
